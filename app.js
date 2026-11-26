@@ -15,6 +15,8 @@ const state = {
   pendingSubmission: null,
   currentInspectAttemptId: null,
   busy: { oir: false, ocr: false, submitting: false, reEval: false, models: false, restoring: false },
+  revealPPDTPreviews: false,
+  revealTATPreviews: false,
   oirSession: null,
   ppdtSession: null,
   tatSession: null,
@@ -405,16 +407,40 @@ async function submitOIR() {
 }
 
 // ---------- 3. PPDT ----------
+function getCompletedDeckIds(testType) {
+  return new Set((state.attempts || []).filter((a) => a.test_type === testType).map((a) => String(a.deck_id || "")));
+}
+
 function renderPPDT(el) {
   const pics = state.materials?.ppdt || [];
+  const doneSet = getCompletedDeckIds("PPDT");
   if (!state.ppdtSession) {
     el.innerHTML = `
       <div class="card">
         <div class="card-header">
-          <div><h3 class="card-title">PPDT Real-Time Screening Simulator</h3><p class="muted small" style="margin:2px 0 0;"><strong>30 sec</strong> Picture Viewing → <strong>4 min</strong> Paper Writing (Box + Action + Story) → <strong>1 min</strong> Narration.</p></div>
-          <label class="flex-row small"><input type="checkbox" id="ppdtHazeToggle" checked /> Simulate SSB Projector Haze</label>
+          <div><h3 class="card-title">PPDT Real-Time Screening Simulator</h3><p class="muted small" style="margin:2px 0 0;">Pictures stay <strong>sealed until the 30s timer starts</strong> — just like real SSB Day 1.</p></div>
+          <div class="flex-row">
+            <label class="flex-row small"><input type="checkbox" id="ppdtHazeToggle" checked /> Simulate SSB Haze</label>
+            <label class="flex-row small"><input type="checkbox" ${state.revealPPDTPreviews ? "checked" : ""} onchange="state.revealPPDTPreviews = this.checked; renderCurrentView();" /> 👀 Reveal Previews</label>
+            <button class="btn btn-primary btn-sm" onclick="startRandomPPDT()">🎲 Random Unseen PPDT</button>
+          </div>
         </div>
-        <div class="grid-3">${pics.map((p) => `<div class="card" style="background:var(--bg-elev);"><img src="${mediaUrl(`ppdt/${p.filename}`)}" style="width:100%;height:170px;object-fit:cover;border-radius:8px;background:#fff;" /><div style="font-weight:600;margin:8px 0 4px;">PPDT Picture #${p.id}</div><div class="muted small" style="margin-bottom:10px;">${esc(p.title)}</div><button class="btn btn-primary btn-sm" onclick="startPPDT(${p.id})">Launch 30s + 4m Drill</button></div>`).join("")}</div>
+        <div class="grid-3">${pics.map((p) => {
+          const isDone = doneSet.has(`ppdt_${p.id}`);
+          return `<div class="card" style="background:var(--bg-elev);">
+            ${state.revealPPDTPreviews
+              ? `<img src="${mediaUrl(`ppdt/${p.filename}`)}" style="width:100%;height:150px;object-fit:cover;border-radius:8px;background:#fff;" />`
+              : `<div style="height:120px;border-radius:8px;background:#0a0e13;border:1px dashed #2e3b4c;display:grid;place-items:center;text-align:center;padding:10px;">
+                   <div><div style="font-size:22px;">🔒</div><div class="muted small">Sealed Picture #${p.id}</div></div>
+                 </div>`}
+            <div class="flex-row" style="justify-content:space-between;margin:10px 0 8px;">
+              <strong>PPDT Card #${p.id}</strong>
+              <span class="badge ${isDone ? "good" : "info"}">${isDone ? "Practiced" : "Unseen"}</span>
+            </div>
+            ${state.revealPPDTPreviews ? `<div class="muted small" style="margin-bottom:8px;">${esc(p.title)}</div>` : ""}
+            <button class="btn btn-primary btn-sm" onclick="startPPDT(${p.id})">Launch 30s + 4m Drill</button>
+          </div>`;
+        }).join("")}</div>
       </div>`;
     return;
   }
@@ -428,6 +454,15 @@ function renderPPDT(el) {
       <div class="flex-row"><div class="timer-box" id="ppdtTimer">${fmtTime(s.remaining)}</div>${s.phase === "view" ? `<button class="btn btn-ghost btn-sm" onclick="advancePPDTPhase()">Skip to Write →</button>` : ""}<button class="btn btn-success" onclick="finishPPDTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelPPDT()">Cancel</button></div></div>
       <div class="projector-stage">${stageHTML}</div>
     </div>`;
+}
+function startRandomPPDT() {
+  const pics = state.materials?.ppdt || [];
+  if (!pics.length) return;
+  const doneSet = getCompletedDeckIds("PPDT");
+  const unseen = pics.filter((p) => !doneSet.has(`ppdt_${p.id}`));
+  const pool = unseen.length ? unseen : pics;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  startPPDT(pick.id);
 }
 function startPPDT(picId) {
   const pic = (state.materials?.ppdt || []).find((x) => x.id === picId);
@@ -467,19 +502,46 @@ function finishPPDTAndSubmit() {
 }
 
 // ---------- 4. TAT ----------
+function getSeenTATIds() {
+  const seen = new Set();
+  for (const a of (state.attempts || [])) {
+    if (a.test_type !== "TAT") continue;
+    for (const s of (a.prompt_payload?.slides || [])) {
+      const m = String(s).match(/TAT #(\d+)/);
+      if (m) seen.add(Number(m[1]));
+    }
+  }
+  return seen;
+}
+
 function renderTAT(el) {
   const pics = state.materials?.tat || [];
+  const seenIds = getSeenTATIds();
   if (!state.tatSession) {
     el.innerHTML = `
       <div class="card">
-        <div class="card-header"><div><h3 class="card-title">TAT Simulator (${pics.length} Pictures Loaded)</h3><p class="muted small" style="margin:2px 0 0;">30s Picture View → 4:00 Story Writing on Paper per slide.</p></div></div>
-        <div class="grid-3" style="margin-bottom:16px;">
-          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Full SSB 12-Slide Cycle</div><p class="muted small">11 random pictures + 12th Blank Slide (48 mins).</p><button class="btn btn-primary btn-sm" onclick="startTAT(12, true)">Start Full 12 Slides</button></div>
-          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Half Battery (6 Slides)</div><p class="muted small">5 pictures + 1 Blank Slide (27 mins).</p><button class="btn btn-ghost btn-sm" onclick="startTAT(6, true)">Start 6 Slides</button></div>
-          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Single-Picture Sprint</div><p class="muted small">1 random picture (4.5 mins).</p><button class="btn btn-ghost btn-sm" onclick="startTAT(1, false)">Random 1 Picture</button></div>
+        <div class="card-header">
+          <div><h3 class="card-title">TAT Simulator (${pics.length} Sealed Pictures • ${pics.length - seenIds.size} Unseen)</h3><p class="muted small" style="margin:2px 0 0;">All slides stay <strong>hidden until the 30s timer starts</strong> so you test genuine spontaneous perception.</p></div>
+          <label class="flex-row small"><input type="checkbox" ${state.revealTATPreviews ? "checked" : ""} onchange="state.revealTATPreviews = this.checked; renderCurrentView();" /> 👀 Reveal Previews (Review Mode)</label>
         </div>
-        <div class="field-label">Or pick a TAT Picture (1–${pics.length}):</div>
-        <div class="grid-4" style="max-height:420px;overflow-y:auto;">${pics.slice(0, 48).map((p) => `<div class="card" style="padding:10px;background:var(--bg-elev);"><img src="${mediaUrl(`tat/${p.filename}`)}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;background:#fff;" loading="lazy" /><div class="flex-row" style="justify-content:space-between;margin-top:8px;"><span class="small"><strong>TAT #${p.id}</strong></span><button class="btn btn-primary btn-sm" onclick="startTATSingle(${p.id})">Practice</button></div></div>`).join("")}</div>
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Full SSB 12-Slide Cycle</div><p class="muted small">11 random unseen pictures + 12th Blank Slide (48 mins).</p><button class="btn btn-primary btn-sm" onclick="startTAT(12, true)">Start Full 12 Slides</button></div>
+          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Half Battery (6 Slides)</div><p class="muted small">5 random unseen pictures + 1 Blank Slide (27 mins).</p><button class="btn btn-ghost btn-sm" onclick="startTAT(6, true)">Start 6 Slides</button></div>
+          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Single-Picture Sprint</div><p class="muted small">1 random unseen picture (4.5 mins).</p><button class="btn btn-ghost btn-sm" onclick="startTAT(1, false)">Random 1 Picture</button></div>
+        </div>
+        <div class="field-label">Or pick a Sealed TAT Card (1–${pics.length}):</div>
+        <div class="grid-4" style="max-height:420px;overflow-y:auto;">${pics.map((p) => {
+          const isSeen = seenIds.has(p.id);
+          return `<div class="card" style="padding:10px;background:var(--bg-elev);">
+            ${state.revealTATPreviews
+              ? `<img src="${mediaUrl(`tat/${p.filename}`)}" style="width:100%;height:105px;object-fit:cover;border-radius:6px;background:#fff;" loading="lazy" />`
+              : `<div style="height:68px;border-radius:6px;background:#0a0e13;border:1px dashed #2e3b4c;display:grid;place-items:center;"><span class="muted small">🔒 Hidden Until Start</span></div>`}
+            <div class="flex-row" style="justify-content:space-between;margin-top:8px;">
+              <div><strong class="small">TAT #${p.id}</strong> <span class="badge ${isSeen ? "good" : "info"}" style="font-size:10px;">${isSeen ? "Done" : "Unseen"}</span></div>
+              <button class="btn btn-primary btn-sm" onclick="startTATSingle(${p.id})">Start</button>
+            </div>
+          </div>`;
+        }).join("")}</div>
       </div>`;
     return;
   }
@@ -492,7 +554,11 @@ function renderTAT(el) {
     </div>`;
 }
 function startTAT(count, includeBlank) {
-  const pool = [...(state.materials?.tat || [])].sort(() => Math.random() - 0.5);
+  const all = state.materials?.tat || [];
+  const seen = getSeenTATIds();
+  const unseen = all.filter((p) => !seen.has(p.id)).sort(() => Math.random() - 0.5);
+  const seenList = all.filter((p) => seen.has(p.id)).sort(() => Math.random() - 0.5);
+  const pool = [...unseen, ...seenList];
   const slides = pool.slice(0, includeBlank ? count - 1 : count).map((p) => ({ ...p, blank: false }));
   if (includeBlank) slides.push({ id: "BLANK", filename: "", blank: true });
   beginTATSession(slides, count === 12 ? "Full 12-Slide TAT" : `TAT ${count}-Slide Drill`);
