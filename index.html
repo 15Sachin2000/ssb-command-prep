@@ -106,8 +106,11 @@
           </div>
 
           <div>
-            <label class="field-label">2. Recognized / Typed Answer Text <span class="muted">(optional if submitting photo with Gemini key)</span></label>
-            <textarea id="submissionTextArea" class="textarea tall" placeholder="Without a Gemini key, Tesseract.js fills text here automatically when you upload a photo — or type/paste directly..."></textarea>
+            <div class="flex-row" style="justify-content:space-between;margin-bottom:6px;">
+              <label class="field-label" style="margin:0;">2. Recognized / Typed Answer Text</label>
+              <button class="btn btn-ghost btn-sm" id="btnVoiceDictate" onclick="toggleVoiceDictation()">🎤 Dictate Sheet</button>
+            </div>
+            <textarea id="submissionTextArea" class="textarea tall" placeholder="Without a Gemini key, Tesseract.js runs here (works best on block/print writing). For cursive sheets, add your Gemini key in Settings (reads photos directly) or click 🎤 Dictate Sheet to read your lines aloud..."></textarea>
             <div class="helper-note" id="submissionFormatHint"></div>
           </div>
         </div>

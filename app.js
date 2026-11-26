@@ -848,18 +848,64 @@ async function runManualTesseract() {
       s.uploaded_images.map((i) => i.dataUrl),
       (msg) => { statusBar.textContent = `Tesseract.js OCR — ${msg}`; }
     );
+    const box = document.getElementById("submissionTextArea");
+    const prevOcr = s.ocr_text || "";
     s.ocr_text = ocr_text;
     s.ocr_confidence = ocr_confidence;
-    if (ocr_text) {
-      const box = document.getElementById("submissionTextArea");
-      box.value = [box.value.trim(), ocr_text].filter(Boolean).join("\n\n");
-      statusBar.textContent = `Tesseract.js OCR complete (${Math.round(ocr_confidence * 100)}% confidence). Review/fix any handwriting typos on the right.`;
+    // Replace prior OCR text instead of duplicating on repeated clicks
+    if (box.value.trim() === "" || box.value.trim() === prevOcr.trim()) {
+      box.value = ocr_text;
+    } else if (ocr_text) {
+      box.value = [box.value.replace(prevOcr, "").trim(), ocr_text].filter(Boolean).join("\n\n");
+    }
+    if (ocr_text && ocr_confidence >= 0.65) {
+      statusBar.textContent = `Tesseract.js OCR complete (${Math.round(ocr_confidence * 100)}% confidence). Review/edit on the right.`;
     } else {
-      statusBar.textContent = "No clear text recognized by Tesseract.js — please type your answer or add a Gemini key for direct vision grading.";
+      statusBar.textContent = `Low OCR confidence (${Math.round((ocr_confidence || 0) * 100)}%): Tesseract.js is designed for printed text, not cursive handwriting. Add a Gemini API key in Settings for direct handwriting reading, or use 🎤 Dictate Sheet / edit text on the right.`;
     }
   } catch (err) {
     statusBar.textContent = `OCR error: ${err.message}`;
   }
+}
+
+let activeSpeechRec = null;
+function toggleVoiceDictation() {
+  const btn = document.getElementById("btnVoiceDictate");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert("Browser speech recognition is not supported here. Use Chrome/Safari or type/paste your answer.");
+    return;
+  }
+  if (activeSpeechRec) {
+    activeSpeechRec.stop();
+    activeSpeechRec = null;
+    if (btn) btn.textContent = "🎤 Dictate Sheet";
+    return;
+  }
+  const rec = new SR();
+  rec.lang = "en-IN";
+  rec.continuous = true;
+  rec.interimResults = false;
+  rec.onresult = (ev) => {
+    const box = document.getElementById("submissionTextArea");
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      if (ev.results[i].isFinal) {
+        const line = ev.results[i][0].transcript.trim();
+        if (line) box.value = box.value.trim() ? `${box.value.trim()}\n${line}` : line;
+      }
+    }
+  };
+  rec.onerror = () => {
+    activeSpeechRec = null;
+    if (btn) btn.textContent = "🎤 Dictate Sheet";
+  };
+  rec.onend = () => {
+    activeSpeechRec = null;
+    if (btn) btn.textContent = "🎤 Dictate Sheet";
+  };
+  activeSpeechRec = rec;
+  rec.start();
+  if (btn) btn.textContent = "⏹ Stop Dictating";
 }
 
 async function confirmSubmitForEvaluation() {

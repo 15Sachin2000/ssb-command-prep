@@ -56,16 +56,47 @@ const SSBEvaluator = (() => {
     });
   }
 
+  async function preprocessForOCR(dataUrl) {
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = dataUrl;
+      });
+      const scale = Math.min(2.0, Math.max(1.0, 1800 / Math.max(img.width, img.height)));
+      const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      const id = ctx.getImageData(0, 0, w, h);
+      const d = id.data;
+      // Convert to high-contrast grayscale to strip warm paper tint & desk shadows
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        const boosted = Math.min(255, Math.max(0, (lum - 128) * 1.65 + 128));
+        d[i] = d[i + 1] = d[i + 2] = boosted;
+      }
+      ctx.putImageData(id, 0, 0);
+      return canvas.toDataURL("image/png");
+    } catch (_) {
+      return dataUrl;
+    }
+  }
+
   async function runTesseractOCR(imageDataUrls, onProgress) {
     if (!window.Tesseract) {
-      throw new Error("Tesseract.js failed to load from CDN. Check internet connection or type/paste text manually.");
+      throw new Error("Tesseract.js failed to load from CDN. Check internet connection or type/dictate text manually.");
     }
     const texts = [];
     let confSum = 0;
     let confCount = 0;
 
     for (let i = 0; i < imageDataUrls.length; i++) {
-      const res = await window.Tesseract.recognize(imageDataUrls[i], "eng", {
+      if (onProgress) onProgress(`Preprocessing sheet ${i + 1}/${imageDataUrls.length}...`);
+      const prepped = await preprocessForOCR(imageDataUrls[i]);
+      const res = await window.Tesseract.recognize(prepped, "eng", {
         logger: (m) => {
           if (onProgress && m.status === "recognizing text") {
             onProgress(`Sheet ${i + 1}/${imageDataUrls.length}: ${Math.round((m.progress || 0) * 100)}%`);
