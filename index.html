@@ -113,12 +113,16 @@
             </div>
             <textarea id="submissionTextArea" class="textarea tall" placeholder="Without a Gemini key, Tesseract.js runs here (works best on block/print writing). For cursive sheets, add your Gemini key in Settings (reads photos directly) or click 🎤 Dictate Sheet to read your lines aloud..."></textarea>
             <div class="helper-note" id="submissionFormatHint"></div>
+            <div id="submitErrorBar" class="badge bad hidden" style="margin-top:10px;padding:10px 12px;border-radius:9px;display:block;"></div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-ghost" onclick="closeSubmitModal()">Cancel</button>
-        <button class="btn btn-primary" id="btnRunEvaluation" onclick="confirmSubmitForEvaluation()">
+        <button class="btn btn-ghost" id="btnRunLocalEval" onclick="confirmSubmitForEvaluation(true)">
+          Evaluate Without AI (Local Rubric)
+        </button>
+        <button class="btn btn-primary" id="btnRunEvaluation" onclick="confirmSubmitForEvaluation(false)">
           Run SSB Assessor Evaluation →
         </button>
       </div>
@@ -135,7 +139,8 @@
         </div>
         <div class="flex-row">
           <button class="btn btn-primary btn-sm" onclick="copyReportForChat(state.currentInspectAttemptId, this)">📋 Copy Report for Chat</button>
-          <button class="btn btn-ghost btn-sm" id="btnReEvalGemini" onclick="reEvaluateCurrentAttempt()">↻ Re-Evaluate</button>
+          <button class="btn btn-ghost btn-sm" id="btnReEvalLocal" onclick="reEvaluateCurrentAttempt(true)">Evaluate Without AI</button>
+          <button class="btn btn-ghost btn-sm" id="btnReEvalGemini" onclick="reEvaluateCurrentAttempt(false)">↻ Retry with AI</button>
           <button class="btn-icon" onclick="closeEvalModal()">✕</button>
         </div>
       </div>

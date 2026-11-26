@@ -804,6 +804,7 @@ function openSubmitModal(cfg) {
   document.getElementById("submissionTextArea").value = "";
   document.getElementById("uploadedThumbList").innerHTML = "";
   document.getElementById("ocrStatusBar").classList.add("hidden");
+  document.getElementById("submitErrorBar").classList.add("hidden");
   document.getElementById("btnManualTesseract").classList.add("hidden");
   document.getElementById("ppdtBoxCapture").classList.toggle("hidden", cfg.test_type !== "PPDT");
   document.getElementById("ppdtBoxChars").value = "";
@@ -908,21 +909,35 @@ function toggleVoiceDictation() {
   if (btn) btn.textContent = "⏹ Stop Dictating";
 }
 
-async function confirmSubmitForEvaluation() {
+async function confirmSubmitForEvaluation(forceLocal = false) {
   const s = state.pendingSubmission; if (!s) return;
+  const errBar = document.getElementById("submitErrorBar");
+  if (errBar) errBar.classList.add("hidden");
   const text = document.getElementById("submissionTextArea").value.trim();
   const hasGemini = Boolean((state.config?.gemini_api_key || "").trim());
   if (!text && !s.uploaded_images.length) {
-    alert("Please upload your handwritten paper photo(s) or type your answer.");
+    if (errBar) {
+      errBar.classList.remove("hidden");
+      errBar.textContent = "Please upload your handwritten paper photo(s) or type/dictate your answer first.";
+    }
     return;
   }
-  if (!text && s.uploaded_images.length && !hasGemini) {
-    alert("No Gemini API key is set and no OCR text is present yet. Wait for Tesseract OCR or type your answer.");
+  if (!text && s.uploaded_images.length && (forceLocal || !hasGemini)) {
+    if (errBar) {
+      errBar.classList.remove("hidden");
+      errBar.innerHTML = `No answer text found for Local Rubric evaluation. Wait for Tesseract OCR, click <strong>🎤 Dictate Sheet</strong>, or type your lines on the right.
+        <div class="flex-row" style="margin-top:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="runManualTesseract()">↻ Run Browser OCR</button>
+          <button class="btn btn-ghost btn-sm" onclick="openSettingsModal()">⚙ Add Gemini Key</button>
+        </div>`;
+    }
     return;
   }
 
   const btn = document.getElementById("btnRunEvaluation");
-  btn.disabled = true; btn.textContent = "Evaluating...";
+  const btnLocal = document.getElementById("btnRunLocalEval");
+  btn.disabled = true; if (btnLocal) btnLocal.disabled = true;
+  btn.textContent = forceLocal ? "Running Local Rubric..." : "Evaluating...";
   if (s.test_type === "PPDT") {
     s.prompt_payload.ppdt_box = {
       characters: document.getElementById("ppdtBoxChars").value.trim(),
@@ -939,6 +954,7 @@ async function confirmSubmitForEvaluation() {
       planned_sec: s.duration_planned_sec,
       actual_sec: s.duration_actual_sec,
       ebookMap: state.ebookMap,
+      force_local: forceLocal,
     });
     const saved = await SSBStorage.saveAttempt({
       test_type: s.test_type, deck_id: s.deck_id, deck_name: s.deck_name,
@@ -957,9 +973,19 @@ async function confirmSubmitForEvaluation() {
     renderCurrentView();
     openEvalModal(saved);
   } catch (err) {
-    alert("Evaluation failed: " + err.message);
+    if (errBar) {
+      errBar.classList.remove("hidden");
+      errBar.innerHTML = `<div>⚠ Evaluation error: ${esc(err.message)}</div>
+        <div class="flex-row" style="margin-top:8px;">
+          <button class="btn btn-primary btn-sm" onclick="confirmSubmitForEvaluation(false)">↻ Retry AI Evaluation</button>
+          <button class="btn btn-ghost btn-sm" onclick="confirmSubmitForEvaluation(true)">Evaluate Without AI (Local Rubric)</button>
+        </div>`;
+    } else {
+      alert("Evaluation failed: " + err.message);
+    }
   } finally {
-    btn.disabled = false; btn.textContent = "Run SSB Assessor Evaluation →";
+    btn.disabled = false; if (btnLocal) btnLocal.disabled = false;
+    btn.textContent = "Run SSB Assessor Evaluation →";
   }
 }
 
@@ -983,7 +1009,18 @@ function openEvalModal(att) {
 
   document.getElementById("evalModalBody").innerHTML = `
     <div class="stack">
-      ${ev.gemini_error ? `<div class="badge bad" style="padding:10px 14px;border-radius:9px;">⚠ Gemini API fallback: ${esc(ev.gemini_error)} — evaluated via Local SSB Rubric.</div>` : ""}
+      ${ev.gemini_error ? `
+        <div class="card" style="background:var(--danger-soft);border-color:rgba(224,108,108,0.45);padding:12px 14px;">
+          <div style="color:#fca5a5;font-size:12.5px;margin-bottom:8px;">
+            <strong>⚠ Gemini AI Error:</strong> ${esc(ev.gemini_error)} — currently showing Local SSB Rubric fallback.
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-primary btn-sm" onclick="reEvaluateCurrentAttempt(false)">↻ Retry with Gemini AI</button>
+            <button class="btn btn-ghost btn-sm" onclick="reEvaluateCurrentAttempt(true)">Evaluate Without AI (Local Rubric)</button>
+            <button class="btn btn-ghost btn-sm" onclick="openSettingsModal()">⚙ Change Model / API Key</button>
+            <button class="btn btn-ghost btn-sm" onclick="copyReportForChat(state.currentInspectAttemptId, this)">📋 Copy for AI Chat</button>
+          </div>
+        </div>` : ""}
       <div class="card" style="background:var(--bg-elev);">
         <div class="flex-row" style="justify-content:space-between;"><div><div class="kpi-label">Assessor Verdict</div><h3 style="margin:4px 0;color:var(--accent);">${esc(att.verdict)}</h3></div><div class="timer-box" style="font-size:26px;min-width:110px;">${att.overall_score}/10</div></div>
         <div class="flex-row" style="margin-top:10px;">${metricsRows}</div>
@@ -1005,32 +1042,49 @@ function openEvalModal(att) {
 }
 function closeEvalModal() { document.getElementById("evalModal").classList.add("hidden"); }
 
-async function reEvaluateCurrentAttempt() {
+async function reEvaluateCurrentAttempt(forceLocal = false) {
   if (!state.currentInspectAttemptId) return;
   const att = await SSBStorage.getAttempt(state.currentInspectAttemptId); if (!att) return;
   const btn = document.getElementById("btnReEvalGemini");
-  btn.disabled = true; btn.textContent = "Re-evaluating...";
+  const btnLocal = document.getElementById("btnReEvalLocal");
+  if (btn) btn.disabled = true;
+  if (btnLocal) btnLocal.disabled = true;
+  if (btn) btn.textContent = forceLocal ? "Running Local..." : "Retrying AI...";
   try {
+    let textToUse = att.submitted_text || "";
+    // If re-evaluating offline on a photo-only attempt with no text yet, run Tesseract OCR first
+    if (forceLocal && (!textToUse || textToUse === "(Handwritten Sheet Photo Submitted)") && (att.uploaded_images || []).length) {
+      try {
+        const ocr = await SSBEvaluator.runTesseractOCR(att.uploaded_images.map((i) => i.dataUrl));
+        if (ocr.ocr_text) textToUse = ocr.ocr_text;
+      } catch (_) {}
+    }
     const ev = await SSBEvaluator.evaluateSubmission({
       test_type: att.test_type, prompt_payload: att.prompt_payload,
-      submitted_text: att.submitted_text, uploaded_images: att.uploaded_images || [],
+      submitted_text: textToUse || "(Handwritten Sheet Photo Submitted)", uploaded_images: att.uploaded_images || [],
       planned_sec: att.duration_planned_sec, actual_sec: att.duration_actual_sec,
       ebookMap: state.ebookMap,
+      force_local: forceLocal,
     });
     const updated = {
       ...att,
+      submitted_text: textToUse,
       evaluator_engine: ev.evaluator_engine,
       overall_score: Number(ev.overall_score || 0),
       verdict: ev.verdict || "",
       olq_scores: ev.olq_scores || {},
+      attempted_items: Number(ev.attempted_items ?? att.attempted_items),
       evaluation: ev,
     };
     await SSBStorage.updateAttempt(updated);
     await refreshProgress();
     openEvalModal(updated);
     renderCurrentView();
+  } catch (err) {
+    alert("Re-evaluation error: " + err.message);
   } finally {
-    btn.disabled = false; btn.textContent = "↻ Re-Evaluate";
+    if (btn) { btn.disabled = false; btn.textContent = "↻ Retry with AI"; }
+    if (btnLocal) btnLocal.disabled = false;
   }
 }
 
