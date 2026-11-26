@@ -113,6 +113,10 @@
             </div>
             <textarea id="submissionTextArea" class="textarea tall" placeholder="Without a Gemini key, Tesseract.js runs here (works best on block/print writing). For cursive sheets, add your Gemini key in Settings (reads photos directly) or click 🎤 Dictate Sheet to read your lines aloud..."></textarea>
             <div class="helper-note" id="submissionFormatHint"></div>
+            <div id="submitLoadingBar" class="loading-banner hidden" style="margin-top:10px;">
+              <div class="spinner"></div>
+              <span id="submitLoadingText">Evaluating your answer with SSB Assessor...</span>
+            </div>
             <div id="submitErrorBar" class="badge bad hidden" style="margin-top:10px;padding:10px 12px;border-radius:9px;display:block;"></div>
           </div>
         </div>
@@ -198,7 +202,7 @@
       </div>
       <div class="modal-footer">
         <button class="btn btn-ghost" onclick="closeSettingsModal()">Close</button>
-        <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+        <button class="btn btn-primary" id="btnSaveSettings" onclick="saveSettings()">Save Settings</button>
       </div>
     </div>
   </div>

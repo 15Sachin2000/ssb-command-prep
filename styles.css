@@ -307,6 +307,20 @@ table.tbl tr:hover td { background: rgba(255, 255, 255, 0.02); }
   max-height: 460px; overflow-y: auto;
 }
 
+.loading-banner {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 10px;
+  background: var(--info-soft); border: 1px solid rgba(94, 164, 230, 0.4);
+  color: #cfe6fc; font-size: 13px; font-weight: 500;
+}
+.spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--accent);
+  animation: spin 0.75s linear infinite; flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
 @media (max-width: 960px) {
   .app-shell { grid-template-columns: 1fr; }
   .sidebar { position: relative; height: auto; }

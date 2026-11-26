@@ -14,6 +14,7 @@ const state = {
   audioCtx: null,
   pendingSubmission: null,
   currentInspectAttemptId: null,
+  busy: { oir: false, ocr: false, submitting: false, reEval: false, models: false, restoring: false },
   oirSession: null,
   ppdtSession: null,
   tatSession: null,
@@ -331,7 +332,7 @@ function renderOIR(el) {
     <div class="arena">
       <div class="arena-hud">
         <div><span class="badge info">OIR TEST</span><strong style="margin-left:8px;font-size:16px;">${esc(sess.set.name)}</strong><div class="muted small">Attempted: <span id="oirAttemptCount">0</span>/${sess.set.questions.length} • No negative marking</div></div>
-        <div class="flex-row"><div class="timer-box" id="oirTimer">${fmtTime(sess.remaining)}</div><button class="btn btn-primary" onclick="submitOIR()">Submit &amp; Grade OIR</button><button class="btn btn-ghost btn-sm" onclick="cancelOIR()">Exit</button></div>
+        <div class="flex-row"><div class="timer-box" id="oirTimer">${fmtTime(sess.remaining)}</div><button class="btn btn-primary" id="btnSubmitOIR" onclick="submitOIR()">Submit &amp; Grade OIR</button><button class="btn btn-ghost btn-sm" id="btnCancelOIR" onclick="cancelOIR()">Exit</button></div>
       </div>
       <div>
         ${sess.set.questions.map((q) => `
@@ -371,27 +372,36 @@ function pickOIROption(qNum, optKey, btn) {
 }
 function cancelOIR() { clearRunningTimer(); state.oirSession = null; renderCurrentView(); }
 async function submitOIR() {
-  if (!state.oirSession) return;
+  if (!state.oirSession || state.busy.oir) return;
+  state.busy.oir = true;
   clearRunningTimer();
-  const sess = state.oirSession;
-  const actual = Math.max(1, Math.round((Date.now() - sess.startedAt) / 1000));
-  const ev = await SSBEvaluator.evaluateSubmission({
-    test_type: "OIR", prompt_payload: { questions: sess.set.questions },
-    answers_map: sess.answers, planned_sec: sess.planned, actual_sec: actual,
-  });
-  const saved = await SSBStorage.saveAttempt({
-    test_type: "OIR", deck_id: sess.set.id, deck_name: sess.set.name, mode: "interactive",
-    duration_planned_sec: sess.planned, duration_actual_sec: actual,
-    total_items: sess.set.questions.length, attempted_items: ev.attempted_items,
-    prompt_payload: { questions: sess.set.questions }, submitted_text: JSON.stringify(sess.answers),
-    ocr_text: "", ocr_confidence: 0, uploaded_images: [],
-    evaluator_engine: ev.evaluator_engine, overall_score: ev.overall_score,
-    verdict: ev.verdict, olq_scores: ev.olq_scores, evaluation: ev,
-  });
-  state.oirSession = null;
-  await refreshProgress();
-  renderCurrentView();
-  openEvalModal(saved);
+  const btnSub = document.getElementById("btnSubmitOIR");
+  const btnCan = document.getElementById("btnCancelOIR");
+  if (btnSub) { btnSub.disabled = true; btnSub.textContent = "Grading OIR..."; }
+  if (btnCan) btnCan.disabled = true;
+  try {
+    const sess = state.oirSession;
+    const actual = Math.max(1, Math.round((Date.now() - sess.startedAt) / 1000));
+    const ev = await SSBEvaluator.evaluateSubmission({
+      test_type: "OIR", prompt_payload: { questions: sess.set.questions },
+      answers_map: sess.answers, planned_sec: sess.planned, actual_sec: actual,
+    });
+    const saved = await SSBStorage.saveAttempt({
+      test_type: "OIR", deck_id: sess.set.id, deck_name: sess.set.name, mode: "interactive",
+      duration_planned_sec: sess.planned, duration_actual_sec: actual,
+      total_items: sess.set.questions.length, attempted_items: ev.attempted_items,
+      prompt_payload: { questions: sess.set.questions }, submitted_text: JSON.stringify(sess.answers),
+      ocr_text: "", ocr_confidence: 0, uploaded_images: [],
+      evaluator_engine: ev.evaluator_engine, overall_score: ev.overall_score,
+      verdict: ev.verdict, olq_scores: ev.olq_scores, evaluation: ev,
+    });
+    state.oirSession = null;
+    await refreshProgress();
+    renderCurrentView();
+    openEvalModal(saved);
+  } finally {
+    state.busy.oir = false;
+  }
 }
 
 // ---------- 3. PPDT ----------
@@ -804,19 +814,31 @@ function openSubmitModal(cfg) {
   document.getElementById("submissionTextArea").value = "";
   document.getElementById("uploadedThumbList").innerHTML = "";
   document.getElementById("ocrStatusBar").classList.add("hidden");
+  document.getElementById("submitLoadingBar").classList.add("hidden");
   document.getElementById("submitErrorBar").classList.add("hidden");
   document.getElementById("btnManualTesseract").classList.add("hidden");
   document.getElementById("ppdtBoxCapture").classList.toggle("hidden", cfg.test_type !== "PPDT");
   document.getElementById("ppdtBoxChars").value = "";
   document.getElementById("ppdtBoxAction").value = "";
+  setModalBusy("submitModal", false);
   document.getElementById("submitModal").classList.remove("hidden");
 }
-function closeSubmitModal() { document.getElementById("submitModal").classList.add("hidden"); }
+function closeSubmitModal() {
+  if (state.busy.submitting || state.busy.ocr) return;
+  document.getElementById("submitModal").classList.add("hidden");
+}
+
+function setModalBusy(modalId, busy) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.querySelectorAll("button").forEach((b) => { b.disabled = busy; });
+}
 
 async function handlePaperFiles(fileList) {
-  const s = state.pendingSubmission; if (!s) return;
+  const s = state.pendingSubmission; if (!s || state.busy.submitting || state.busy.ocr) return;
   const statusBar = document.getElementById("ocrStatusBar");
   statusBar.classList.remove("hidden");
+  statusBar.textContent = "Loading selected sheet image(s)...";
 
   for (const file of fileList) {
     const dataUrl = await new Promise((resolve) => {
@@ -840,20 +862,22 @@ async function handlePaperFiles(fileList) {
 }
 
 async function runManualTesseract() {
-  const s = state.pendingSubmission; if (!s || !s.uploaded_images.length) return;
+  const s = state.pendingSubmission;
+  if (!s || !s.uploaded_images.length || state.busy.ocr || state.busy.submitting) return;
+  state.busy.ocr = true;
+  setModalBusy("submitModal", true);
   const statusBar = document.getElementById("ocrStatusBar");
   statusBar.classList.remove("hidden");
-  statusBar.textContent = "Running Tesseract.js OCR in your browser...";
+  statusBar.innerHTML = `<div class="flex-row"><div class="spinner"></div><span>Running Tesseract.js OCR in your browser...</span></div>`;
   try {
     const { ocr_text, ocr_confidence } = await SSBEvaluator.runTesseractOCR(
       s.uploaded_images.map((i) => i.dataUrl),
-      (msg) => { statusBar.textContent = `Tesseract.js OCR — ${msg}`; }
+      (msg) => { statusBar.innerHTML = `<div class="flex-row"><div class="spinner"></div><span>Tesseract.js OCR — ${esc(msg)}</span></div>`; }
     );
     const box = document.getElementById("submissionTextArea");
     const prevOcr = s.ocr_text || "";
     s.ocr_text = ocr_text;
     s.ocr_confidence = ocr_confidence;
-    // Replace prior OCR text instead of duplicating on repeated clicks
     if (box.value.trim() === "" || box.value.trim() === prevOcr.trim()) {
       box.value = ocr_text;
     } else if (ocr_text) {
@@ -866,6 +890,9 @@ async function runManualTesseract() {
     }
   } catch (err) {
     statusBar.textContent = `OCR error: ${err.message}`;
+  } finally {
+    state.busy.ocr = false;
+    setModalBusy("submitModal", false);
   }
 }
 
@@ -910,8 +937,11 @@ function toggleVoiceDictation() {
 }
 
 async function confirmSubmitForEvaluation(forceLocal = false) {
-  const s = state.pendingSubmission; if (!s) return;
+  const s = state.pendingSubmission;
+  if (!s || state.busy.submitting || state.busy.ocr) return;
   const errBar = document.getElementById("submitErrorBar");
+  const loadBar = document.getElementById("submitLoadingBar");
+  const loadText = document.getElementById("submitLoadingText");
   if (errBar) errBar.classList.add("hidden");
   const text = document.getElementById("submissionTextArea").value.trim();
   const hasGemini = Boolean((state.config?.gemini_api_key || "").trim());
@@ -934,10 +964,22 @@ async function confirmSubmitForEvaluation(forceLocal = false) {
     return;
   }
 
+  state.busy.submitting = true;
+  setModalBusy("submitModal", true);
   const btn = document.getElementById("btnRunEvaluation");
   const btnLocal = document.getElementById("btnRunLocalEval");
-  btn.disabled = true; if (btnLocal) btnLocal.disabled = true;
-  btn.textContent = forceLocal ? "Running Local Rubric..." : "Evaluating...";
+  btn.textContent = forceLocal ? "Evaluating Offline..." : "Evaluating with AI...";
+  if (btnLocal && forceLocal) btnLocal.textContent = "Running Local Rubric...";
+  if (loadBar) {
+    loadBar.classList.remove("hidden");
+    if (loadText) {
+      loadText.textContent = forceLocal
+        ? "Running Local DIPR SSB Rubric..."
+        : hasGemini
+        ? "Evaluating your handwritten sheet & stimulus with Gemini AI (auto-failover enabled)..."
+        : "Evaluating with Local DIPR SSB Rubric...";
+    }
+  }
   if (s.test_type === "PPDT") {
     s.prompt_payload.ppdt_box = {
       characters: document.getElementById("ppdtBoxChars").value.trim(),
@@ -968,6 +1010,8 @@ async function confirmSubmitForEvaluation(forceLocal = false) {
       evaluator_engine: ev.evaluator_engine, overall_score: Number(ev.overall_score || 0),
       verdict: ev.verdict || "", olq_scores: ev.olq_scores || {}, evaluation: ev,
     });
+    state.busy.submitting = false;
+    setModalBusy("submitModal", false);
     closeSubmitModal();
     await refreshProgress();
     renderCurrentView();
@@ -984,8 +1028,11 @@ async function confirmSubmitForEvaluation(forceLocal = false) {
       alert("Evaluation failed: " + err.message);
     }
   } finally {
-    btn.disabled = false; if (btnLocal) btnLocal.disabled = false;
+    state.busy.submitting = false;
+    setModalBusy("submitModal", false);
+    if (loadBar) loadBar.classList.add("hidden");
     btn.textContent = "Run SSB Assessor Evaluation →";
+    if (btnLocal) btnLocal.textContent = "Evaluate Without AI (Local Rubric)";
   }
 }
 
@@ -1009,6 +1056,10 @@ function openEvalModal(att) {
 
   document.getElementById("evalModalBody").innerHTML = `
     <div class="stack">
+      <div id="evalLoadingBar" class="loading-banner hidden">
+        <div class="spinner"></div>
+        <span id="evalLoadingText">Re-evaluating your response with SSB Assessor...</span>
+      </div>
       ${ev.gemini_error ? `
         <div class="card" style="background:var(--danger-soft);border-color:rgba(224,108,108,0.45);padding:12px 14px;">
           <div style="color:#fca5a5;font-size:12.5px;margin-bottom:8px;">
@@ -1038,21 +1089,36 @@ function openEvalModal(att) {
       </div>
       ${itemRows ? `<div class="card"><div class="card-header"><h4 class="card-title">Item-by-Item Feedback &amp; Officer Model Corrections</h4></div><div class="table-wrap" style="max-height:360px;overflow-y:auto;"><table class="tbl"><thead><tr><th>Prompt</th><th>Your Response</th><th>Officer Model</th><th>Judgment</th></tr></thead><tbody>${itemRows}</tbody></table></div></div>` : ""}
     </div>`;
+  setModalBusy("evalModal", false);
   document.getElementById("evalModal").classList.remove("hidden");
 }
-function closeEvalModal() { document.getElementById("evalModal").classList.add("hidden"); }
+function closeEvalModal() {
+  if (state.busy.reEval) return;
+  document.getElementById("evalModal").classList.add("hidden");
+}
 
 async function reEvaluateCurrentAttempt(forceLocal = false) {
-  if (!state.currentInspectAttemptId) return;
-  const att = await SSBStorage.getAttempt(state.currentInspectAttemptId); if (!att) return;
+  if (!state.currentInspectAttemptId || state.busy.reEval) return;
+  state.busy.reEval = true;
+  setModalBusy("evalModal", true);
   const btn = document.getElementById("btnReEvalGemini");
   const btnLocal = document.getElementById("btnReEvalLocal");
-  if (btn) btn.disabled = true;
-  if (btnLocal) btnLocal.disabled = true;
-  if (btn) btn.textContent = forceLocal ? "Running Local..." : "Retrying AI...";
+  const loadBar = document.getElementById("evalLoadingBar");
+  const loadText = document.getElementById("evalLoadingText");
+  if (btn) btn.textContent = forceLocal ? "↻ Retry with AI" : "⏳ Evaluating AI...";
+  if (btnLocal && forceLocal) btnLocal.textContent = "⏳ Running Local...";
+  if (loadBar) {
+    loadBar.classList.remove("hidden");
+    if (loadText) {
+      loadText.textContent = forceLocal
+        ? "Re-evaluating offline using Tesseract OCR + Local DIPR SSB Rubric..."
+        : "Re-evaluating with Gemini Multimodal AI (automatic 503/429 failover active)...";
+    }
+  }
   try {
+    const att = await SSBStorage.getAttempt(state.currentInspectAttemptId);
+    if (!att) return;
     let textToUse = att.submitted_text || "";
-    // If re-evaluating offline on a photo-only attempt with no text yet, run Tesseract OCR first
     if (forceLocal && (!textToUse || textToUse === "(Handwritten Sheet Photo Submitted)") && (att.uploaded_images || []).length) {
       try {
         const ocr = await SSBEvaluator.runTesseractOCR(att.uploaded_images.map((i) => i.dataUrl));
@@ -1078,13 +1144,17 @@ async function reEvaluateCurrentAttempt(forceLocal = false) {
     };
     await SSBStorage.updateAttempt(updated);
     await refreshProgress();
+    state.busy.reEval = false;
     openEvalModal(updated);
     renderCurrentView();
   } catch (err) {
     alert("Re-evaluation error: " + err.message);
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = "↻ Retry with AI"; }
-    if (btnLocal) btnLocal.disabled = false;
+    state.busy.reEval = false;
+    setModalBusy("evalModal", false);
+    if (loadBar) loadBar.classList.add("hidden");
+    if (btn) btn.textContent = "↻ Retry with AI";
+    if (btnLocal) btnLocal.textContent = "Evaluate Without AI";
   }
 }
 
@@ -1139,10 +1209,14 @@ function saveSettings() {
 }
 
 async function fetchAvailableGeminiModels(btnEl) {
+  if (state.busy.models) return;
   const key = document.getElementById("cfgGeminiKey").value.trim();
   if (!key) { alert("Paste your Gemini API key first."); return; }
+  state.busy.models = true;
   const orig = btnEl.textContent;
-  btnEl.disabled = true; btnEl.textContent = "Testing & Loading...";
+  const btnSave = document.getElementById("btnSaveSettings");
+  btnEl.disabled = true; btnEl.textContent = "⏳ Testing & Loading...";
+  if (btnSave) btnSave.disabled = true;
   try {
     const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -1190,7 +1264,9 @@ async function fetchAvailableGeminiModels(btnEl) {
     alert("Could not load models: " + err.message);
     btnEl.textContent = orig;
   } finally {
+    state.busy.models = false;
     btnEl.disabled = false;
+    if (btnSave) btnSave.disabled = false;
   }
 }
 
@@ -1204,7 +1280,10 @@ async function downloadBackupJSON() {
 }
 
 async function restoreBackupJSON(inp) {
+  if (state.busy.restoring) return;
   const file = inp.files?.[0]; if (!file) return;
+  state.busy.restoring = true;
+  setModalBusy("settingsModal", true);
   try {
     const txt = await file.text();
     await SSBStorage.importAllBackup(txt);
@@ -1214,6 +1293,11 @@ async function restoreBackupJSON(inp) {
     renderCurrentView();
     alert("Backup restored into this browser!");
   } catch (err) { alert("Restore failed: " + err.message); }
+  finally {
+    state.busy.restoring = false;
+    setModalBusy("settingsModal", false);
+    inp.value = "";
+  }
 }
 
 window.addEventListener("DOMContentLoaded", init);
