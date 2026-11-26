@@ -194,25 +194,57 @@ Return ONLY valid JSON matching this schema:
 }`;
     parts.push({ text: systemPrompt });
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(api_key)}`;
-    try {
+    async function invokeModel(targetModel) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(api_key)}`;
       const resp = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: { responseMimeType: "application/json", temperature: 0.25 },
+          contents: [{ role: "user", parts }],
+          generationConfig: { responseMimeType: "application/json" },
         }),
       });
       if (!resp.ok) {
         const errTxt = await resp.text();
-        return { parsed: null, error: `Gemini HTTP ${resp.status}: ${errTxt.slice(0, 260)}` };
+        return { ok: false, status: resp.status, errTxt };
       }
       const raw = await resp.json();
-      const textOut = raw?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      let textOut = raw?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      textOut = textOut.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
       const parsed = JSON.parse(textOut);
-      parsed.evaluator_engine = `gemini-multimodal (${model})`;
-      return { parsed, error: null };
+      parsed.evaluator_engine = `gemini-multimodal (${targetModel})`;
+      return { ok: true, parsed };
+    }
+
+    try {
+      const tried = new Set();
+      let currentModel = model || "gemini-3.8-flash";
+      const candidates = [currentModel, "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.1-pro-preview"];
+      let lastErr = "";
+
+      for (let step = 0; step < candidates.length; step++) {
+        const m = candidates[step];
+        if (!m || tried.has(m)) continue;
+        tried.add(m);
+        const res = await invokeModel(m);
+        if (res.ok) {
+          if (m !== model) {
+            SSBStorage.saveConfig({ gemini_model: m });
+          }
+          return { parsed: res.parsed, error: null };
+        }
+        lastErr = `Gemini HTTP ${res.status}: ${res.errTxt.slice(0, 260)}`;
+        if (res.status === 404) {
+          // If Google explicitly names the replacement model in the 404 message, prioritize it next
+          const hint = res.errTxt.match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
+          if (hint && hint[1] && !tried.has(hint[1])) {
+            candidates.splice(step + 1, 0, hint[1]);
+          }
+          continue;
+        }
+        break; // Non-404 error (e.g. 401 bad key or 429 quota) -> don't loop models
+      }
+      return { parsed: null, error: lastErr };
     } catch (err) {
       return { parsed: null, error: `Gemini request error: ${err.message}` };
     }
@@ -661,7 +693,7 @@ Return ONLY valid JSON matching this schema:
 
     const cfg = SSBStorage.loadConfig();
     const apiKey = (cfg.gemini_api_key || "").trim();
-    const model = cfg.gemini_model || "gemini-2.5-flash";
+    const model = cfg.gemini_model || "gemini-3.8-flash";
     let geminiErr = null;
 
     if (apiKey && !force_local) {

@@ -173,11 +173,11 @@
               <button class="btn btn-ghost btn-sm" type="button" onclick="fetchAvailableGeminiModels(this)">↻ Load Models for My Key</button>
             </div>
             <select class="input" id="cfgGeminiModel" onchange="document.getElementById('cfgGeminiModelCustom').value = this.value">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Free Tier — Fast Multimodal)</option>
-              <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (Pro Reasoning — Best Judgment)</option>
-              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Everyday Workhorse)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (Free Tier — Recommended Default)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Free Tier — Coding &amp; Reasoning)</option>
+              <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (Pro Reasoning)</option>
             </select>
-            <input class="input" id="cfgGeminiModelCustom" style="margin-top:6px;" placeholder="Or type exact model ID (e.g. gemini-3.1-pro-preview)" />
+            <input class="input" id="cfgGeminiModelCustom" style="margin-top:6px;" placeholder="Or type exact model ID (e.g. gemini-3.8-flash)" />
           </div>
           <hr class="sep" />
           <div>

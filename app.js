@@ -142,7 +142,7 @@ function updateHeaderStats() {
   const btext = document.getElementById("engineBadgeText");
   if ((state.config?.gemini_api_key || "").trim()) {
     badge.classList.add("gemini");
-    btext.textContent = `AI: Your Gemini (${state.config.gemini_model || "gemini-2.5-flash"})`;
+    btext.textContent = `AI: Your Gemini (${state.config.gemini_model || "gemini-3.8-flash"})`;
   } else {
     badge.classList.remove("gemini");
     btext.textContent = "AI: Tesseract.js + Local Rubric";
@@ -1063,7 +1063,7 @@ function openSettingsModal() {
   document.getElementById("cfgEntry").value = c.entry || "SSC (Tech)-68 (Apr 2027)";
   document.getElementById("cfgBoard").value = c.board || "Selection Centre North, Jalandhar";
   document.getElementById("cfgGeminiKey").value = c.gemini_api_key || "";
-  const mdl = c.gemini_model || "gemini-2.5-flash";
+  const mdl = c.gemini_model || "gemini-3.8-flash";
   const sel = document.getElementById("cfgGeminiModel");
   if ([...sel.options].some((o) => o.value === mdl)) sel.value = mdl;
   document.getElementById("cfgGeminiModelCustom").value = mdl;
@@ -1078,7 +1078,7 @@ function saveSettings() {
     entry: document.getElementById("cfgEntry").value.trim(),
     board: document.getElementById("cfgBoard").value.trim(),
     gemini_api_key: document.getElementById("cfgGeminiKey").value.trim(),
-    gemini_model: customMdl || selMdl || "gemini-2.5-flash",
+    gemini_model: customMdl || selMdl || "gemini-3.8-flash",
   });
   updateHeaderStats();
   closeSettingsModal();
@@ -1088,22 +1088,50 @@ async function fetchAvailableGeminiModels(btnEl) {
   const key = document.getElementById("cfgGeminiKey").value.trim();
   if (!key) { alert("Paste your Gemini API key first."); return; }
   const orig = btnEl.textContent;
-  btnEl.disabled = true; btnEl.textContent = "Loading...";
+  btnEl.disabled = true; btnEl.textContent = "Testing & Loading...";
   try {
     const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
-    const models = (data.models || [])
+    const allModels = (data.models || [])
       .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent") && /gemini/i.test(m.name))
       .map((m) => m.name.replace(/^models\//, ""));
-    if (!models.length) throw new Error("No generateContent Gemini models returned for this key.");
+    // Prioritize modern Gemini 3.x/4.x models over legacy 1.x/2.x (which 404 for new keys)
+    const modern = allModels.filter((m) => !/^gemini-(1|2)\./i.test(m));
+    const displayList = modern.length ? modern : allModels;
+    if (!displayList.length) throw new Error("No generateContent Gemini models returned for this key.");
+
     const sel = document.getElementById("cfgGeminiModel");
-    sel.innerHTML = models.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
-    const preferred = models.find((m) => m === "gemini-2.5-flash") || models.find((m) => m.includes("flash")) || models[0];
-    sel.value = preferred;
-    document.getElementById("cfgGeminiModelCustom").value = preferred;
-    btnEl.textContent = `✓ Loaded ${models.length} models`;
-    setTimeout(() => { btnEl.textContent = orig; }, 2200);
+    sel.innerHTML = displayList.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+
+    // Probe preferred candidates with a tiny 1-word test so the selected model is guaranteed live
+    const probeOrder = [
+      "gemini-3.8-flash",
+      "gemini-4-hydrogen",
+      "gemini-3.1-pro-preview",
+      ...displayList.filter((m) => /flash|hydrogen/i.test(m)),
+      ...displayList,
+    ].filter((v, i, a) => displayList.includes(v) && a.indexOf(v) === i);
+
+    let verified = displayList[0];
+    for (const candidate of probeOrder.slice(0, 6)) {
+      try {
+        const probeResp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "OK" }] }] }),
+          }
+        );
+        if (probeResp.ok) { verified = candidate; break; }
+      } catch (_) {}
+    }
+
+    sel.value = verified;
+    document.getElementById("cfgGeminiModelCustom").value = verified;
+    btnEl.textContent = `✓ Verified: ${verified}`;
+    setTimeout(() => { btnEl.textContent = orig; }, 3200);
   } catch (err) {
     alert("Could not load models: " + err.message);
     btnEl.textContent = orig;

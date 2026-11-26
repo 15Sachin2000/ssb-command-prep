@@ -45,8 +45,8 @@ const SSBStorage = (() => {
       const raw = localStorage.getItem(LS_CONFIG);
       if (raw) {
         const cfg = JSON.parse(raw);
-        if (cfg.gemini_model === "gemini-2.5-pro") {
-          cfg.gemini_model = "gemini-3.1-pro-preview";
+        if (!cfg.gemini_model || /^gemini-(1|2)\./i.test(cfg.gemini_model)) {
+          cfg.gemini_model = cfg.gemini_model === "gemini-2.5-pro" ? "gemini-3.1-pro-preview" : "gemini-3.8-flash";
         }
         return cfg;
       }
@@ -56,7 +56,7 @@ const SSBStorage = (() => {
       entry: "SSC (Tech)-68 (Apr 2027)",
       board: "Selection Centre North, Jalandhar",
       gemini_api_key: "",
-      gemini_model: "gemini-2.5-flash",
+      gemini_model: "gemini-3.8-flash",
     };
   }
 
