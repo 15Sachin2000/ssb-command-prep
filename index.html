@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSB Command Prep — Real-Time Simulator &amp; AI Assessor</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-crest">★</div>
+        <div>
+          <div class="brand-title">SSB COMMAND PREP</div>
+          <div class="brand-sub">SSC (Tech)-68 • Private Cloud Edition</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="mainNav">
+        <button class="nav-item active" data-tab="dashboard"><span class="nav-icon">◈</span><span>Command Dashboard</span></button>
+        <div class="nav-group-label">DAY 1 — SCREENING</div>
+        <button class="nav-item" data-tab="oir"><span class="nav-icon">◧</span><span>OIR Intelligence Test</span></button>
+        <button class="nav-item" data-tab="ppdt"><span class="nav-icon">◨</span><span>PPDT (30s + 4m + GD)</span></button>
+        <div class="nav-group-label">DAY 2 — PSYCHOLOGY</div>
+        <button class="nav-item" data-tab="tat"><span class="nav-icon">▣</span><span>TAT (12-Slide / Custom)</span></button>
+        <button class="nav-item" data-tab="wat"><span class="nav-icon">⚡</span><span>WAT (15s Word Projector)</span></button>
+        <button class="nav-item" data-tab="srt"><span class="nav-icon">◩</span><span>SRT (60 Situations / 30m)</span></button>
+        <button class="nav-item" data-tab="sdt"><span class="nav-icon">◪</span><span>SDT (5 Perspectives / 15m)</span></button>
+        <div class="nav-group-label">DAY 3–5 — GTO &amp; PI</div>
+        <button class="nav-item" data-tab="gto"><span class="nav-icon">▲</span><span>GPE, GD &amp; Lecturette</span></button>
+        <button class="nav-item" data-tab="piq"><span class="nav-icon">✦</span><span>PIQ &amp; Personal Interview</span></button>
+        <div class="nav-group-label">DOCTRINE &amp; CALL-UP</div>
+        <button class="nav-item" data-tab="research"><span class="nav-icon">▤</span><span>SSB Research &amp; Lesson Plans</span></button>
+        <button class="nav-item" data-tab="callup"><span class="nav-icon">✓</span><span>SSC(T)-68 Jalandhar Dossier</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-badge" id="engineBadge" onclick="openSettingsModal()">
+          <span class="dot"></span>
+          <span id="engineBadgeText">Checking AI Engine...</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openSettingsModal()">⚙ Candidate, Key &amp; Backup</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle">Command Dashboard</h1>
+          <p id="pageSubtitle">Isolated per-browser progress (IndexedDB + localStorage). Your data &amp; API key stay private in your browser.</p>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-ghost btn-sm" onclick="copyReportForChat(null, this)">📋 Copy Progress for AI Chat</button>
+          <div class="pill-stat">
+            <span class="label">Material Bank</span>
+            <span class="val" id="matSummary">Loading...</span>
+          </div>
+          <div class="pill-stat accent">
+            <span class="label">Readiness Avg</span>
+            <span class="val" id="topReadinessScore">—</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="viewContainer" class="view-container"></section>
+    </main>
+  </div>
+
+  <!-- Paper Submission + Browser OCR / Gemini Multimodal Modal -->
+  <div class="modal-backdrop hidden" id="submitModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="submitModalTitle">Submit Written Paper for AI Assessment</h2>
+          <p id="submitModalSub" class="muted"></p>
+        </div>
+        <button class="btn-icon" onclick="closeSubmitModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div>
+            <label class="field-label">1. Upload Handwritten Paper Photo(s)</label>
+            <div class="dropzone" id="paperDropzone">
+              <input type="file" id="paperFileInput" multiple accept="image/*" hidden />
+              <div class="dropzone-inner" onclick="document.getElementById('paperFileInput').click()">
+                <div class="dz-icon">📄</div>
+                <div><strong>Click to upload paper photo(s)</strong> or drag &amp; drop</div>
+                <div class="muted small">With Gemini Key: sent directly to Gemini Vision • Without Key: Tesseract.js OCR runs in your browser</div>
+              </div>
+            </div>
+            <div id="uploadedThumbList" class="thumb-list"></div>
+            <div class="flex-row" style="margin-top:8px;">
+              <button class="btn btn-ghost btn-sm hidden" id="btnManualTesseract" onclick="runManualTesseract()">↻ Run Browser OCR (Tesseract.js)</button>
+            </div>
+            <div id="ocrStatusBar" class="ocr-status hidden"></div>
+
+            <div id="ppdtBoxCapture" class="ppdt-box-capture hidden">
+              <label class="field-label">PPDT Box Details (From Your Sheet)</label>
+              <div class="grid-2">
+                <input class="input" id="ppdtBoxChars" placeholder="Characters (e.g. 2M 24yrs +)" />
+                <input class="input" id="ppdtBoxAction" placeholder="Action line (e.g. Organizing relief)" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label">2. Recognized / Typed Answer Text <span class="muted">(optional if submitting photo with Gemini key)</span></label>
+            <textarea id="submissionTextArea" class="textarea tall" placeholder="Without a Gemini key, Tesseract.js fills text here automatically when you upload a photo — or type/paste directly..."></textarea>
+            <div class="helper-note" id="submissionFormatHint"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeSubmitModal()">Cancel</button>
+        <button class="btn btn-primary" id="btnRunEvaluation" onclick="confirmSubmitForEvaluation()">
+          Run SSB Assessor Evaluation →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evaluation Result Inspector Modal -->
+  <div class="modal-backdrop hidden" id="evalModal">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="evalModalTitle">SSB Assessor Evaluation Report</h2>
+          <p id="evalModalMeta" class="muted"></p>
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-primary btn-sm" onclick="copyReportForChat(state.currentInspectAttemptId, this)">📋 Copy Report for Chat</button>
+          <button class="btn btn-ghost btn-sm" id="btnReEvalGemini" onclick="reEvaluateCurrentAttempt()">↻ Re-Evaluate</button>
+          <button class="btn-icon" onclick="closeEvalModal()">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="evalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Candidate, Isolated API Key &amp; Backup</h2>
+        <button class="btn-icon" onclick="closeSettingsModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-stack">
+          <div>
+            <label class="field-label">Candidate Name</label>
+            <input class="input" id="cfgName" placeholder="Your Name" />
+          </div>
+          <div class="grid-2">
+            <div><label class="field-label">Entry / Course</label><input class="input" id="cfgEntry" /></div>
+            <div><label class="field-label">Selection Board</label><input class="input" id="cfgBoard" /></div>
+          </div>
+          <hr class="sep" />
+          <div>
+            <label class="field-label">Your Personal Gemini API Key <span class="muted">(Isolated in this browser's localStorage only)</span></label>
+            <input class="input" type="password" id="cfgGeminiKey" placeholder="AIza... (from aistudio.google.com/apikey)" />
+            <p class="muted small" style="margin:6px 0 0;">
+              Each user enters their own key; it is never sent to any server except Google's Gemini API directly from your browser. Without a key, Tesseract.js OCR + the Local SSB Rubric run free in-browser.
+            </p>
+          </div>
+          <div>
+            <label class="field-label">Gemini Model</label>
+            <select class="input" id="cfgGeminiModel">
+              <option value="gemini-2.5-pro">gemini-2.5-pro (Recommended — Best for TAT, PPDT, GPE &amp; PI)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Free-Tier Friendly)</option>
+            </select>
+          </div>
+          <hr class="sep" />
+          <div>
+            <label class="field-label">Backup / Transfer Browser Progress (IndexedDB + PIQ + Checklist)</label>
+            <div class="flex-row">
+              <button class="btn btn-ghost btn-sm" onclick="downloadBackupJSON()">⬇ Export Backup (.json)</button>
+              <button class="btn btn-ghost btn-sm" onclick="document.getElementById('restoreFileInput').click()">⬆ Restore Backup (.json)</button>
+              <input type="file" id="restoreFileInput" accept=".json" hidden onchange="restoreBackupJSON(this)" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeSettingsModal()">Close</button>
+        <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/storage.js"></script>
+  <script src="/evaluator_local.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

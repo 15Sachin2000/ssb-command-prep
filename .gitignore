@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+.vercel/
+mac_native/data/
+mac_native/bin/
+*.db
+config.json
+uploads/

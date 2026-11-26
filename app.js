@@ -1,0 +1,1058 @@
+/* SSB Command Prep — Static Cloud SPA (Vercel-ready, IndexedDB + localStorage isolated) */
+
+const state = {
+  tab: "dashboard",
+  materials: null,
+  ebookMap: {},
+  progress: null,
+  attempts: [],
+  checklist: {},
+  piq: {},
+  config: {},
+  muted: false,
+  activeTimer: null,
+  audioCtx: null,
+  pendingSubmission: null,
+  currentInspectAttemptId: null,
+  oirSession: null,
+  ppdtSession: null,
+  tatSession: null,
+  watSession: null,
+  srtSession: null,
+  sdtSession: null,
+  gtoSession: null,
+};
+
+const OLQ_LABELS = {
+  EI: "Effective Intelligence", RA: "Reasoning Ability", OA: "Organising Ability", PE: "Power of Expression",
+  SA: "Social Adaptability", CO: "Cooperation", SR: "Sense of Responsibility",
+  IN: "Initiative", SC: "Self-Confidence", SD: "Speed of Decision", IG: "Influencing Group", LI: "Liveliness",
+  DE: "Determination", CU: "Courage", ST: "Stamina",
+};
+
+const TAB_META = {
+  dashboard: ["Command Dashboard", "Isolated per-browser progress (IndexedDB + localStorage). Your data & API key stay private in your browser."],
+  oir: ["Day 1 • OIR Intelligence Test", "Timed Verbal & Non-Verbal Reasoning sets (350 questions including visual cube & matrix sets)."],
+  ppdt: ["Day 1 • Picture Perception & Description Test", "30s picture observation → 4m paper story + Box → 1m narration → 15m GD."],
+  tat: ["Day 2 • Thematic Apperception Test (TAT)", "Authentic 12-slide cycle (11 pictures + blank slide) or custom sprint at 30s + 4m/slide."],
+  wat: ["Day 2 • Word Association Test (WAT)", "15-second automatic projector flashes from 17 WAT PPT decks & 567-word bank."],
+  srt: ["Day 2 • Situation Reaction Test (SRT)", "60 real-life situations in 30 minutes from SRT-1 to SRT-7 decks."],
+  sdt: ["Day 2 • Self-Description Test (SDT)", "15-minute timed introspection across all 5 mandatory assessor perspectives."],
+  gto: ["Day 3–4 • GTO (GPE, GD & Lecturette)", "Visual GPE map scenarios, 15m Group Discussion & 3m+3m Lecturette card simulator."],
+  piq: ["Day 2–4 • PIQ & Personal Interview Coach", "Save your PIQ dossier in-browser and practice PIQ-aware rapid-fire IO questions."],
+  research: ["SSB Research & Coaching Doctrine", "5-day test architecture, 15 OLQs, Psychologist evaluation criteria & Lesson Plans."],
+  callup: ["SSC (Tech)-68 • SCN Jalandhar Dossier", "Call-up letter reporting schedule, cutoffs, Appendices A–N & kit checklist."],
+};
+
+function playCue(freq = 880, durationMs = 180, type = "sine") {
+  if (state.muted) return;
+  try {
+    if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+    const osc = state.audioCtx.createOscillator();
+    const gain = state.audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.14, state.audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + durationMs / 1000);
+    osc.connect(gain);
+    gain.connect(state.audioCtx.destination);
+    osc.start();
+    osc.stop(state.audioCtx.currentTime + durationMs / 1000);
+  } catch (_) {}
+}
+
+function clearRunningTimer() {
+  if (state.activeTimer) {
+    clearInterval(state.activeTimer);
+    state.activeTimer = null;
+  }
+}
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function mediaUrl(p) {
+  if (!p) return "";
+  if (p.startsWith("/media/")) return p.replace("/media/", "/materials/");
+  if (p.startsWith("/materials/")) return p;
+  return `/materials/${p.replace(/^\/+/, "")}`;
+}
+
+async function fetchJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`Failed loading ${url} (${r.status})`);
+  return r.json();
+}
+
+async function init() {
+  setupNavigation();
+  setupDropzone();
+  try {
+    const [tat, ppdt, wat, srt, oir, lesson_plan, doctrine] = await Promise.all([
+      fetchJSON("/materials/tat_manifest.json"),
+      fetchJSON("/materials/ppdt_manifest.json"),
+      fetchJSON("/materials/wat_decks.json"),
+      fetchJSON("/materials/srt_decks.json"),
+      fetchJSON("/materials/oir_sets.json"),
+      fetchJSON("/materials/lesson_plan.json"),
+      fetchJSON("/materials/ssb_doctrine.json"),
+    ]);
+    state.materials = { tat, ppdt, wat, srt, oir, lesson_plan, doctrine };
+    state.ebookMap = Object.fromEntries((wat.ebook_samples || []).map((e) => [String(e.word).toUpperCase(), e.examples_raw]));
+    state.config = SSBStorage.loadConfig();
+    state.piq = SSBStorage.getPIQ();
+    state.checklist = SSBStorage.getChecklist();
+    await refreshProgress();
+    renderCurrentView();
+  } catch (err) {
+    document.getElementById("viewContainer").innerHTML = `<div class="card"><h3>Failed to load static SSB materials</h3><p class="muted">${esc(err.message)}</p></div>`;
+  }
+}
+
+async function refreshProgress() {
+  state.progress = await SSBStorage.getProgressSummary();
+  state.attempts = await SSBStorage.listAttempts(30);
+  updateHeaderStats();
+}
+
+function updateHeaderStats() {
+  const m = state.materials;
+  if (m) {
+    const totalSrt = (m.srt || []).reduce((acc, d) => acc + d.count, 0);
+    const totalOir = (m.oir || []).reduce((acc, d) => acc + d.count, 0);
+    document.getElementById("matSummary").textContent =
+      `${m.tat.length} TAT • ${m.ppdt.length} PPDT • ${m.wat.master_words.length} WAT • ${totalSrt} SRT • ${totalOir} OIR`;
+  }
+  const p = state.progress;
+  document.getElementById("topReadinessScore").textContent =
+    p && p.total_attempts > 0 ? `${p.average_score}/10 (${p.total_attempts} runs)` : "No runs yet";
+
+  const badge = document.getElementById("engineBadge");
+  const btext = document.getElementById("engineBadgeText");
+  if ((state.config?.gemini_api_key || "").trim()) {
+    badge.classList.add("gemini");
+    btext.textContent = `AI: Your Gemini (${state.config.gemini_model || "2.5-pro"})`;
+  } else {
+    badge.classList.remove("gemini");
+    btext.textContent = "AI: Tesseract.js + Local Rubric";
+  }
+}
+
+function setupNavigation() {
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      clearRunningTimer();
+      state.tab = btn.dataset.tab;
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const [title, sub] = TAB_META[state.tab] || ["SSB Prep", ""];
+      document.getElementById("pageTitle").textContent = title;
+      document.getElementById("pageSubtitle").textContent = sub;
+      renderCurrentView();
+    });
+  });
+}
+
+function switchTab(tabId) {
+  const btn = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+  if (btn) btn.click();
+}
+
+function renderCurrentView() {
+  const container = document.getElementById("viewContainer");
+  switch (state.tab) {
+    case "dashboard": renderDashboard(container); break;
+    case "oir": renderOIR(container); break;
+    case "ppdt": renderPPDT(container); break;
+    case "tat": renderTAT(container); break;
+    case "wat": renderWAT(container); break;
+    case "srt": renderSRT(container); break;
+    case "sdt": renderSDT(container); break;
+    case "gto": renderGTO(container); break;
+    case "piq": renderPIQ(container); break;
+    case "research": renderResearch(container); break;
+    case "callup": renderCallup(container); break;
+  }
+}
+
+// ---------- SVG Charts ----------
+function renderOLQRadarSVG(olqMap) {
+  const codes = Object.keys(OLQ_LABELS);
+  const cx = 185, cy = 175, maxR = 126, n = codes.length;
+  const pts = (valFn) => codes.map((c, i) => {
+    const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+    const r = valFn(c) * maxR;
+    return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
+  }).join(" ");
+  let rings = "", axes = "", labels = "";
+  [0.25, 0.5, 0.75, 1.0].forEach((f) => { rings += `<polygon points="${pts(() => f)}" fill="none" stroke="#243140" stroke-width="1" />`; });
+  codes.forEach((c, i) => {
+    const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+    const x2 = cx + maxR * Math.cos(ang), y2 = cy + maxR * Math.sin(ang);
+    const lx = cx + (maxR + 22) * Math.cos(ang), ly = cy + (maxR + 22) * Math.sin(ang);
+    axes += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1e2936" stroke-width="1" />`;
+    const val = olqMap?.[c] || 0;
+    labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="${val > 0 && val < 6 ? "#e06c6c" : "#cbd5e1"}" font-size="10.5" font-weight="700">${c}${val > 0 ? ` (${val})` : ""}</text>`;
+  });
+  const dataPoly = pts((c) => Math.max(0.05, (olqMap?.[c] || 0) / 10));
+  return `<svg viewBox="0 0 370 350" style="width:100%;max-width:390px;display:block;margin:0 auto;">${rings}${axes}<polygon points="${dataPoly}" fill="rgba(212, 166, 74, 0.24)" stroke="#d4a64a" stroke-width="2.2" />${labels}</svg>`;
+}
+
+function renderTrendSVG(trend) {
+  if (!trend || trend.length === 0) return `<div class="muted" style="padding:36px;text-align:center;">No completed assessments yet. Start a timed drill to plot your progress curve.</div>`;
+  const w = 520, h = 190, padL = 34, padR = 16, padT = 18, padB = 28;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const stepX = trend.length > 1 ? plotW / (trend.length - 1) : plotW / 2;
+  const points = trend.map((t, idx) => ({
+    x: padL + (trend.length === 1 ? plotW / 2 : idx * stepX),
+    y: padT + plotH - (Math.min(10, Math.max(0, t.score)) / 10) * plotH,
+    ...t,
+  }));
+  const poly = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  let grid = "";
+  [0, 5, 7.5, 10].forEach((v) => {
+    const y = padT + plotH - (v / 10) * plotH;
+    grid += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${v === 7.5 ? "rgba(111,158,107,0.4)" : "#1e2936"}" stroke-dasharray="${v === 7.5 ? "4 3" : ""}" /><text x="6" y="${y + 4}" fill="#6e8197" font-size="10">${v}</text>`;
+  });
+  const dots = points.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#d4a64a" stroke="#0c1014" stroke-width="1.5"><title>#${p.id} ${p.test_type}: ${p.score}/10 (${p.date})</title></circle><text x="${p.x.toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="#8ea0b5" font-size="9">${p.test_type}</text>`).join("");
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;display:block;">${grid}${points.length > 1 ? `<polyline points="${poly}" fill="none" stroke="#d4a64a" stroke-width="2.4" />` : ""}${dots}</svg>`;
+}
+
+// ---------- 1. DASHBOARD ----------
+function renderDashboard(el) {
+  const p = state.progress;
+  const j = p?.readiness_judgment || {};
+  const factorEntries = Object.entries(p?.factor_averages || {});
+
+  el.innerHTML = `
+    <div class="stack">
+      <div class="grid-4">
+        <div class="kpi-card"><div class="kpi-label">Completed Drills</div><div class="kpi-val">${p.total_attempts}</div><div class="kpi-sub">${p.total_practice_minutes} mins timed practice</div></div>
+        <div class="kpi-card"><div class="kpi-label">Mean Assessor Score</div><div class="kpi-val" style="color:var(--accent)">${p.average_score}<span class="muted" style="font-size:14px">/10</span></div><div class="kpi-sub">Target ≥ 7.5 for safe recommendation</div></div>
+        <div class="kpi-card"><div class="kpi-label">Speed Completion</div><div class="kpi-val">${p.completion_rate}%</div><div class="kpi-sub">Items finished within SSB clock</div></div>
+        <div class="kpi-card"><div class="kpi-label">Verdict Trajectory</div><div class="kpi-val" style="font-size:15px;line-height:1.3;margin-top:8px;">${esc(j.status)}</div><div class="kpi-sub">${esc(j.recommended_next_drill)}</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Board Readiness Judgment &amp; Quick Launch</h3>
+          <div class="flex-row">
+            <button class="btn btn-primary btn-sm" onclick="copyReportForChat(null, this)">📋 Copy Progress Brief for Chat</button>
+            <button class="btn btn-ghost btn-sm" onclick="downloadMarkdownReport(null)">⬇ Download .md</button>
+            <button class="btn btn-ghost btn-sm" onclick="switchTab('ppdt')">▶ PPDT</button>
+            <button class="btn btn-ghost btn-sm" onclick="switchTab('tat')">▶ TAT</button>
+            <button class="btn btn-ghost btn-sm" onclick="switchTab('wat')">▶ WAT (15s)</button>
+            <button class="btn btn-ghost btn-sm" onclick="switchTab('srt')">▶ SRT (60)</button>
+          </div>
+        </div>
+        <p style="margin:0;color:#d6e0eb;">${esc(j.summary)}</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">15 Officer-Like Qualities (OLQ) Profile</h3><span class="badge info">4 Factors • DIPR Scale</span></div>
+          ${renderOLQRadarSVG(p.olq_averages)}
+          <div style="margin-top:10px;">
+            ${factorEntries.map(([fn, fv]) => `
+              <div class="bar-row"><div class="bar-label" title="${esc(fn)}">${esc(fn)}</div><div class="bar-track"><div class="bar-fill" style="width:${(fv / 10) * 100}%"></div></div><div class="bar-val">${fv || "—"}</div></div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card"><div class="card-header"><h3 class="card-title">Performance Trajectory</h3><span class="badge good">7.5+ Target Line</span></div>${renderTrendSVG(p.trend)}</div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Priority Improvement Areas</h3></div>
+            ${p.weakest_olqs?.length ? `
+              <div class="grid-2">
+                <div><div class="field-label" style="color:var(--danger)">Focus OLQs</div>${p.weakest_olqs.map((o) => `<div class="flex-row" style="justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><span><strong>${o.code}</strong> — ${esc(OLQ_LABELS[o.code])}</span><span class="badge ${o.score < 6 ? "bad" : "warn"}">${o.score}/10</span></div>`).join("")}</div>
+                <div><div class="field-label" style="color:var(--olive)">Strongest OLQs</div>${p.strongest_olqs.map((o) => `<div class="flex-row" style="justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><span><strong>${o.code}</strong> — ${esc(OLQ_LABELS[o.code])}</span><span class="badge good">${o.score}/10</span></div>`).join("")}</div>
+              </div>
+            ` : `<p class="muted" style="margin:0;">Complete drills to unlock per-OLQ gap analysis.</p>`}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Module-by-Module Breakdown</h3></div>
+        ${Object.keys(p.by_test_type || {}).length ? `
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Test</th><th>Attempts</th><th>Avg Score</th><th>Best</th><th>Latest</th><th>Avg Speed Completion</th></tr></thead><tbody>
+          ${Object.entries(p.by_test_type).map(([tt, d]) => `<tr><td><strong>${tt}</strong></td><td>${d.count}</td><td>${d.avg_score}/10</td><td>${d.best_score}/10</td><td>${d.latest_score}/10</td><td>${d.avg_completion_pct}%</td></tr>`).join("")}
+          </tbody></table></div>
+        ` : `<p class="muted" style="margin:0;">No tests recorded yet.</p>`}
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Recent Evaluated Submissions (Saved in Your Browser's IndexedDB)</h3></div>
+        ${state.attempts.length ? `
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>#</th><th>Date</th><th>Test</th><th>Deck / Set</th><th>Completion</th><th>Score</th><th>Engine</th><th>Verdict</th><th></th></tr></thead><tbody>
+          ${state.attempts.map((a) => `
+            <tr>
+              <td>${a.id}</td><td class="muted">${(a.created_at || "").slice(0, 16).replace("T", " ")}</td>
+              <td><span class="badge info">${esc(a.test_type)}</span></td><td>${esc(a.deck_name || a.deck_id || "Custom")}</td>
+              <td>${a.attempted_items}/${a.total_items}</td><td><strong>${a.overall_score}/10</strong></td>
+              <td class="muted small">${esc(a.evaluator_engine)}</td>
+              <td><span class="badge ${a.overall_score >= 7.5 ? "good" : a.overall_score >= 6 ? "warn" : "bad"}">${esc(a.verdict)}</span></td>
+              <td><button class="btn btn-ghost btn-sm" onclick="inspectAttempt(${a.id})">View Report</button></td>
+            </tr>`).join("")}
+          </tbody></table></div>
+        ` : `<p class="muted" style="margin:0;">Your submitted paper sheets and AI evaluation reports will appear here.</p>`}
+      </div>
+    </div>
+  `;
+}
+
+// ---------- 2. OIR ----------
+function renderOIR(el) {
+  const sets = state.materials?.oir || [];
+  if (!state.oirSession) {
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-header"><div><h3 class="card-title">Select OIR Reasoning Booklet</h3><p class="muted small" style="margin:2px 0 0;">${sets.length} sets • Includes Visual Cubes, Mirror/Water, Blood Relations, Directions, Syllogisms &amp; Clocks.</p></div></div>
+        <div class="grid-3">
+          ${sets.map((s) => `<div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;margin-bottom:4px;">${esc(s.name)}</div><div class="muted small" style="margin-bottom:10px;">${s.count} Questions • ${s.recommended_minutes} min target</div><button class="btn btn-primary btn-sm" onclick="startOIR('${esc(s.id)}')">Start Timed Test</button></div>`).join("")}
+        </div>
+      </div>`;
+    return;
+  }
+  const sess = state.oirSession;
+  el.innerHTML = `
+    <div class="arena">
+      <div class="arena-hud">
+        <div><span class="badge info">OIR TEST</span><strong style="margin-left:8px;font-size:16px;">${esc(sess.set.name)}</strong><div class="muted small">Attempted: <span id="oirAttemptCount">0</span>/${sess.set.questions.length} • No negative marking</div></div>
+        <div class="flex-row"><div class="timer-box" id="oirTimer">${fmtTime(sess.remaining)}</div><button class="btn btn-primary" onclick="submitOIR()">Submit &amp; Grade OIR</button><button class="btn btn-ghost btn-sm" onclick="cancelOIR()">Exit</button></div>
+      </div>
+      <div>
+        ${sess.set.questions.map((q) => `
+          <div class="oir-q-card">
+            <div style="font-weight:600;margin-bottom:6px;">Q${q.num}. ${esc(q.prompt)}</div>
+            ${q.image ? `<img src="${esc(mediaUrl(q.image))}" style="max-width:100%;max-height:240px;border-radius:8px;background:#fff;margin:8px 0;display:block;" />` : ""}
+            ${q.svg ? `<div>${q.svg}</div>` : ""}
+            <div class="oir-opts">${Object.entries(q.options || {}).map(([k, v]) => `<button class="oir-opt ${sess.answers[q.num] === k ? "selected" : ""}" onclick="pickOIROption(${q.num}, '${k}', this)"><strong>${k.toUpperCase()}.</strong> ${esc(v)}</button>`).join("")}</div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+}
+
+function startOIR(setId) {
+  const s = (state.materials?.oir || []).find((x) => x.id === setId);
+  if (!s) return;
+  clearRunningTimer();
+  const planned = (s.recommended_minutes || 10) * 60;
+  state.oirSession = { set: s, answers: {}, planned, remaining: planned, startedAt: Date.now() };
+  playCue(880, 180);
+  renderCurrentView();
+  state.activeTimer = setInterval(() => {
+    if (!state.oirSession) return clearRunningTimer();
+    state.oirSession.remaining -= 1;
+    const tEl = document.getElementById("oirTimer");
+    if (tEl) { tEl.textContent = fmtTime(state.oirSession.remaining); tEl.classList.toggle("urgent", state.oirSession.remaining <= 60); }
+    if (state.oirSession.remaining <= 0) { playCue(660, 400); submitOIR(); }
+  }, 1000);
+}
+function pickOIROption(qNum, optKey, btn) {
+  if (!state.oirSession) return;
+  state.oirSession.answers[qNum] = optKey;
+  btn.parentElement.querySelectorAll(".oir-opt").forEach((b) => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  const cEl = document.getElementById("oirAttemptCount");
+  if (cEl) cEl.textContent = Object.keys(state.oirSession.answers).length;
+}
+function cancelOIR() { clearRunningTimer(); state.oirSession = null; renderCurrentView(); }
+async function submitOIR() {
+  if (!state.oirSession) return;
+  clearRunningTimer();
+  const sess = state.oirSession;
+  const actual = Math.max(1, Math.round((Date.now() - sess.startedAt) / 1000));
+  const ev = await SSBEvaluator.evaluateSubmission({
+    test_type: "OIR", prompt_payload: { questions: sess.set.questions },
+    answers_map: sess.answers, planned_sec: sess.planned, actual_sec: actual,
+  });
+  const saved = await SSBStorage.saveAttempt({
+    test_type: "OIR", deck_id: sess.set.id, deck_name: sess.set.name, mode: "interactive",
+    duration_planned_sec: sess.planned, duration_actual_sec: actual,
+    total_items: sess.set.questions.length, attempted_items: ev.attempted_items,
+    prompt_payload: { questions: sess.set.questions }, submitted_text: JSON.stringify(sess.answers),
+    ocr_text: "", ocr_confidence: 0, uploaded_images: [],
+    evaluator_engine: ev.evaluator_engine, overall_score: ev.overall_score,
+    verdict: ev.verdict, olq_scores: ev.olq_scores, evaluation: ev,
+  });
+  state.oirSession = null;
+  await refreshProgress();
+  renderCurrentView();
+  openEvalModal(saved);
+}
+
+// ---------- 3. PPDT ----------
+function renderPPDT(el) {
+  const pics = state.materials?.ppdt || [];
+  if (!state.ppdtSession) {
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <div><h3 class="card-title">PPDT Real-Time Screening Simulator</h3><p class="muted small" style="margin:2px 0 0;"><strong>30 sec</strong> Picture Viewing → <strong>4 min</strong> Paper Writing (Box + Action + Story) → <strong>1 min</strong> Narration.</p></div>
+          <label class="flex-row small"><input type="checkbox" id="ppdtHazeToggle" checked /> Simulate SSB Projector Haze</label>
+        </div>
+        <div class="grid-3">${pics.map((p) => `<div class="card" style="background:var(--bg-elev);"><img src="${mediaUrl(`ppdt/${p.filename}`)}" style="width:100%;height:170px;object-fit:cover;border-radius:8px;background:#fff;" /><div style="font-weight:600;margin:8px 0 4px;">PPDT Picture #${p.id}</div><div class="muted small" style="margin-bottom:10px;">${esc(p.title)}</div><button class="btn btn-primary btn-sm" onclick="startPPDT(${p.id})">Launch 30s + 4m Drill</button></div>`).join("")}</div>
+      </div>`;
+    return;
+  }
+  const s = state.ppdtSession;
+  const stageHTML = s.phase === "view"
+    ? `<div class="badge warn" style="margin-bottom:12px;">PHASE 1: OBSERVE PICTURE CAREFULLY</div><img src="${mediaUrl(`ppdt/${s.pic.filename}`)}" class="projector-img ${s.hazy ? "hazy" : ""}" />`
+    : `<div class="badge info" style="margin-bottom:12px;">PHASE 2: WRITE ON YOUR A4 PAPER NOW</div><h2>Picture Hidden — Write Box, Action &amp; Story on Paper</h2><p class="muted" style="max-width:560px;">Mark Characters (Age, Sex, Mood +/-/0), circle Hero, 1-line Action, then 11–14 line story (Past → Hero Actions → Outcome).</p>`;
+  el.innerHTML = `
+    <div class="arena">
+      <div class="arena-hud"><div><span class="badge warn">PPDT #${s.pic.id}</span> <strong style="margin-left:8px;">Phase: ${s.phase.toUpperCase()}</strong></div>
+      <div class="flex-row"><div class="timer-box" id="ppdtTimer">${fmtTime(s.remaining)}</div>${s.phase === "view" ? `<button class="btn btn-ghost btn-sm" onclick="advancePPDTPhase()">Skip to Write →</button>` : ""}<button class="btn btn-success" onclick="finishPPDTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelPPDT()">Cancel</button></div></div>
+      <div class="projector-stage">${stageHTML}</div>
+    </div>`;
+}
+function startPPDT(picId) {
+  const pic = (state.materials?.ppdt || []).find((x) => x.id === picId);
+  if (!pic) return;
+  const hazy = document.getElementById("ppdtHazeToggle")?.checked ?? true;
+  clearRunningTimer();
+  state.ppdtSession = { pic, hazy, phase: "view", remaining: 30, planned: 270, startedAt: Date.now() };
+  playCue(920, 220);
+  renderCurrentView();
+  state.activeTimer = setInterval(() => {
+    const s = state.ppdtSession;
+    if (!s) return clearRunningTimer();
+    s.remaining -= 1;
+    const tEl = document.getElementById("ppdtTimer");
+    if (tEl) { tEl.textContent = fmtTime(s.remaining); tEl.classList.toggle("urgent", s.remaining <= 10); }
+    if (s.remaining <= 0) advancePPDTPhase();
+  }, 1000);
+}
+function advancePPDTPhase() {
+  const s = state.ppdtSession; if (!s) return;
+  if (s.phase === "view") { s.phase = "write"; s.remaining = 240; playCue(740, 280); renderCurrentView(); }
+  else { playCue(580, 420); finishPPDTAndSubmit(); }
+}
+function cancelPPDT() { clearRunningTimer(); state.ppdtSession = null; renderCurrentView(); }
+function finishPPDTAndSubmit() {
+  if (!state.ppdtSession) return;
+  clearRunningTimer();
+  const s = state.ppdtSession;
+  const actual = Math.max(1, Math.round((Date.now() - s.startedAt) / 1000));
+  state.ppdtSession = null; renderCurrentView();
+  openSubmitModal({
+    test_type: "PPDT", deck_id: `ppdt_${s.pic.id}`, deck_name: `PPDT Picture #${s.pic.id}`,
+    duration_planned_sec: s.planned, duration_actual_sec: actual, total_items: 1,
+    prompt_payload: { title: s.pic.title, image_path: `ppdt/${s.pic.filename}` },
+    hint: "Upload a photo of your handwritten PPDT sheet (Box + Action + Story) or type below.",
+  });
+}
+
+// ---------- 4. TAT ----------
+function renderTAT(el) {
+  const pics = state.materials?.tat || [];
+  if (!state.tatSession) {
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-header"><div><h3 class="card-title">TAT Simulator (${pics.length} Pictures Loaded)</h3><p class="muted small" style="margin:2px 0 0;">30s Picture View → 4:00 Story Writing on Paper per slide.</p></div></div>
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Full SSB 12-Slide Cycle</div><p class="muted small">11 random pictures + 12th Blank Slide (48 mins).</p><button class="btn btn-primary btn-sm" onclick="startTAT(12, true)">Start Full 12 Slides</button></div>
+          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Half Battery (6 Slides)</div><p class="muted small">5 pictures + 1 Blank Slide (27 mins).</p><button class="btn btn-ghost btn-sm" onclick="startTAT(6, true)">Start 6 Slides</button></div>
+          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Single-Picture Sprint</div><p class="muted small">1 random picture (4.5 mins).</p><button class="btn btn-ghost btn-sm" onclick="startTAT(1, false)">Random 1 Picture</button></div>
+        </div>
+        <div class="field-label">Or pick a TAT Picture (1–${pics.length}):</div>
+        <div class="grid-4" style="max-height:420px;overflow-y:auto;">${pics.slice(0, 48).map((p) => `<div class="card" style="padding:10px;background:var(--bg-elev);"><img src="${mediaUrl(`tat/${p.filename}`)}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;background:#fff;" loading="lazy" /><div class="flex-row" style="justify-content:space-between;margin-top:8px;"><span class="small"><strong>TAT #${p.id}</strong></span><button class="btn btn-primary btn-sm" onclick="startTATSingle(${p.id})">Practice</button></div></div>`).join("")}</div>
+      </div>`;
+    return;
+  }
+  const s = state.tatSession, cur = s.slides[s.idx];
+  el.innerHTML = `
+    <div class="arena">
+      <div class="arena-hud"><div><span class="badge info">TAT SLIDE ${s.idx + 1} / ${s.slides.length}</span><strong style="margin-left:8px;">${s.phase === "view" ? "OBSERVE PICTURE" : "WRITE STORY ON PAPER"}</strong></div>
+      <div class="flex-row"><div class="timer-box" id="tatTimer">${fmtTime(s.remaining)}</div><button class="btn btn-ghost btn-sm" onclick="advanceTATPhase()">Next Phase / Slide →</button><button class="btn btn-success" onclick="finishTATAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelTAT()">Exit</button></div></div>
+      <div class="projector-stage">${s.phase === "view" ? (cur.blank ? `<div style="border:2px dashed #475569;padding:60px 90px;border-radius:12px;"><h2>12th BLANK SLIDE</h2><p class="muted">Craft an inspiring realistic story.</p></div>` : `<img src="${mediaUrl(`tat/${cur.filename}`)}" class="projector-img" />`) : `<div class="badge warn" style="margin-bottom:10px;">SLIDE ${s.idx + 1} — WRITE ON PAPER NOW</div><h2>Story #${s.idx + 1} in Progress</h2><p class="muted">Named Hero + Past Trigger → Concrete Actions → Positive Outcome (~100–130 words).</p>`}</div>
+    </div>`;
+}
+function startTAT(count, includeBlank) {
+  const pool = [...(state.materials?.tat || [])].sort(() => Math.random() - 0.5);
+  const slides = pool.slice(0, includeBlank ? count - 1 : count).map((p) => ({ ...p, blank: false }));
+  if (includeBlank) slides.push({ id: "BLANK", filename: "", blank: true });
+  beginTATSession(slides, count === 12 ? "Full 12-Slide TAT" : `TAT ${count}-Slide Drill`);
+}
+function startTATSingle(picId) {
+  const pic = (state.materials?.tat || []).find((p) => p.id === picId);
+  if (pic) beginTATSession([{ ...pic, blank: false }], `TAT Picture #${picId}`);
+}
+function beginTATSession(slides, name) {
+  clearRunningTimer();
+  state.tatSession = { name, slides, idx: 0, phase: slides[0].blank ? "write" : "view", remaining: slides[0].blank ? 240 : 30, planned: slides.length * 270, startedAt: Date.now() };
+  playCue(900, 200); renderCurrentView();
+  state.activeTimer = setInterval(() => {
+    const s = state.tatSession; if (!s) return clearRunningTimer();
+    s.remaining -= 1;
+    const tEl = document.getElementById("tatTimer");
+    if (tEl) { tEl.textContent = fmtTime(s.remaining); tEl.classList.toggle("urgent", s.remaining <= 10); }
+    if (s.remaining <= 0) advanceTATPhase();
+  }, 1000);
+}
+function advanceTATPhase() {
+  const s = state.tatSession; if (!s) return;
+  if (s.phase === "view") { s.phase = "write"; s.remaining = 240; playCue(720, 220); renderCurrentView(); }
+  else if (s.idx + 1 < s.slides.length) {
+    s.idx += 1; const cur = s.slides[s.idx];
+    s.phase = cur.blank ? "write" : "view"; s.remaining = cur.blank ? 240 : 30;
+    playCue(960, 250); renderCurrentView();
+  } else { playCue(580, 420); finishTATAndSubmit(); }
+}
+function cancelTAT() { clearRunningTimer(); state.tatSession = null; renderCurrentView(); }
+function finishTATAndSubmit() {
+  if (!state.tatSession) return;
+  clearRunningTimer();
+  const s = state.tatSession;
+  const actual = Math.max(1, Math.round((Date.now() - s.startedAt) / 1000));
+  const slideImages = s.slides.filter((x) => !x.blank && x.filename).map((x) => `tat/${x.filename}`);
+  state.tatSession = null; renderCurrentView();
+  openSubmitModal({
+    test_type: "TAT", deck_id: `tat_${s.slides.length}`, deck_name: s.name,
+    duration_planned_sec: s.planned, duration_actual_sec: actual, total_items: s.slides.length,
+    prompt_payload: { slide_count: s.slides.length, slides: s.slides.map((x) => (x.blank ? "BLANK" : `TAT #${x.id}`)), slide_images: slideImages, image_path: slideImages[0] || "" },
+    hint: s.slides.length > 1 ? `Upload photo(s) of all ${s.slides.length} handwritten stories.` : "Upload photo of your handwritten TAT story or type below.",
+  });
+}
+
+// ---------- 5. WAT ----------
+function renderWAT(el) {
+  const decks = state.materials?.wat?.decks || [];
+  const masterCount = state.materials?.wat?.master_words?.length || 0;
+  if (!state.watSession) {
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <div><h3 class="card-title">WAT Projector Simulator (15s / Word)</h3><p class="muted small" style="margin:2px 0 0;">${decks.length} PPT decks &amp; ${masterCount} unique words loaded.</p></div>
+          <div class="flex-row"><button class="btn btn-primary btn-sm" onclick="startRandomWAT(60)">Random 60 (15m)</button><button class="btn btn-ghost btn-sm" onclick="startRandomWAT(30)">Random 30 (7.5m)</button><button class="btn btn-ghost btn-sm" onclick="startRandomWAT(15)">Quick 15</button></div>
+        </div>
+        <div class="grid-4">${decks.map((d) => `<div class="card" style="background:var(--bg-elev);padding:13px;"><div style="font-weight:700;">${esc(d.name)}</div><div class="muted small" style="margin:4px 0 10px;">${d.count} words • ${(d.count * 15 / 60).toFixed(1)} min</div><button class="btn btn-primary btn-sm" onclick="startDeckWAT('${esc(d.id)}')">Run 15s Projector</button></div>`).join("")}</div>
+      </div>`;
+    return;
+  }
+  const s = state.watSession;
+  el.innerHTML = `
+    <div class="arena">
+      <div class="arena-hud"><div><span class="badge warn">WORD ${s.idx + 1} / ${s.words.length}</span><strong style="margin-left:8px;">${esc(s.name)}</strong></div>
+      <div class="flex-row"><div class="timer-box" id="watWordTimer">${s.wordRemaining}s</div><button class="btn btn-ghost btn-sm" onclick="nextWATWord()">Next →</button><button class="btn btn-success" onclick="finishWATAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelWAT()">Exit</button></div></div>
+      <div class="projector-stage"><div class="muted small" style="margin-bottom:14px;">SLIDE #${s.idx + 1}</div><div class="wat-word-flash">${esc(s.words[s.idx])}</div><div style="width:280px;height:6px;background:#1a222d;border-radius:99px;margin-top:26px;overflow:hidden;"><div id="watProgressBar" style="height:100%;background:var(--accent);width:${(s.wordRemaining / 15) * 100}%;transition:width 0.3s linear;"></div></div></div>
+    </div>`;
+}
+function startDeckWAT(deckId) { const d = (state.materials?.wat?.decks || []).find((x) => x.id === deckId); if (d) beginWATSession(d.words, d.id, d.name); }
+function startRandomWAT(n) { const pool = [...(state.materials?.wat?.master_words || [])].sort(() => Math.random() - 0.5); beginWATSession(pool.slice(0, n), `wat_random_${n}`, `Random ${n}-Word Mix`); }
+function beginWATSession(words, id, name) {
+  clearRunningTimer();
+  state.watSession = { id, name, words, idx: 0, wordRemaining: 15, planned: words.length * 15, startedAt: Date.now() };
+  playCue(1000, 140); renderCurrentView();
+  state.activeTimer = setInterval(() => {
+    const s = state.watSession; if (!s) return clearRunningTimer();
+    s.wordRemaining -= 1;
+    const tEl = document.getElementById("watWordTimer"), bEl = document.getElementById("watProgressBar");
+    if (tEl) tEl.textContent = `${s.wordRemaining}s`;
+    if (bEl) bEl.style.width = `${Math.max(0, (s.wordRemaining / 15) * 100)}%`;
+    if (s.wordRemaining <= 0) nextWATWord();
+  }, 1000);
+}
+function nextWATWord() {
+  const s = state.watSession; if (!s) return;
+  if (s.idx + 1 < s.words.length) { s.idx += 1; s.wordRemaining = 15; playCue(980, 120); renderCurrentView(); }
+  else { playCue(580, 420); finishWATAndSubmit(); }
+}
+function cancelWAT() { clearRunningTimer(); state.watSession = null; renderCurrentView(); }
+function finishWATAndSubmit() {
+  if (!state.watSession) return;
+  clearRunningTimer();
+  const s = state.watSession;
+  const actual = Math.max(1, Math.round((Date.now() - s.startedAt) / 1000));
+  state.watSession = null; renderCurrentView();
+  openSubmitModal({
+    test_type: "WAT", deck_id: s.id, deck_name: s.name,
+    duration_planned_sec: s.planned, duration_actual_sec: actual, total_items: s.words.length,
+    prompt_payload: { words: s.words }, hint: `Upload photo(s) of your numbered WAT sheet (1..${s.words.length}) or paste numbered sentences.`,
+  });
+}
+
+// ---------- 6. SRT ----------
+function renderSRT(el) {
+  const decks = state.materials?.srt || [];
+  if (!state.srtSession) {
+    el.innerHTML = `<div class="card"><div class="card-header"><div><h3 class="card-title">SRT Booklet Simulator (420 Situations)</h3><p class="muted small" style="margin:2px 0 0;">60 situations in 30 minutes (~30s/situation).</p></div></div><div class="grid-3">${decks.map((d) => `<div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;font-size:15px;">${esc(d.name)}</div><div class="muted small" style="margin:4px 0 12px;">${d.count} Situations</div><div class="flex-row"><button class="btn btn-primary btn-sm" onclick="startSRT('${esc(d.id)}', 60)">Full (${Math.min(60, d.count)} Qs)</button><button class="btn btn-ghost btn-sm" onclick="startSRT('${esc(d.id)}', 20)">Quick 20 Qs</button></div></div>`).join("")}</div></div>`;
+    return;
+  }
+  const s = state.srtSession;
+  el.innerHTML = `
+    <div class="arena">
+      <div class="arena-hud"><div><span class="badge info">SRT BOOKLET</span> <strong style="margin-left:8px;">${esc(s.name)}</strong></div>
+      <div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="toggleSRTView()">${s.bookletView ? "Focus Card" : "Full Booklet"}</button><div class="timer-box" id="srtTimer">${fmtTime(s.remaining)}</div><button class="btn btn-success" onclick="finishSRTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelSRT()">Exit</button></div></div>
+      ${s.bookletView ? `<div style="max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">${s.situations.map((sit, i) => `<div class="oir-q-card" style="margin:0;"><strong>${i + 1}.</strong> ${esc(sit.text)}</div>`).join("")}</div>`
+      : `<div class="projector-stage"><div class="badge warn" style="margin-bottom:14px;">SITUATION ${s.idx + 1} / ${s.situations.length}</div><div class="srt-card">${esc(s.situations[s.idx].text)}</div><div class="flex-row" style="margin-top:26px;"><button class="btn btn-ghost" onclick="stepSRT(-1)" ${s.idx === 0 ? "disabled" : ""}>← Prev</button><button class="btn btn-primary" onclick="stepSRT(1)" ${s.idx + 1 >= s.situations.length ? "disabled" : ""}>Next →</button></div></div>`}
+    </div>`;
+}
+function startSRT(deckId, limit) {
+  const deck = (state.materials?.srt || []).find((d) => d.id === deckId); if (!deck) return;
+  clearRunningTimer();
+  const sits = deck.situations.slice(0, limit), planned = sits.length * 30;
+  state.srtSession = { id: deck.id, name: `${deck.name} (${sits.length})`, situations: sits, idx: 0, bookletView: true, planned, remaining: planned, startedAt: Date.now() };
+  playCue(880, 200); renderCurrentView();
+  state.activeTimer = setInterval(() => {
+    const s = state.srtSession; if (!s) return clearRunningTimer();
+    s.remaining -= 1;
+    const tEl = document.getElementById("srtTimer");
+    if (tEl) { tEl.textContent = fmtTime(s.remaining); tEl.classList.toggle("urgent", s.remaining <= 120); }
+    if (s.remaining <= 0) { playCue(580, 420); finishSRTAndSubmit(); }
+  }, 1000);
+}
+function toggleSRTView() { if (state.srtSession) { state.srtSession.bookletView = !state.srtSession.bookletView; renderCurrentView(); } }
+function stepSRT(d) { if (state.srtSession) { state.srtSession.idx = Math.max(0, Math.min(state.srtSession.situations.length - 1, state.srtSession.idx + d)); renderCurrentView(); } }
+function cancelSRT() { clearRunningTimer(); state.srtSession = null; renderCurrentView(); }
+function finishSRTAndSubmit() {
+  if (!state.srtSession) return;
+  clearRunningTimer();
+  const s = state.srtSession, actual = Math.max(1, Math.round((Date.now() - s.startedAt) / 1000));
+  state.srtSession = null; renderCurrentView();
+  openSubmitModal({
+    test_type: "SRT", deck_id: s.id, deck_name: s.name,
+    duration_planned_sec: s.planned, duration_actual_sec: actual, total_items: s.situations.length,
+    prompt_payload: { situations: s.situations }, hint: `Upload photo(s) of your numbered SRT reactions (1..${s.situations.length}).`,
+  });
+}
+
+// ---------- 7. SDT ----------
+function renderSDT(el) {
+  if (!state.sdtSession) {
+    el.innerHTML = `<div class="card"><div class="card-header"><div><h3 class="card-title">Self-Description Test (SDT) — 15 Minutes</h3><p class="muted small" style="margin:2px 0 0;">Write 5 honest paragraphs covering all perspectives.</p></div><button class="btn btn-primary" onclick="startSDT()">▶ Start 15:00 SDT Timer</button></div><div class="grid-3"><div class="card" style="background:var(--bg-elev);"><strong>1. Parents</strong><p class="muted small">Expectations &amp; family role.</p></div><div class="card" style="background:var(--bg-elev);"><strong>2. Teachers / Bosses</strong><p class="muted small">Work ethic &amp; teamwork.</p></div><div class="card" style="background:var(--bg-elev);"><strong>3. Friends</strong><p class="muted small">Reliability &amp; social traits.</p></div><div class="card" style="background:var(--bg-elev);"><strong>4. Self Opinion</strong><p class="muted small">Strengths + workable weaknesses.</p></div><div class="card" style="background:var(--bg-elev);"><strong>5. Goals to Improve</strong><p class="muted small">Active self-development.</p></div></div></div>`;
+    return;
+  }
+  const s = state.sdtSession;
+  el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge info">SDT IN PROGRESS</span></div><div class="flex-row"><div class="timer-box" id="sdtTimer">${fmtTime(s.remaining)}</div><button class="btn btn-success" onclick="finishSDTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelSDT()">Exit</button></div></div><div class="projector-stage" style="align-items:flex-start;text-align:left;"><ol style="font-size:16px;line-height:2;color:#e2e8f0;max-width:760px;margin:0 auto;"><li><strong>Parents' Opinion</strong></li><li><strong>Teachers' / Superiors' Opinion</strong></li><li><strong>Friends' Opinion</strong></li><li><strong>Self Opinion (Strengths &amp; Weaknesses)</strong></li><li><strong>Qualities to Improve</strong></li></ol></div></div>`;
+}
+function startSDT() {
+  clearRunningTimer(); state.sdtSession = { remaining: 900, planned: 900, startedAt: Date.now() };
+  playCue(880, 200); renderCurrentView();
+  state.activeTimer = setInterval(() => {
+    const s = state.sdtSession; if (!s) return clearRunningTimer();
+    s.remaining -= 1; const tEl = document.getElementById("sdtTimer");
+    if (tEl) tEl.textContent = fmtTime(s.remaining);
+    if (s.remaining <= 0) { playCue(580, 400); finishSDTAndSubmit(); }
+  }, 1000);
+}
+function cancelSDT() { clearRunningTimer(); state.sdtSession = null; renderCurrentView(); }
+function finishSDTAndSubmit() {
+  if (!state.sdtSession) return;
+  clearRunningTimer();
+  const s = state.sdtSession, actual = Math.max(1, Math.round((Date.now() - s.startedAt) / 1000));
+  state.sdtSession = null; renderCurrentView();
+  openSubmitModal({ test_type: "SDT", deck_id: "sdt_standard", deck_name: "Self-Description Test", duration_planned_sec: 900, duration_actual_sec: actual, total_items: 5, prompt_payload: { perspectives: ["Parents", "Teachers/Superiors", "Friends", "Self", "Improvement"] }, hint: "Upload photo(s) of your 5-paragraph SDT sheet or paste text." });
+}
+
+// ---------- 8. GTO ----------
+function renderGTO(el) {
+  const doc = state.materials?.doctrine || {};
+  const gpes = doc.gpe_scenarios || [], lectCats = doc.lecturette_topics || [], gdTopics = doc.gd_topics || [];
+  if (!state.gtoSession) {
+    el.innerHTML = `
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><h3 class="card-title">Group Planning Exercise (GPE — Visual Maps)</h3><span class="badge info">5m Read + 10m Write</span></div><div class="stack">${gpes.map((g) => `<div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;margin-bottom:6px;">${esc(g.title)}</div>${g.map_svg ? `<div style="margin-bottom:8px;">${g.map_svg}</div>` : ""}<p class="muted small" style="margin:0 0 10px;">${esc(g.brief.slice(0, 150))}...</p><button class="btn btn-primary btn-sm" onclick="startGPE('${esc(g.id)}')">Start GPE Simulation</button></div>`).join("")}</div></div>
+        <div class="stack">
+          <div class="card"><div class="card-header"><h3 class="card-title">Lecturette Card Draw</h3><span class="badge warn">3m Prep + 3m Speech</span></div><p class="muted small">Draw 4 topics, choose 1, prep 3 min, speak 3 min (bell at 2:30).</p><button class="btn btn-primary" onclick="drawLecturetteCard()">🎲 Draw 4-Topic Card</button></div>
+          <div class="card"><div class="card-header"><h3 class="card-title">Group Discussion (GD)</h3><span class="badge good">15m Drill</span></div><div class="stack">${gdTopics.map((g, idx) => `<div class="oir-q-card" style="margin:0;"><span class="badge info" style="margin-bottom:4px;">${esc(g.category)}</span><div class="small" style="font-weight:600;margin-bottom:6px;">${esc(g.topic)}</div><button class="btn btn-ghost btn-sm" onclick="startGD(${idx})">Start 15m GD →</button></div>`).join("")}</div></div>
+        </div>
+      </div>`;
+    return;
+  }
+  const s = state.gtoSession;
+  if (s.kind === "GPE") {
+    el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge info">GPE</span> <strong>${esc(s.item.title)} (${s.phase.toUpperCase()})</strong></div><div class="flex-row"><div class="timer-box" id="gtoTimer">${fmtTime(s.remaining)}</div>${s.phase === "read" ? `<button class="btn btn-ghost btn-sm" onclick="sGPEWrite()">Skip to Write →</button>` : ""}<button class="btn btn-success" onclick="finishGTOAndSubmit()">Submit Plan →</button><button class="btn btn-ghost btn-sm" onclick="cancelGTO()">Exit</button></div></div>${s.item.map_svg ? `<div style="display:flex;justify-content:center;">${s.item.map_svg}</div>` : ""}<div class="card" style="background:#0d131a;"><p style="margin:0;line-height:1.65;">${esc(s.item.brief)}</p></div></div>`;
+  } else if (s.kind === "GD") {
+    el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge good">GD</span> <strong>${esc(s.item.category)}</strong></div><div class="flex-row"><div class="timer-box" id="gtoTimer">${fmtTime(s.remaining)}</div><button class="btn btn-success" onclick="finishGTOAndSubmit()">Submit GD Points →</button><button class="btn btn-ghost btn-sm" onclick="cancelGTO()">Exit</button></div></div><div class="projector-stage" style="text-align:left;align-items:flex-start;"><h2>${esc(s.item.topic)}</h2><ul>${(s.item.angles || []).map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div></div>`;
+  } else {
+    el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge warn">LECTURETTE</span> <strong>${s.phase.toUpperCase()}</strong></div><div class="flex-row"><div class="timer-box" id="gtoTimer">${fmtTime(s.remaining)}</div>${s.phase === "prep" ? `<button class="btn btn-primary btn-sm" onclick="startLecturetteSpeech()">Start 3:00 Speech →</button>` : ""}<button class="btn btn-success" onclick="finishGTOAndSubmit()">Submit Notes →</button><button class="btn btn-ghost btn-sm" onclick="cancelGTO()">Exit</button></div></div>${s.phase === "pick" ? `<div class="grid-2">${s.card.map((t) => `<div class="card" style="background:var(--bg-elev);"><div class="badge info" style="margin-bottom:8px;">${esc(t.category)}</div><div style="font-size:17px;font-weight:700;margin-bottom:12px;">${esc(t.topic)}</div><button class="btn btn-primary btn-sm" onclick="pickLecturetteTopic('${esc(t.topic).replace(/'/g, "\\'")}')">Select &amp; Start 3:00 Prep</button></div>`).join("")}</div>` : `<div class="projector-stage"><div class="badge info" style="margin-bottom:10px;">${s.phase === "prep" ? "PREPARE POINTS (3m)" : "SPEAK EXTEMPORE (3m • BELL AT 2:30)"}</div><h1>${esc(s.chosenTopic)}</h1></div>`}</div>`;
+  }
+}
+function startGPE(id) { const g = (state.materials?.doctrine?.gpe_scenarios || []).find((x) => x.id === id); if (!g) return; clearRunningTimer(); state.gtoSession = { kind: "GPE", item: g, phase: "read", remaining: 300, planned: 900, startedAt: Date.now() }; playCue(880, 180); renderCurrentView(); startGTOTimer(); }
+function startGD(idx) { const g = (state.materials?.doctrine?.gd_topics || [])[idx]; if (!g) return; clearRunningTimer(); state.gtoSession = { kind: "GD", item: g, phase: "discuss", remaining: 900, planned: 900, startedAt: Date.now() }; playCue(880, 180); renderCurrentView(); startGTOTimer(); }
+function sGPEWrite() { if (state.gtoSession) { state.gtoSession.phase = "write"; state.gtoSession.remaining = 600; playCue(760, 220); renderCurrentView(); } }
+function drawLecturetteCard() {
+  const cats = state.materials?.doctrine?.lecturette_topics || [];
+  const card = cats.map((c) => ({ category: c.category, topic: c.topics[Math.floor(Math.random() * c.topics.length)] }));
+  clearRunningTimer(); state.gtoSession = { kind: "LECTURETTE", card, chosenTopic: "", phase: "pick", remaining: 180, planned: 360, startedAt: Date.now() }; renderCurrentView();
+}
+function pickLecturetteTopic(topic) { if (!state.gtoSession) return; state.gtoSession.chosenTopic = topic; state.gtoSession.phase = "prep"; state.gtoSession.remaining = 180; state.gtoSession.startedAt = Date.now(); playCue(920, 180); renderCurrentView(); startGTOTimer(); }
+function startLecturetteSpeech() { if (!state.gtoSession) return; state.gtoSession.phase = "speech"; state.gtoSession.remaining = 180; playCue(1000, 260); renderCurrentView(); }
+function startGTOTimer() {
+  clearRunningTimer();
+  state.activeTimer = setInterval(() => {
+    const s = state.gtoSession; if (!s) return clearRunningTimer();
+    s.remaining -= 1; const tEl = document.getElementById("gtoTimer");
+    if (tEl) { tEl.textContent = fmtTime(s.remaining); tEl.classList.toggle("urgent", s.remaining <= 30); }
+    if (s.kind === "LECTURETTE" && s.phase === "speech" && s.remaining === 30) playCue(880, 160);
+    if (s.remaining <= 0) {
+      if (s.kind === "GPE" && s.phase === "read") sGPEWrite();
+      else if (s.kind === "LECTURETTE" && s.phase === "prep") startLecturetteSpeech();
+      else { playCue(580, 400); finishGTOAndSubmit(); }
+    }
+  }, 1000);
+}
+function cancelGTO() { clearRunningTimer(); state.gtoSession = null; renderCurrentView(); }
+function finishGTOAndSubmit() {
+  if (!state.gtoSession) return;
+  clearRunningTimer();
+  const s = state.gtoSession, actual = Math.max(1, Math.round((Date.now() - s.startedAt) / 1000));
+  state.gtoSession = null; renderCurrentView();
+  if (s.kind === "GPE") openSubmitModal({ test_type: "GPE", deck_id: s.item.id, deck_name: s.item.title, duration_planned_sec: 900, duration_actual_sec: actual, total_items: 1, prompt_payload: { title: s.item.title, brief: s.item.brief, key_priorities: s.item.key_priorities }, hint: "Upload photo of your written GPE plan or paste below." });
+  else if (s.kind === "GD") openSubmitModal({ test_type: "GD", deck_id: "gd_session", deck_name: s.item.topic, duration_planned_sec: 900, duration_actual_sec: actual, total_items: 1, prompt_payload: { category: s.item.category, topic: s.item.topic, angles: s.item.angles }, hint: "Upload photo of your GD points or type 3–4 balanced arguments." });
+  else openSubmitModal({ test_type: "LECTURETTE", deck_id: "lecturette", deck_name: s.chosenTopic || "Lecturette", duration_planned_sec: 360, duration_actual_sec: actual, total_items: 1, prompt_payload: { topic: s.chosenTopic }, hint: "Upload photo of prep notes or type speech summary." });
+}
+
+// ---------- 9. PIQ & PI ----------
+function renderPIQ(el) {
+  const piq = state.piq || {}, packs = state.materials?.doctrine?.pi_question_bank || [];
+  el.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Personal Information Questionnaire (PIQ)</h3><button class="btn btn-primary btn-sm" onclick="savePIQForm()">Save PIQ</button></div>
+        <div class="form-stack">
+          <div class="grid-2">
+            <div><label class="field-label">Full Name</label><input class="input" id="piq_full_name" value="${esc(piq.full_name)}" /></div>
+            <div><label class="field-label">Home Town &amp; State</label><input class="input" id="piq_home_town" value="${esc(piq.home_town)}" /></div>
+            <div><label class="field-label">10th %</label><input class="input" id="piq_education_10th_pct" value="${esc(piq.education_10th_pct)}" /></div>
+            <div><label class="field-label">12th %</label><input class="input" id="piq_education_12th_pct" value="${esc(piq.education_12th_pct)}" /></div>
+            <div><label class="field-label">Engineering Stream</label><input class="input" id="piq_grad_stream" value="${esc(piq.grad_stream)}" /></div>
+            <div><label class="field-label">Cumulative % / CGPA</label><input class="input" id="piq_grad_pct" value="${esc(piq.grad_pct)}" /></div>
+          </div>
+          <div><label class="field-label">Hobbies &amp; Sports</label><input class="input" id="piq_hobbies" value="${esc(piq.hobbies)}" /></div>
+          <div><label class="field-label">Positions of Responsibility</label><input class="input" id="piq_positions_of_responsibility" value="${esc(piq.positions_of_responsibility)}" /></div>
+          <div><label class="field-label">Why Indian Army (SSC Tech)?</label><textarea class="input" rows="2" id="piq_why_armed_forces">${esc(piq.why_armed_forces)}</textarea></div>
+          <div class="grid-2">
+            <div><label class="field-label">Strengths</label><input class="input" id="piq_strengths" value="${esc(piq.strengths)}" /></div>
+            <div><label class="field-label">Workable Weaknesses</label><input class="input" id="piq_weaknesses" value="${esc(piq.weaknesses)}" /></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">IO Rapid-Fire &amp; SSC(Tech)-68 Bank</h3><span class="badge warn">PIQ-Aware</span></div>
+        <div class="stack" style="max-height:520px;overflow-y:auto;">
+          ${packs.map((pack, pIdx) => `<div><div class="badge info" style="margin-bottom:8px;">${esc(pack.category)}</div><div class="stack" style="gap:8px;">${pack.questions.map((q, qIdx) => `<div class="oir-q-card" style="margin:0;"><div class="small" style="font-weight:600;margin-bottom:6px;">Q${qIdx + 1}. ${esc(q)}</div><button class="btn btn-ghost btn-sm" onclick="openPISubmit(${pIdx * 10 + qIdx}, '${esc(q).replace(/'/g, "\\'")}')">Write &amp; Evaluate →</button></div>`).join("")}</div></div>`).join("")}
+        </div>
+      </div>
+    </div>`;
+}
+function savePIQForm() {
+  const fields = ["full_name", "home_town", "education_10th_pct", "education_12th_pct", "grad_stream", "grad_pct", "hobbies", "positions_of_responsibility", "why_armed_forces", "strengths", "weaknesses"];
+  const payload = { ...state.piq };
+  fields.forEach((f) => { const el = document.getElementById(`piq_${f}`); if (el) payload[f] = el.value; });
+  state.piq = SSBStorage.savePIQ(payload);
+  alert("PIQ saved in this browser's localStorage!");
+}
+function openPISubmit(idx, question) {
+  openSubmitModal({ test_type: "PI", deck_id: `pi_q_${idx + 1}`, deck_name: `Personal Interview Q${idx + 1}`, duration_planned_sec: 180, duration_actual_sec: 120, total_items: 1, prompt_payload: { question, piq: state.piq }, hint: "Type your crisp, structured IO answer or upload notes." });
+}
+
+// ---------- 10. RESEARCH & 11. CALLUP ----------
+function renderResearch(el) {
+  const doc = state.materials?.doctrine || {}, lessons = state.materials?.lesson_plan || [];
+  el.innerHTML = `
+    <div class="stack">
+      <div class="card"><div class="card-header"><h3 class="card-title">5-Day SSB Assessment Architecture</h3><span class="badge info">Manasa • Vacha • Karmana</span></div><div class="grid-3">${(doc.schedule_5_days || []).map((d) => `<div class="card" style="background:var(--bg-elev);"><div class="badge warn" style="margin-bottom:6px;">${esc(d.day)}</div><div style="font-weight:700;margin-bottom:8px;">${esc(d.title)}</div><ul style="margin:0;padding-left:18px;font-size:12.5px;color:#cbd5e1;">${d.events.map((ev) => `<li style="margin-bottom:5px;">${esc(ev)}</li>`).join("")}</ul></div>`).join("")}</div></div>
+      <div class="card"><div class="card-header"><h3 class="card-title">15 Officer-Like Qualities</h3></div><div class="grid-3">${(doc.olqs || []).map((o) => `<div class="oir-q-card" style="margin:0;"><div class="flex-row" style="justify-content:space-between;"><strong>${esc(o.code)} — ${esc(o.name)}</strong><span class="badge">${esc(o.factor.split(":")[0])}</span></div><p class="muted small" style="margin:6px 0 0;">${esc(o.desc)}</p></div>`).join("")}</div></div>
+      <div class="card"><div class="card-header"><h3 class="card-title">Coaching Lesson Plans</h3></div><div class="flex-row" style="margin-bottom:12px;">${lessons.map((l, idx) => `<button class="btn btn-ghost btn-sm" onclick="showLesson(${idx})">${esc(l.title)}</button>`).join("")}</div><pre class="lesson-pre" id="lessonViewer">${esc(lessons[0]?.content || "")}</pre></div>
+    </div>`;
+}
+function showLesson(idx) { const v = document.getElementById("lessonViewer"); if (v && state.materials?.lesson_plan?.[idx]) v.textContent = state.materials.lesson_plan[idx].content; }
+
+function renderCallup(el) {
+  const cu = state.materials?.doctrine?.ssc_tech_68_callup || {}, items = cu.checklist || [];
+  const doneCount = items.filter((i) => state.checklist[i.id]?.checked).length;
+  el.innerHTML = `
+    <div class="stack">
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><h3 class="card-title">SCN Jalandhar — Key Orders</h3><span class="badge warn">${esc(cu.entry)}</span></div><ul style="margin:0;padding-left:18px;line-height:1.8;color:#d6e0eb;"><li><strong>Venue:</strong> ${esc(cu.centre)}</li><li><strong>Reporting:</strong> ${esc(cu.reporting_time)}</li><li><strong>DigiLocker Rule:</strong> Original hard-copy certificates required unless university does not issue hard copies.</li><li><strong>Tattoo Policy:</strong> Only inner forearm / dorsal hand allowed with Exhibit I/II/III.</li></ul></div>
+        <div class="card"><div class="card-header"><h3 class="card-title">Stream-Wise Cut-Off %</h3><span class="badge info">No Rounding Off</span></div><table class="tbl"><thead><tr><th>Stream</th><th>Cut Off %</th></tr></thead><tbody>${Object.entries(cu.cutoffs || {}).map(([k, v]) => `<tr><td>${esc(k)}</td><td><strong>${esc(v)}</strong></td></tr>`).join("")}</tbody></table></div>
+      </div>
+      <div class="card"><div class="card-header"><h3 class="card-title">Document &amp; Kit Checklist</h3><span class="badge ${doneCount === items.length ? "good" : "warn"}">${doneCount} / ${items.length} Ready</span></div><div class="grid-2">${items.map((it) => { const c = !!state.checklist[it.id]?.checked; return `<label class="chk-item ${c ? "done" : ""}"><input type="checkbox" ${c ? "checked" : ""} onchange="toggleChecklist('${esc(it.id)}', this.checked)" /><div><div class="badge" style="margin-bottom:4px;">${esc(it.category)}</div><div style="font-size:13px;">${esc(it.item)}</div></div></label>`; }).join("")}</div></div>
+    </div>`;
+}
+function toggleChecklist(id, checked) { state.checklist = SSBStorage.setChecklistItem(id, checked); renderCurrentView(); }
+
+// ---------- Paper Submission + Browser OCR / Gemini Multimodal ----------
+function setupDropzone() {
+  const dz = document.getElementById("paperDropzone"), inp = document.getElementById("paperFileInput");
+  dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer.files?.length) handlePaperFiles(e.dataTransfer.files); });
+  inp.addEventListener("change", (e) => { if (e.target.files?.length) handlePaperFiles(e.target.files); });
+}
+
+function openSubmitModal(cfg) {
+  state.pendingSubmission = { ...cfg, uploaded_images: [], ocr_text: "", ocr_confidence: 0 };
+  document.getElementById("submitModalTitle").textContent = `Submit ${cfg.test_type} Paper for Assessment`;
+  document.getElementById("submitModalSub").textContent = `${cfg.deck_name} • Elapsed: ${fmtTime(cfg.duration_actual_sec)}`;
+  document.getElementById("submissionFormatHint").textContent = cfg.hint || "";
+  document.getElementById("submissionTextArea").value = "";
+  document.getElementById("uploadedThumbList").innerHTML = "";
+  document.getElementById("ocrStatusBar").classList.add("hidden");
+  document.getElementById("btnManualTesseract").classList.add("hidden");
+  document.getElementById("ppdtBoxCapture").classList.toggle("hidden", cfg.test_type !== "PPDT");
+  document.getElementById("ppdtBoxChars").value = "";
+  document.getElementById("ppdtBoxAction").value = "";
+  document.getElementById("submitModal").classList.remove("hidden");
+}
+function closeSubmitModal() { document.getElementById("submitModal").classList.add("hidden"); }
+
+async function handlePaperFiles(fileList) {
+  const s = state.pendingSubmission; if (!s) return;
+  const statusBar = document.getElementById("ocrStatusBar");
+  statusBar.classList.remove("hidden");
+
+  for (const file of fileList) {
+    const dataUrl = await new Promise((resolve) => {
+      const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file);
+    });
+    const [hdr, b64] = String(dataUrl).split(",");
+    const mime = (hdr.match(/data:(.*?);/) || [])[1] || "image/jpeg";
+    s.uploaded_images.push({ name: file.name, mime_type: mime, base64: b64, dataUrl });
+  }
+
+  document.getElementById("uploadedThumbList").innerHTML = s.uploaded_images
+    .map((im) => `<div class="thumb-item"><img src="${im.dataUrl}" /></div>`).join("");
+  document.getElementById("btnManualTesseract").classList.remove("hidden");
+
+  const hasGemini = Boolean((state.config?.gemini_api_key || "").trim());
+  if (hasGemini) {
+    statusBar.textContent = `${s.uploaded_images.length} handwritten sheet(s) staged for direct Gemini Multimodal Vision. Click "Run Browser OCR" if you also want text preview.`;
+  } else {
+    await runManualTesseract();
+  }
+}
+
+async function runManualTesseract() {
+  const s = state.pendingSubmission; if (!s || !s.uploaded_images.length) return;
+  const statusBar = document.getElementById("ocrStatusBar");
+  statusBar.classList.remove("hidden");
+  statusBar.textContent = "Running Tesseract.js OCR in your browser...";
+  try {
+    const { ocr_text, ocr_confidence } = await SSBEvaluator.runTesseractOCR(
+      s.uploaded_images.map((i) => i.dataUrl),
+      (msg) => { statusBar.textContent = `Tesseract.js OCR — ${msg}`; }
+    );
+    s.ocr_text = ocr_text;
+    s.ocr_confidence = ocr_confidence;
+    if (ocr_text) {
+      const box = document.getElementById("submissionTextArea");
+      box.value = [box.value.trim(), ocr_text].filter(Boolean).join("\n\n");
+      statusBar.textContent = `Tesseract.js OCR complete (${Math.round(ocr_confidence * 100)}% confidence). Review/fix any handwriting typos on the right.`;
+    } else {
+      statusBar.textContent = "No clear text recognized by Tesseract.js — please type your answer or add a Gemini key for direct vision grading.";
+    }
+  } catch (err) {
+    statusBar.textContent = `OCR error: ${err.message}`;
+  }
+}
+
+async function confirmSubmitForEvaluation() {
+  const s = state.pendingSubmission; if (!s) return;
+  const text = document.getElementById("submissionTextArea").value.trim();
+  const hasGemini = Boolean((state.config?.gemini_api_key || "").trim());
+  if (!text && !s.uploaded_images.length) {
+    alert("Please upload your handwritten paper photo(s) or type your answer.");
+    return;
+  }
+  if (!text && s.uploaded_images.length && !hasGemini) {
+    alert("No Gemini API key is set and no OCR text is present yet. Wait for Tesseract OCR or type your answer.");
+    return;
+  }
+
+  const btn = document.getElementById("btnRunEvaluation");
+  btn.disabled = true; btn.textContent = "Evaluating...";
+  if (s.test_type === "PPDT") {
+    s.prompt_payload.ppdt_box = {
+      characters: document.getElementById("ppdtBoxChars").value.trim(),
+      action: document.getElementById("ppdtBoxAction").value.trim(),
+    };
+  }
+
+  try {
+    const ev = await SSBEvaluator.evaluateSubmission({
+      test_type: s.test_type,
+      prompt_payload: s.prompt_payload,
+      submitted_text: text || s.ocr_text || "(Handwritten Sheet Photo Submitted)",
+      uploaded_images: s.uploaded_images,
+      planned_sec: s.duration_planned_sec,
+      actual_sec: s.duration_actual_sec,
+      ebookMap: state.ebookMap,
+    });
+    const saved = await SSBStorage.saveAttempt({
+      test_type: s.test_type, deck_id: s.deck_id, deck_name: s.deck_name,
+      mode: s.uploaded_images.length ? "paper-photo" : "typed",
+      duration_planned_sec: s.duration_planned_sec, duration_actual_sec: s.duration_actual_sec,
+      total_items: s.total_items, attempted_items: Number(ev.attempted_items || 0),
+      prompt_payload: s.prompt_payload,
+      submitted_text: text || s.ocr_text || "",
+      ocr_text: s.ocr_text || "", ocr_confidence: s.ocr_confidence || 0,
+      uploaded_images: s.uploaded_images.map((i) => ({ name: i.name, mime_type: i.mime_type, dataUrl: i.dataUrl, base64: i.base64 })),
+      evaluator_engine: ev.evaluator_engine, overall_score: Number(ev.overall_score || 0),
+      verdict: ev.verdict || "", olq_scores: ev.olq_scores || {}, evaluation: ev,
+    });
+    closeSubmitModal();
+    await refreshProgress();
+    renderCurrentView();
+    openEvalModal(saved);
+  } catch (err) {
+    alert("Evaluation failed: " + err.message);
+  } finally {
+    btn.disabled = false; btn.textContent = "Run SSB Assessor Evaluation →";
+  }
+}
+
+// ---------- Evaluation Report Modal ----------
+async function inspectAttempt(id) {
+  const att = await SSBStorage.getAttempt(id);
+  if (att) openEvalModal(att);
+}
+
+function openEvalModal(att) {
+  state.currentInspectAttemptId = att.id;
+  const ev = att.evaluation || {};
+  document.getElementById("evalModalTitle").textContent = `${att.test_type} Judgment — ${att.deck_name || ""}`;
+  document.getElementById("evalModalMeta").textContent =
+    `Attempt #${att.id} • Score: ${att.overall_score}/10 • ${att.attempted_items}/${att.total_items} items • Time: ${fmtTime(att.duration_actual_sec)} • Engine: ${att.evaluator_engine}`;
+
+  const metricsRows = Object.entries(ev.metrics || {}).map(([k, v]) => `<div class="badge">${esc(k)}: <strong>${esc(v)}</strong></div>`).join(" ");
+  const itemRows = (ev.item_feedback || []).slice(0, 60).map((it) => `
+    <tr><td style="width:24%;"><strong>${esc(it.item)}</strong></td><td style="width:28%;">${esc(it.user_response)}</td><td style="width:28%;color:#a9d9a4;">${esc(it.expected)}</td><td style="width:20%;"><span class="badge ${it.status === "strong" || it.status === "correct" ? "good" : it.status === "skipped" ? "warn" : "bad"}">${esc(it.status)}</span><div class="muted small" style="margin-top:4px;">${esc(it.note)}</div></td></tr>
+  `).join("");
+
+  document.getElementById("evalModalBody").innerHTML = `
+    <div class="stack">
+      ${ev.gemini_error ? `<div class="badge bad" style="padding:10px 14px;border-radius:9px;">⚠ Gemini API fallback: ${esc(ev.gemini_error)} — evaluated via Local SSB Rubric.</div>` : ""}
+      <div class="card" style="background:var(--bg-elev);">
+        <div class="flex-row" style="justify-content:space-between;"><div><div class="kpi-label">Assessor Verdict</div><h3 style="margin:4px 0;color:var(--accent);">${esc(att.verdict)}</h3></div><div class="timer-box" style="font-size:26px;min-width:110px;">${att.overall_score}/10</div></div>
+        <div class="flex-row" style="margin-top:10px;">${metricsRows}</div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h4 class="card-title" style="color:var(--olive);">Observed Strengths</h4></div>
+          <ul style="margin:0;padding-left:18px;">${(ev.strengths || []).map((s) => `<li style="margin-bottom:6px;">${esc(s)}</li>`).join("")}</ul>
+          <hr class="sep" />
+          <div class="card-header"><h4 class="card-title" style="color:var(--danger);">Where to Improve / Red Flags</h4></div>
+          <ul style="margin:0;padding-left:18px;">${(ev.areas_to_improve || []).map((s) => `<li style="margin-bottom:6px;">${esc(s)}</li>`).join("")}</ul>
+          ${ev.next_drill ? `<div class="ocr-status" style="margin-top:12px;"><strong>Next Drill:</strong> ${esc(ev.next_drill)}</div>` : ""}
+        </div>
+        <div class="card"><div class="card-header"><h4 class="card-title">15-OLQ Breakdown</h4></div>${renderOLQRadarSVG(att.olq_scores)}</div>
+      </div>
+      ${itemRows ? `<div class="card"><div class="card-header"><h4 class="card-title">Item-by-Item Feedback &amp; Officer Model Corrections</h4></div><div class="table-wrap" style="max-height:360px;overflow-y:auto;"><table class="tbl"><thead><tr><th>Prompt</th><th>Your Response</th><th>Officer Model</th><th>Judgment</th></tr></thead><tbody>${itemRows}</tbody></table></div></div>` : ""}
+    </div>`;
+  document.getElementById("evalModal").classList.remove("hidden");
+}
+function closeEvalModal() { document.getElementById("evalModal").classList.add("hidden"); }
+
+async function reEvaluateCurrentAttempt() {
+  if (!state.currentInspectAttemptId) return;
+  const att = await SSBStorage.getAttempt(state.currentInspectAttemptId); if (!att) return;
+  const btn = document.getElementById("btnReEvalGemini");
+  btn.disabled = true; btn.textContent = "Re-evaluating...";
+  try {
+    const ev = await SSBEvaluator.evaluateSubmission({
+      test_type: att.test_type, prompt_payload: att.prompt_payload,
+      submitted_text: att.submitted_text, uploaded_images: att.uploaded_images || [],
+      planned_sec: att.duration_planned_sec, actual_sec: att.duration_actual_sec,
+      ebookMap: state.ebookMap,
+    });
+    const updated = {
+      ...att,
+      evaluator_engine: ev.evaluator_engine,
+      overall_score: Number(ev.overall_score || 0),
+      verdict: ev.verdict || "",
+      olq_scores: ev.olq_scores || {},
+      evaluation: ev,
+    };
+    await SSBStorage.updateAttempt(updated);
+    await refreshProgress();
+    openEvalModal(updated);
+    renderCurrentView();
+  } finally {
+    btn.disabled = false; btn.textContent = "↻ Re-Evaluate";
+  }
+}
+
+async function copyReportForChat(attemptId, btnEl) {
+  const orig = btnEl ? btnEl.textContent : "";
+  try {
+    const md = await SSBStorage.exportProgressMarkdown(attemptId);
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(md);
+      if (btnEl) { btnEl.textContent = "✓ Copied for Chat!"; setTimeout(() => { btnEl.textContent = orig; }, 2200); }
+    } else {
+      prompt("Copy your SSB Progress Brief:", md);
+    }
+  } catch (err) { alert("Copy failed: " + err.message); }
+}
+
+async function downloadMarkdownReport(attemptId) {
+  const md = await SSBStorage.exportProgressMarkdown(attemptId);
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = attemptId ? `ssb_attempt_${attemptId}.md` : "ssb_progress_dossier.md";
+  a.click();
+}
+
+// ---------- Settings & Backup ----------
+function openSettingsModal() {
+  const c = state.config || {};
+  document.getElementById("cfgName").value = c.candidate_name || "";
+  document.getElementById("cfgEntry").value = c.entry || "SSC (Tech)-68 (Apr 2027)";
+  document.getElementById("cfgBoard").value = c.board || "Selection Centre North, Jalandhar";
+  document.getElementById("cfgGeminiKey").value = c.gemini_api_key || "";
+  document.getElementById("cfgGeminiModel").value = c.gemini_model || "gemini-2.5-pro";
+  document.getElementById("settingsModal").classList.remove("hidden");
+}
+function closeSettingsModal() { document.getElementById("settingsModal").classList.add("hidden"); }
+function saveSettings() {
+  state.config = SSBStorage.saveConfig({
+    candidate_name: document.getElementById("cfgName").value.trim() || "Candidate",
+    entry: document.getElementById("cfgEntry").value.trim(),
+    board: document.getElementById("cfgBoard").value.trim(),
+    gemini_api_key: document.getElementById("cfgGeminiKey").value.trim(),
+    gemini_model: document.getElementById("cfgGeminiModel").value,
+  });
+  updateHeaderStats();
+  closeSettingsModal();
+}
+
+async function downloadBackupJSON() {
+  const json = await SSBStorage.exportAllBackup();
+  const blob = new Blob([json], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ssb_prep_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+async function restoreBackupJSON(inp) {
+  const file = inp.files?.[0]; if (!file) return;
+  try {
+    const txt = await file.text();
+    await SSBStorage.importAllBackup(txt);
+    state.piq = SSBStorage.getPIQ();
+    state.checklist = SSBStorage.getChecklist();
+    await refreshProgress();
+    renderCurrentView();
+    alert("Backup restored into this browser!");
+  } catch (err) { alert("Restore failed: " + err.message); }
+}
+
+window.addEventListener("DOMContentLoaded", init);

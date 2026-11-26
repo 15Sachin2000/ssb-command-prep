@@ -1,0 +1,4050 @@
+[
+  {
+    "id": "oir_exam_3",
+    "name": "OIR Exam -3",
+    "count": 20,
+    "recommended_minutes": 10,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "\u201cA rolling stone gathers no moss\u201d means",
+        "options": {
+          "a": "Someone who does not settle in one place rarely prospers",
+          "b": "Stone rolling down a hill moves faster",
+          "c": "One should keep moving forward in his life",
+          "d": "One should not stop."
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 2,
+        "prompt": "By the skin of one\u2019s teeth",
+        "options": {
+          "a": "Hardly",
+          "b": "In time",
+          "c": "Hurriedly",
+          "d": "Only just"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 3,
+        "prompt": "To through up the sponge",
+        "options": {
+          "a": "To surrender or give up a contest",
+          "b": "To offer a challenge",
+          "c": "To become utterly disappointed",
+          "d": "To maintain grit and enthusiasm until the end"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 4,
+        "prompt": "To take a leap in the dark",
+        "options": {
+          "a": "To take risk",
+          "b": "To hazard one self",
+          "c": "To do a task secretly",
+          "d": "To do a hazardous thing without any idea of the result"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 5,
+        "prompt": "Degree covered by hour\u00ad hand in 12 hours is",
+        "options": {
+          "a": "45\u00c2\u00b0",
+          "b": "90\u00c2\u00b0",
+          "c": "180\u00c2\u00b0",
+          "d": "360\u00c2\u00b0"
+        },
+        "answer": "d",
+        "solution": "In 12 hour an hour\u00adhand rotates by 360\u00b0 i.e. one complete revolution. Hence in one hour it does Therefore in 12 hours it will cover, 30\u00b0\u00d7 12=360\u00b0"
+      },
+      {
+        "num": 6,
+        "prompt": "A hunter kills half of the birds on a particular tree after some time he comes back and kills one\u00adthird of the remaining birds, if 10 birds are left in the end then what was the original number of birds on the tree.",
+        "options": {
+          "a": "10",
+          "b": "20",
+          "c": "30",
+          "d": "40"
+        },
+        "answer": "c",
+        "solution": "Let x be the original number of birds Birds left after the hunter killed half of them = x/2 Bird left after killing one\u00adthird of the remaining = Now x/3 = 10 Hence, x = 30"
+      },
+      {
+        "num": 7,
+        "prompt": "Ram, Ramesh and Rakesh share out a certain sum of money between them. Ram gets 35%, Ramesh gets 3/5 and Rakesh gets Rs 125. How much is the original sum of money?",
+        "options": {
+          "a": "1500",
+          "b": "1800",
+          "c": "2000",
+          "d": "2500"
+        },
+        "answer": "d",
+        "solution": "35% = 7/20 and 3/5 = 12/20 ie 19/20 in total Ramesh\u2019s share of Rs 125 must therefore be 1/20 Total sum of money, therefore, is Rs 125 \u00d7 20 = 2,500"
+      },
+      {
+        "num": 8,
+        "prompt": "P and Q started a business investing Rs 85 000 and Rs 15 000 respectively. In what ratio the profit earned after 2 years be divided between P and Q respectively?",
+        "options": {
+          "a": "3:4",
+          "b": "3:5",
+          "c": "15:23",
+          "d": "None of these"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 9,
+        "prompt": "Statement: A large number of highly educated youth migrates every year from India to western country because",
+        "options": {
+          "a": "They don\u00e2\u20ac\u2122t want to live in India",
+          "b": "In search of suitable job opportunity",
+          "c": "India is highly populated",
+          "d": "They don\u00e2\u20ac\u2122t like Indian climate"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 10,
+        "prompt": "Statement: Renewable sources of energy must be used because",
+        "options": {
+          "a": "Renewable energy is cheap",
+          "b": "Renewable sources of energy are environmental friendly.",
+          "c": "fossil fuel is costly",
+          "d": "Fossil fuel will be finished in near future"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 11,
+        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "c",
+        "solution": "Cube C has one even number"
+      },
+      {
+        "num": 12,
+        "prompt": "SET A: SET B: From the following cubes which cube matches with set A Cubes A, B and C respectively :",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "c",
+        "solution": "In Set A: the diagram is kind of repeated twice, In set B: there is 1 figure inside of the closed figures. Cube C upper face has a diagram which repeats twice, similar to set A"
+      },
+      {
+        "num": 13,
+        "prompt": "7, 10, 8, 11, 9, 12, . . .",
+        "options": {
+          "a": "7",
+          "b": "10",
+          "c": "12",
+          "d": "13"
+        },
+        "answer": "b",
+        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added\u037e in the second, 2 is subtracted."
+      },
+      {
+        "num": 14,
+        "prompt": "1.5, 2.3, 3.1, 3.9, . . .",
+        "options": {
+          "a": "4.2",
+          "b": "4.4",
+          "c": "4.7",
+          "d": "5.1"
+        },
+        "answer": "c",
+        "solution": "In this simple addition series, each number increases by 0.8."
+      },
+      {
+        "num": 15,
+        "prompt": "If in a certain language, COUNSEL is coded as BITIRAK, how is GUIDANCE written in that code?",
+        "options": {
+          "a": "FOHYZJBB",
+          "b": "EOHYZKBB",
+          "c": "HOHYBJBA",
+          "d": "FPHZZKAB"
+        },
+        "answer": "a",
+        "solution": "The letters at odd positions are each moved one step backward, while the letters at even positions are respectively moved six, five, four, three, two, ?? steps backward to obtain the corresponding letters of the code."
+      },
+      {
+        "num": 16,
+        "prompt": "If in a certain language, CALCUTTA is coded as GEPGYXXE, which word would be coded as FSQFCE?",
+        "options": {
+          "a": "BOMBAY",
+          "b": "BOMYAB",
+          "c": "BOMBYA",
+          "d": "BOBAMY"
+        },
+        "answer": "c",
+        "solution": "Each letter of the word is four steps behind the corresponding letter of the code."
+      },
+      {
+        "num": 17,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Grasp",
+          "b": "Graze",
+          "c": "Grey",
+          "d": "Gram"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 18,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Quiet",
+          "b": "Quick",
+          "c": "Queue",
+          "d": "Quote"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 19,
+        "prompt": "a. yes",
+        "options": {
+          "b": "no"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one."
+      },
+      {
+        "num": 20,
+        "prompt": "a. yes",
+        "options": {
+          "b": "no"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one."
+      }
+    ]
+  },
+  {
+    "id": "proverb_2_oir",
+    "name": "Proverb -2[OIR]",
+    "count": 20,
+    "recommended_minutes": 10,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "A chip of old block",
+        "options": {
+          "a": "A piece of wood",
+          "b": "An old friend",
+          "c": "Characteristics of one\u2019s ancestors",
+          "d": "To good bargain"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 2,
+        "prompt": "To smell a rat",
+        "options": {
+          "a": "To detect a bad smell",
+          "b": "To misunderstand",
+          "c": "To suspect a trick or deceit",
+          "d": "To see hidden meaning"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 3,
+        "prompt": "To take people by storm",
+        "options": {
+          "a": "To put people in utter surprise",
+          "b": "To captivate them unexpectedly",
+          "c": "To exploit people\u2019s agitation",
+          "d": "To bring out something sensational attracting"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 4,
+        "prompt": "To through up the sponge",
+        "options": {
+          "a": "To surrender or give up a contest",
+          "b": "To offer a challenge",
+          "c": "To become utterly disappointed",
+          "d": "To maintain grit and enthusiasm until the end"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 5,
+        "prompt": "Harp on",
+        "options": {
+          "a": "To comment",
+          "b": "To criticize",
+          "c": "To keep on talking",
+          "d": "To keep on insulting"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 6,
+        "prompt": "To catch somebody on the hop",
+        "options": {
+          "a": "To give someone a surprise",
+          "b": "To catch somebody off guard",
+          "c": "To stand in the way of someone",
+          "d": "To catch somebody suddenly"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 7,
+        "prompt": "To spill the beans",
+        "options": {
+          "a": "To reveal secret information",
+          "b": "To misbehave",
+          "c": "To keep secrets",
+          "d": "To talk irrelevant"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 8,
+        "prompt": "To bring one\u2019s eggs to a bad market",
+        "options": {
+          "a": "To face a humiliating situation",
+          "b": "To bring one\u2019s commodities to a market where there is no demand for them",
+          "c": "To show one\u2019s talents before audience which is incapable of appreciating them",
+          "d": "To fail in one\u2019s plans because one goes to the wrong people for help"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 9,
+        "prompt": "To hit below the belt",
+        "options": {
+          "a": "To work confidentially",
+          "b": "To harm unfairly",
+          "c": "To strike at the exact position",
+          "d": "To hit the correct mark"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 10,
+        "prompt": "To get cold feet",
+        "options": {
+          "a": "To run for life",
+          "b": "To be afraid",
+          "c": "To fall sick",
+          "d": "To become discourteous"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 11,
+        "prompt": "To take a leap in the dark",
+        "options": {
+          "a": "To take risk",
+          "b": "To hazard one self",
+          "c": "To do a task secretly",
+          "d": "To do a hazardous thing without any idea of the result"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 12,
+        "prompt": "To give/get the bird",
+        "options": {
+          "a": "To get the awaited",
+          "b": "To have good luck",
+          "c": "To send away",
+          "d": "To get the impossible"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 13,
+        "prompt": "To be at daggers drawn",
+        "options": {
+          "a": "To be frightened",
+          "b": "To be ready to face danger",
+          "c": "To threaten one",
+          "d": "To be bitter enemy"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 14,
+        "prompt": "To turn up one\u2019s nose at a thing",
+        "options": {
+          "a": "To show eagerness to have something",
+          "b": "To show indifference",
+          "c": "To treat it with contemptuous dislike or disgust",
+          "d": "To start to grapple with it"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 15,
+        "prompt": "To save one\u2019s face",
+        "options": {
+          "a": "To hide oneself",
+          "b": "To oppose",
+          "c": "To evade disgrace",
+          "d": "To say plainly"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 16,
+        "prompt": "To break the ice",
+        "options": {
+          "a": "to start quarrelling",
+          "b": "to end the hostility",
+          "c": "to start a conversation",
+          "d": "to end up partnership"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 17,
+        "prompt": "To wash one\u2019s dirty linen in public",
+        "options": {
+          "a": "To criticize one\u2019s nature in public",
+          "b": "To quarrel in the open",
+          "c": "To do some ugly work in public",
+          "d": "To discuss dirty and scandalous matters of personal nature in the presence of strangers"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 18,
+        "prompt": "To blow hot and cold",
+        "options": {
+          "a": "changing weather",
+          "b": "to be untrustworthy",
+          "c": "to be inconsistent",
+          "d": "to be rich and poor frequently"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 19,
+        "prompt": "To throw dust in one\u2019s eyes",
+        "options": {
+          "a": "To show false things",
+          "b": "To make blind",
+          "c": "To harm someone",
+          "d": "To deceive"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 20,
+        "prompt": "To be rolling in money",
+        "options": {
+          "a": "Wasting a lot of money",
+          "b": "Very rich",
+          "c": "Borrowing money liberally",
+          "d": "Spending more than his income"
+        },
+        "answer": "b",
+        "solution": ""
+      }
+    ]
+  },
+  {
+    "id": "proverb_1_oir",
+    "name": "Proverb -1[OIR]",
+    "count": 20,
+    "recommended_minutes": 10,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "\u201cA rolling stone gathers no moss\u201d means",
+        "options": {
+          "a": "Someone who does not settle in one place rarely prospers",
+          "b": "Stone rolling down a hill moves faster",
+          "c": "One should keep moving forward in his life",
+          "d": "One should not stop."
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 2,
+        "prompt": "There is dawn after every dusk",
+        "options": {
+          "a": "change is inevitable",
+          "b": "things always remain the same",
+          "c": "one should not become hopeless",
+          "d": "hope for the best"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 3,
+        "prompt": "To take with a grain of salt",
+        "options": {
+          "a": "To take with some reservation",
+          "b": "To take with total disbelief",
+          "c": "To take whole heatedly",
+          "d": "To take seriously"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 4,
+        "prompt": "To keep one\u2019s head",
+        "options": {
+          "a": "To be agile and active",
+          "b": "To keep calm",
+          "c": "To think coherently",
+          "d": "None of these"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 5,
+        "prompt": "To cross swords",
+        "options": {
+          "a": "To fight",
+          "b": "To defend",
+          "c": "To kill",
+          "d": "To rob"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 6,
+        "prompt": "To give up the ghost",
+        "options": {
+          "a": "To suffer",
+          "b": "To fight evil forces",
+          "c": "To die",
+          "d": "To become rational"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 7,
+        "prompt": "To turn over a new leaf",
+        "options": {
+          "a": "To change completely one\u00e2\u20ac\u2122s course of action",
+          "b": "To shift attention to new problems after having studied the old ones thoroughly",
+          "c": "To cover up one\u00e2\u20ac\u2122s faults by wearing new marks",
+          "d": "To change the old habits and adopt new ones"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 8,
+        "prompt": "To be at loggerheads",
+        "options": {
+          "a": "To have tough encounter",
+          "b": "To be at enmity or strife",
+          "c": "To face stiff opposition",
+          "d": "To tax one's mind and body"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 9,
+        "prompt": "To talk through one\u2019s hat",
+        "options": {
+          "a": "To speak fluently",
+          "b": "To talk nonsense",
+          "c": "To talk wisdom",
+          "d": "To speak at random"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 10,
+        "prompt": "To snap one\u2019s finger",
+        "options": {
+          "a": "To speak abruptly",
+          "b": "To accept immediately",
+          "c": "To grasp eagerly",
+          "d": "To become contemptuous of"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 11,
+        "prompt": "A pipe dream",
+        "options": {
+          "a": "A pleasant dream",
+          "b": "A bad dream",
+          "c": "An impractical plan",
+          "d": "A foolish idea"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 12,
+        "prompt": "To give up the ghost",
+        "options": {
+          "a": "To die",
+          "b": "To make false appearance",
+          "c": "To terrify others by acting in suspicious manner",
+          "d": "To leave useless pursuits"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 13,
+        "prompt": "To have an easy time of it",
+        "options": {
+          "a": "To take the world lightly",
+          "b": "To indulge in frivolities",
+          "c": "To squander away resources",
+          "d": "To live in quiet and comfort"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 14,
+        "prompt": "To stand one\u2019s gun",
+        "options": {
+          "a": "To keep the guns close to oneself even amid danger",
+          "b": "To persevere when hardships press",
+          "c": "To maintain dignified and unbending attitude",
+          "d": "To maintain one\u00e2\u20ac\u2122s position"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 15,
+        "prompt": "To take the bull by the horns",
+        "options": {
+          "a": "To punish a person severely for his arrogance",
+          "b": "To grapple courageously with a difficulty that lies in our way",
+          "c": "To handle it by fierce attack",
+          "d": "To bypass the legal process and take action according to one\u00e2\u20ac\u2122s own whims"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 16,
+        "prompt": "To lose one\u2019s head",
+        "options": {
+          "a": "To go mad",
+          "b": "To become nervous",
+          "c": "To become confused and over excited",
+          "d": "To lose the balance"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 17,
+        "prompt": "By the skin of one\u2019s teeth",
+        "options": {
+          "a": "Hardly",
+          "b": "In time",
+          "c": "Hurriedly",
+          "d": "Only just"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 18,
+        "prompt": "To throw down the glove",
+        "options": {
+          "a": "To resort to wrong tactics",
+          "b": "To give a challenge",
+          "c": "To accept defeat",
+          "d": "To reject the prize"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 19,
+        "prompt": "To be in abeyance",
+        "options": {
+          "a": "To be in trouble",
+          "b": "Dual minded",
+          "c": "In a fighting mode",
+          "d": "In suspense"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 20,
+        "prompt": "To cast pearls before a swine",
+        "options": {
+          "a": "To spend recklessly",
+          "b": "To spend a lot of money on the unkeep of domestic hogs",
+          "c": "To waste over trifles",
+          "d": "To offer to a person a thing which he cannot appreciate"
+        },
+        "answer": "d",
+        "solution": ""
+      }
+    ]
+  },
+  {
+    "id": "rearrange_words_3_oir",
+    "name": "Rearrange Words -3[OIR]",
+    "count": 15,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A strong dislike, distrust, or fear of foreigners is known as oiaobhnxpe",
+        "options": {},
+        "answer": "a",
+        "solution": "xenophobia"
+      },
+      {
+        "num": 2,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. ckirb is used in making walls and houses.",
+        "options": {},
+        "answer": "k",
+        "solution": "brick"
+      },
+      {
+        "num": 3,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. cgabaeb is a leafy green or purple biennial plant, grown as an annual vegetable crop for its dense\u00adleaved heads",
+        "options": {},
+        "answer": "e",
+        "solution": "cabbage"
+      },
+      {
+        "num": 4,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. inptroe are large biological molecules, or macromolecules, consisting of one or more chains of amino acid residues.",
+        "options": {},
+        "answer": "n",
+        "solution": "protein"
+      },
+      {
+        "num": 5,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A remarkable concurrence of events or circumstances without apparent causal connection is called as ecinneiccod",
+        "options": {},
+        "answer": "e",
+        "solution": "coincidence"
+      },
+      {
+        "num": 6,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A cciyanl is a person concerned only with one's own interests and typically disregarding accepted standards in order to achieve them.",
+        "options": {},
+        "answer": "l",
+        "solution": "cynical"
+      },
+      {
+        "num": 7,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A prolonged period of abnormally low rainfall, leading to a shortage of water is called as oturgdh",
+        "options": {},
+        "answer": "t",
+        "solution": "drought"
+      },
+      {
+        "num": 8,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A aohx is a humorous or malicious deception.",
+        "options": {},
+        "answer": "x",
+        "solution": "hoax"
+      },
+      {
+        "num": 9,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. clrimea is an extraordinary and welcome event that is not explicable by natural or scientific laws and is therefore attributed to a divine agency.",
+        "options": {},
+        "answer": "e",
+        "solution": "miracle"
+      },
+      {
+        "num": 10,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A konm is a person who practices religious asceticism, living either alone or with any number of wild animals.",
+        "options": {},
+        "answer": "k",
+        "solution": "monk"
+      },
+      {
+        "num": 11,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. An smtiipicto person thinks the best possible thing will happen, and hopes for it even if it's not likely.",
+        "options": {},
+        "answer": "c",
+        "solution": "optimistic"
+      },
+      {
+        "num": 12,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A opyl is cunning plan or action designed to turn a situation to one's own advantage.",
+        "options": {},
+        "answer": "y",
+        "solution": "ploy"
+      },
+      {
+        "num": 13,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A lpuibcer is a state in which supreme power is held by the people and their elected representatives.",
+        "options": {},
+        "answer": "c",
+        "solution": "republic"
+      },
+      {
+        "num": 14,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A lshooc is an institution for educating children.",
+        "options": {},
+        "answer": "l",
+        "solution": "school"
+      },
+      {
+        "num": 15,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A nirshe is a place regarded as holy because of its associations with a divinity or a sacred person or relic, marked by a building or other construction.",
+        "options": {},
+        "answer": "e",
+        "solution": "shrine"
+      }
+    ]
+  },
+  {
+    "id": "rearrange_words_1_oir",
+    "name": "Rearrange Words -1[OIR]",
+    "count": 20,
+    "recommended_minutes": 10,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. aprkn is a kind of magic word.",
+        "options": {},
+        "answer": "k",
+        "solution": "Prank"
+      },
+      {
+        "num": 2,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. olrepda has black spots on its body",
+        "options": {},
+        "answer": "d",
+        "solution": "Leopard"
+      },
+      {
+        "num": 3,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. Eacpcko is a bird known for its beautiful feathers",
+        "options": {},
+        "answer": "k",
+        "solution": "Peacock"
+      },
+      {
+        "num": 4,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. arleka is an Indian state",
+        "options": {},
+        "answer": "a",
+        "solution": "kerala"
+      },
+      {
+        "num": 5,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A seeiasd is an abnormal condition affecting the body of an organism.",
+        "options": {},
+        "answer": "e",
+        "solution": "disease"
+      },
+      {
+        "num": 6,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. onygxe is an important part of the atmosphere",
+        "options": {},
+        "answer": "n",
+        "solution": "oxygen"
+      },
+      {
+        "num": 7,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. nntiiife is limitless or endless in space, extent, or size\u037e impossible to measure or calculate.",
+        "options": {},
+        "answer": "e",
+        "solution": "infinite"
+      },
+      {
+        "num": 8,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. ektraa is an oriental system of unarmed combat using the hands and feet to deliver and block blows, widely practised as a sport.",
+        "options": {},
+        "answer": "e",
+        "solution": "karate"
+      },
+      {
+        "num": 9,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. labyooarrt is a room or building equipped for scientific experiments, research, or teaching, or for the manufacture of drugs or chemicals.",
+        "options": {},
+        "answer": "y",
+        "solution": "laboratory"
+      },
+      {
+        "num": 10,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. engglaua is a system of communication used by a particular country or community.",
+        "options": {},
+        "answer": "e",
+        "solution": "language"
+      },
+      {
+        "num": 11,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. lueceolm represents the smallest fundamental unit of a chemical compound that can take part in a chemical reaction.",
+        "options": {},
+        "answer": "e",
+        "solution": "molecule"
+      },
+      {
+        "num": 12,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A evlno is a long narrative that is normally in prose, which describes fictional characters and events, usually in the form of a sequential story.",
+        "options": {},
+        "answer": "l",
+        "solution": "novel"
+      },
+      {
+        "num": 13,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. Something which is not transparent or translucent is called as uaqeop",
+        "options": {},
+        "answer": "e",
+        "solution": "opaque"
+      },
+      {
+        "num": 14,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. Regular repeated elliptical course of a celestial object or spacecraft about a star or planet is known as rbiot",
+        "options": {},
+        "answer": "t",
+        "solution": "orbit"
+      },
+      {
+        "num": 15,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. lpephamt is a small booklet or leaflet containing information or arguments about a single subject.",
+        "options": {},
+        "answer": "t",
+        "solution": "pamphlet"
+      },
+      {
+        "num": 16,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. grrpaahpa a distinct section of a piece of writing, usually dealing with a single theme and indicated by a new line, indentation, or numbering",
+        "options": {},
+        "answer": "h",
+        "solution": "paragraph"
+      },
+      {
+        "num": 17,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. hscsipy is the branch of science concerned with the nature and properties of matter and energy",
+        "options": {},
+        "answer": "s",
+        "solution": "physics"
+      },
+      {
+        "num": 18,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. euplrp is a colour intermediate between red and blue.",
+        "options": {},
+        "answer": "e",
+        "solution": "purple"
+      },
+      {
+        "num": 19,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A long or arduous search for something is also known as a utqse",
+        "options": {},
+        "answer": "t",
+        "solution": "quest"
+      },
+      {
+        "num": 20,
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. ersrorvie is a large natural or artificial lake used as a source of water supply.",
+        "options": {},
+        "answer": "r",
+        "solution": "Reservoir"
+      }
+    ]
+  },
+  {
+    "id": "series_completion_4_oir",
+    "name": "Series Completion -4[OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "1/9 , 1/3 , 1, ?, 9, . . .",
+        "options": {
+          "a": "2/3",
+          "b": "3",
+          "c": "6",
+          "d": "27"
+        },
+        "answer": "b",
+        "solution": "This is a multiplication series\u037e each number is 3 times the previous number."
+      },
+      {
+        "num": 2,
+        "prompt": "U32, V29, ?, X23, Y20, . . .",
+        "options": {
+          "a": "W26",
+          "b": "W17",
+          "c": "Z17",
+          "d": "Z26"
+        },
+        "answer": "a",
+        "solution": "In this series, the letters progress by 1\u037e the numbers decrease by 3."
+      },
+      {
+        "num": 3,
+        "prompt": "J14, L16, ? , P20, R22, . . .",
+        "options": {
+          "a": "S24",
+          "b": "N18",
+          "c": "M18",
+          "d": "T24"
+        },
+        "answer": "b",
+        "solution": "In this series, the letters progress by 2, and the numbers increase by 2."
+      },
+      {
+        "num": 4,
+        "prompt": "F2, ?, D8, C16, B32, . . .",
+        "options": {
+          "a": "A16",
+          "b": "G4",
+          "c": "E4",
+          "d": "E3"
+        },
+        "answer": "c",
+        "solution": "The letters decrease by 1\u037e the numbers are multiplied by 2."
+      },
+      {
+        "num": 5,
+        "prompt": "V, VIII, XI, XIV, __ , XX, . . .",
+        "options": {
+          "a": "IX",
+          "b": "XXIII",
+          "c": "XV",
+          "d": "XVII"
+        },
+        "answer": "d",
+        "solution": "This is a simple addition series\u037e each number is 3 more than the previous number."
+      },
+      {
+        "num": 6,
+        "prompt": "XXIV, XX, __ , XII, VIII, . . .",
+        "options": {
+          "a": "XXII",
+          "b": "XIII",
+          "c": "XVI",
+          "d": "IV"
+        },
+        "answer": "c",
+        "solution": "This is a simple subtraction series\u037e each number is 4 less than the previous number."
+      },
+      {
+        "num": 7,
+        "prompt": "VI, 10, V, 11, __ , 12, III, . . .",
+        "options": {
+          "a": "II",
+          "b": "IV",
+          "c": "IX",
+          "d": "14"
+        },
+        "answer": "b",
+        "solution": "This is an alternating addition and subtraction series. Roman numbers alternate with Arabic numbers. In the Roman numeral pattern, each number decreases by 1. In the Arabic numeral pattern, each number increases by 1."
+      },
+      {
+        "num": 8,
+        "prompt": "A, B, D, G,?, P",
+        "options": {
+          "a": "I",
+          "b": "J",
+          "c": "K",
+          "d": "L"
+        },
+        "answer": "c",
+        "solution": "ABCD EFGH IJKL MNOP QRST UVWX YZ Difference between A and B is 0, between B and D is 1, between D and G is 2 and so on to 3, 4 and 5 \u2026"
+      },
+      {
+        "num": 9,
+        "prompt": "Z , S , W, O ,T ,K, Q, G, ?, ?",
+        "options": {
+          "a": "N,D",
+          "b": "N,C",
+          "c": "O,C",
+          "d": "O,D"
+        },
+        "answer": "b",
+        "solution": "Z , S , W, O ,T ,K, Q, G, ?, ? ABCD EFGH IJKL MNOP QRST UVWX YZ The underlined letters have a pattern, i.e. the consecutive underlined letters has a difference of two letters between them in alphabetical order. The alphabets which are not underlined have difference of 3 alphabets between them."
+      },
+      {
+        "num": 10,
+        "prompt": "BCD , RQP , LMN, TS?",
+        "options": {
+          "a": "U",
+          "b": "V",
+          "c": "R",
+          "d": "T"
+        },
+        "answer": "c",
+        "solution": "A BCD EFGH IJK LMN O PQR ST UVWX YZ BCD and LMN are in normal increasing alphabetical order. RQP and TSR and in reverse alphabetical order"
+      }
+    ]
+  },
+  {
+    "id": "series_completion_3_oir",
+    "name": "Series Completion -3[OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "7, 10, 8, 11, 9, 12, . . .",
+        "options": {
+          "a": "7",
+          "b": "10",
+          "c": "12",
+          "d": "13"
+        },
+        "answer": "b",
+        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added\u037e in the second, 2 is subtracted."
+      },
+      {
+        "num": 2,
+        "prompt": "14, 28, 20, 40, 32, 64, . . .",
+        "options": {
+          "a": "52",
+          "b": "56",
+          "c": "96",
+          "d": "128"
+        },
+        "answer": "b",
+        "solution": "This is an alternating multiplication and subtracting series: First, multiply by 2 and then subtract 8."
+      },
+      {
+        "num": 3,
+        "prompt": "1.5, 2.3, 3.1, 3.9, . . .",
+        "options": {
+          "a": "4.2",
+          "b": "4.4",
+          "c": "4.7",
+          "d": "5.1"
+        },
+        "answer": "c",
+        "solution": "In this simple addition series, each number increases by 0.8."
+      },
+      {
+        "num": 4,
+        "prompt": "5.2, 4.8, 4.4, 4, . . .",
+        "options": {
+          "a": "3",
+          "b": "3.3",
+          "c": "3.5",
+          "d": "3.6"
+        },
+        "answer": "d",
+        "solution": "In this simple subtraction series, each number decreases by 0.4."
+      },
+      {
+        "num": 5,
+        "prompt": "2, 1, 1/2, 1/4 . . .",
+        "options": {
+          "a": "1/3",
+          "b": "1/8",
+          "c": "2/8",
+          "d": "1/16"
+        },
+        "answer": "b",
+        "solution": "This is a simple division series\u037e each number is one\u00adhalf of the previous number."
+      },
+      {
+        "num": 6,
+        "prompt": "8, 43, 11, 41, ?, 39, 17, . . .",
+        "options": {
+          "a": "8",
+          "b": "14",
+          "c": "43",
+          "d": "44"
+        },
+        "answer": "b",
+        "solution": "This is a simple alternating addition and subtraction series. The first series begins with 8 and adds 3\u037e the second begins with 43 and subtracts 2."
+      },
+      {
+        "num": 7,
+        "prompt": "15, ?, 27, 27, 39, 39, . . .",
+        "options": {
+          "a": "51",
+          "b": "39",
+          "c": "23",
+          "d": "15"
+        },
+        "answer": "d",
+        "solution": "In this simple addition with repetition series, each number in the series repeats itself, and then increases by 12 to arrive at the next number."
+      },
+      {
+        "num": 8,
+        "prompt": "83, 73, 93, 63, ?, 93, 43, . . .",
+        "options": {
+          "a": "33",
+          "b": "53",
+          "c": "73",
+          "d": "93"
+        },
+        "answer": "b",
+        "solution": "This is a simple subtraction series in which a random number, 93, is interpolated as every third number. In the subtraction series, 10 is subtracted from each number to arrive at the next."
+      },
+      {
+        "num": 9,
+        "prompt": "4, 7, 25, 10, ?, 20, 16, 19, . . .",
+        "options": {
+          "a": "13",
+          "b": "15",
+          "c": "20",
+          "d": "28"
+        },
+        "answer": "a",
+        "solution": "Two series alternate here, with every third number following a different pattern. In the main series, 3 is added to each number to arrive at the next. In the alternating series, 5 is subtracted from each number to arrive at the next."
+      },
+      {
+        "num": 10,
+        "prompt": "72, 76, 73, 77, 74, ?, 75, . . .",
+        "options": {
+          "a": "70",
+          "b": "71",
+          "c": "75",
+          "d": "78"
+        },
+        "answer": "d",
+        "solution": "This series alternates the addition of 4 with the subtraction of 3."
+      }
+    ]
+  },
+  {
+    "id": "series_completion_2_oir",
+    "name": "Series Completion -2[OIR]",
+    "count": 15,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "2, 4, 6, 8, 10, . . .",
+        "options": {
+          "a": "11",
+          "b": "12",
+          "c": "13",
+          "d": "14"
+        },
+        "answer": "b",
+        "solution": "This is a simple addition series. Each number increases by 2."
+      },
+      {
+        "num": 2,
+        "prompt": "58, 52, 46, 40, 34, . . .",
+        "options": {
+          "a": "26",
+          "b": "28",
+          "c": "30",
+          "d": "32"
+        },
+        "answer": "b",
+        "solution": "This is a simple subtraction series. Each number is 6 less than the previous number."
+      },
+      {
+        "num": 3,
+        "prompt": "40, 40, 47, 47, 54, . .",
+        "options": {
+          "a": "40",
+          "b": "44",
+          "c": "54",
+          "d": "61"
+        },
+        "answer": "c",
+        "solution": "This is an alternation with repetition series in which each number repeats itself and then increases by 7."
+      },
+      {
+        "num": 4,
+        "prompt": "544, 509, 474, 439, . . .",
+        "options": {
+          "a": "404",
+          "b": "414",
+          "c": "420",
+          "d": "445"
+        },
+        "answer": "a",
+        "solution": "This is a simple subtraction series. Each number is 35 less than the previous number."
+      },
+      {
+        "num": 5,
+        "prompt": "201, 202, 204, 207, . . .",
+        "options": {
+          "a": "205",
+          "b": "208",
+          "c": "210",
+          "d": "211"
+        },
+        "answer": "d",
+        "solution": "In this addition series, 1 is added to the first number\u037e 2 is added to the second number\u037e 3 is added to the third number\u037e and so forth."
+      },
+      {
+        "num": 6,
+        "prompt": "8, 22, 8, 28, 8, . . .",
+        "options": {
+          "a": "9",
+          "b": "29",
+          "c": "32",
+          "d": "34"
+        },
+        "answer": "d",
+        "solution": "This is a simple addition series with a random number, 8, interpolated as every other number. In the series, 6 is added to each number except 8, to arrive at the next number."
+      },
+      {
+        "num": 7,
+        "prompt": "80, 10, 70, 15, 60, . . .",
+        "options": {
+          "a": "20",
+          "b": "25",
+          "c": "30",
+          "d": "50"
+        },
+        "answer": "a",
+        "solution": "This is an alternating addition and subtraction series. In the first pattern, 10 is subtracted from each number to arrive at the next. In the second, 5 is added to each number to arrive at the next."
+      },
+      {
+        "num": 8,
+        "prompt": "36, 34, 30, 28, 24, . . .",
+        "options": {
+          "a": "20",
+          "b": "22",
+          "c": "23",
+          "d": "26"
+        },
+        "answer": "b",
+        "solution": "This is an alternating number subtraction series. First, 2 is subtracted, then 4, then 2, and so on."
+      },
+      {
+        "num": 9,
+        "prompt": "22, 21, 23, 22, 24, 23, . . .",
+        "options": {
+          "a": "22",
+          "b": "24",
+          "c": "25",
+          "d": "26"
+        },
+        "answer": "c",
+        "solution": "In this simple alternating subtraction and addition series\u037e 1 is subtracted, then 2 is added, and so on."
+      },
+      {
+        "num": 10,
+        "prompt": "3, 4, 7, 8, 11, 12, . . .",
+        "options": {
+          "a": "7",
+          "b": "10",
+          "c": "14",
+          "d": "15"
+        },
+        "answer": "d",
+        "solution": "This alternating addition series begins with 3\u037e then 1 is added to give 4\u037e then 3 is added to give 7\u037e then 1 is added, and so on."
+      },
+      {
+        "num": 11,
+        "prompt": "31, 29, 24, 22, 17, . . .",
+        "options": {
+          "a": "15",
+          "b": "14",
+          "c": "13",
+          "d": "12"
+        },
+        "answer": "a",
+        "solution": "This is a simple alternating subtraction series, which subtracts 2, then 5."
+      },
+      {
+        "num": 12,
+        "prompt": "21, 9, 21, 11, 21, 13, . . .",
+        "options": {
+          "a": "14",
+          "b": "15",
+          "c": "21",
+          "d": "23"
+        },
+        "answer": "c",
+        "solution": "In this alternating repetition series, the random number 21 is interpolated every other number into an otherwise simple addition series that increases by 2, beginning with the number 9."
+      },
+      {
+        "num": 13,
+        "prompt": "53, 53, 40, 40, 27, 27, . . .",
+        "options": {
+          "a": "12",
+          "b": "14",
+          "c": "27",
+          "d": "53"
+        },
+        "answer": "b",
+        "solution": "In this series, each number is repeated and then 13 is subtracted to arrive at the next number."
+      },
+      {
+        "num": 14,
+        "prompt": "2, 6, 18, 54, . . .",
+        "options": {
+          "a": "108",
+          "b": "148",
+          "c": "162",
+          "d": "216"
+        },
+        "answer": "c",
+        "solution": "This is a simple multiplication series. Each number is 3 times more than the previous number."
+      },
+      {
+        "num": 15,
+        "prompt": "1,000, 200, 40, . .",
+        "options": {
+          "a": "8",
+          "b": "10",
+          "c": "15",
+          "d": "20"
+        },
+        "answer": "a",
+        "solution": "This is a simple division series. Each number is divided by 5."
+      }
+    ]
+  },
+  {
+    "id": "series_completion_1_oir",
+    "name": "Series Completion -1[OIR]",
+    "count": 15,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "1, 3, 5, 7, ?",
+        "options": {
+          "a": "8",
+          "b": "9",
+          "c": "10",
+          "d": "11"
+        },
+        "answer": "b",
+        "solution": "(9)\u00ad Progression of odd numbers."
+      },
+      {
+        "num": 2,
+        "prompt": "2, 5, 9, 14, ?",
+        "options": {
+          "a": "16",
+          "b": "18",
+          "c": "20",
+          "d": "22"
+        },
+        "answer": "c",
+        "solution": "(20): the difference between the first two numbers is 3. The difference between the third and fourth number is 5, so that 6 must be the difference between the fourth and fifth number, 14 plus 6 = 20."
+      },
+      {
+        "num": 3,
+        "prompt": "10, 5, 8, 4, 6, ?",
+        "options": {
+          "a": "1",
+          "b": "3",
+          "c": "2",
+          "d": "7"
+        },
+        "answer": "b",
+        "solution": "(3): divide the sequence into sets of two numbers. The second number is one\u00adhalf of the first number."
+      },
+      {
+        "num": 4,
+        "prompt": "3, 3, 9, 8, 4, 4, 16, 15, 5, 5, 25, ?",
+        "options": {
+          "a": "24",
+          "b": "16",
+          "c": "20",
+          "d": "21"
+        },
+        "answer": "a",
+        "solution": "(24): divide numbers into groups of four. Multiply the first number and the second number to get the third number and then subtract one from the third number to the fourth number."
+      },
+      {
+        "num": 5,
+        "prompt": "81, 27, 9, 3, ?",
+        "options": {
+          "a": "1",
+          "b": "2",
+          "c": "3",
+          "d": "4"
+        },
+        "answer": "a",
+        "solution": "(1): each number in regression is divided by 3."
+      },
+      {
+        "num": 6,
+        "prompt": "25, 5, 16, 4, 9, ?",
+        "options": {
+          "a": "6",
+          "b": "2",
+          "c": "1",
+          "d": "3"
+        },
+        "answer": "d",
+        "solution": "(3): Divide into sets of two numbers. The second number is the square root of the number."
+      },
+      {
+        "num": 7,
+        "prompt": "9, 5, 6, 8, 4, 5, 7, 3,?",
+        "options": {
+          "a": "1",
+          "b": "2",
+          "c": "3",
+          "d": "4"
+        },
+        "answer": "d",
+        "solution": "(4): divide into sets of 3 numbers. From the first number subtract 4 then add 1 to get the third number."
+      },
+      {
+        "num": 8,
+        "prompt": "2, 3, 5, 3, 4, 7, 4, 5, ?",
+        "options": {
+          "a": "4",
+          "b": "7",
+          "c": "8",
+          "d": "9"
+        },
+        "answer": "d",
+        "solution": "(9): divide into sets of 3 numbers. The sum of the first two numbers equals the third number."
+      },
+      {
+        "num": 9,
+        "prompt": "2, 13, 4, 11, 6, 9, ?",
+        "options": {
+          "a": "5",
+          "b": "8",
+          "c": "10",
+          "d": "17"
+        },
+        "answer": "b",
+        "solution": "(8): the first, third and fifth numbers indicate a progression of two. The seventh number therefore will be 8"
+      },
+      {
+        "num": 10,
+        "prompt": "16, 4, 2, 25, 5, 3, 36, 6, ?",
+        "options": {
+          "a": "2",
+          "b": "3",
+          "c": "4",
+          "d": "7"
+        },
+        "answer": "c",
+        "solution": "(4): divide into sets of 3 numbers. The second number is the square root of the first. Then subtract two to get the third number."
+      },
+      {
+        "num": 11,
+        "prompt": "1, 16, 2, 15, 3, 14, 4,?",
+        "options": {
+          "a": "11",
+          "b": "12",
+          "c": "13",
+          "d": "14"
+        },
+        "answer": "c",
+        "solution": "(13): Starting with the second number, every other number goes down by one."
+      },
+      {
+        "num": 12,
+        "prompt": "27, 9, 21, 3, 17, 7, 13, ?",
+        "options": {
+          "a": "14",
+          "b": "2",
+          "c": "4",
+          "d": "12"
+        },
+        "answer": "c",
+        "solution": "(4) Divide onto sets of 2 numbers. The sum of the digits of the first number equals the second number. The sum of the digits of 13 = 4"
+      },
+      {
+        "num": 13,
+        "prompt": "6, 18, 5, 15, 4, 12, 3, ?",
+        "options": {
+          "a": "19",
+          "b": "9",
+          "c": "11",
+          "d": "13"
+        },
+        "answer": "b",
+        "solution": "(9): Divide the sets of 2 numbers. The first number multiplied by 3 equals the second number."
+      },
+      {
+        "num": 14,
+        "prompt": "3, 5, 8, 7, 4, 6, 10, 9, 5, 7, 12, ?",
+        "options": {
+          "a": "11",
+          "b": "6",
+          "c": "13",
+          "d": "4"
+        },
+        "answer": "a",
+        "solution": "(11): Divide the sets of 4 numbers. Add the first and second numbers to get the third, then subtract 1 from the third number to get the fourth number."
+      },
+      {
+        "num": 15,
+        "prompt": "1, 1, 1, 1, 2, 2, 2, 4, 1, 5, 3, 3, 9, 1 ?",
+        "options": {
+          "a": "3",
+          "b": "10",
+          "c": "9",
+          "d": "6"
+        },
+        "answer": "b",
+        "solution": "(10): Divide into sets of 5 numbers. The first number multiplied by the second number equals"
+      }
+    ]
+  },
+  {
+    "id": "coding_and_deconding_3_oir",
+    "name": "Coding And Deconding -3[OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "If in a certain language, MACHINE is coded as LBB1HOD, which word would be coded as SLTMFNB?",
+        "options": {
+          "a": "TMUNGOC",
+          "b": "TMUNGMC",
+          "c": "TKULGMC",
+          "d": "RMSNEOA"
+        },
+        "answer": "c",
+        "solution": "In the code, we have alternately one letter one step behind and the other one step ahead of the corresponding letter in the word."
+      },
+      {
+        "num": 2,
+        "prompt": "If LBAEHC is the code for BLEACH, then which of the following is coded NBOLZKMH?",
+        "options": {
+          "a": "BNLOKZHM",
+          "b": "MANKYJLG",
+          "c": "LOBNHMKZ",
+          "d": "OBNKZLHM"
+        },
+        "answer": "a",
+        "solution": "The word is formed into pairs of letters and the letters in each pair are reversed."
+      },
+      {
+        "num": 3,
+        "prompt": "If in a certain code, COVET is written as FRYHW, which word would be written as SHDUO?",
+        "options": {
+          "a": "STINK",
+          "b": "TIEVP",
+          "c": "PEARL",
+          "d": "REPAY"
+        },
+        "answer": "c",
+        "solution": "Each letter of the word is three steps behind the corresponding letter of the code."
+      },
+      {
+        "num": 4,
+        "prompt": "If in a certain language, GRASP is coded as BMVNK, which word would be coded as CRANE?",
+        "options": {
+          "a": "FUDQH",
+          "b": "HWFSJ",
+          "c": "GVERI",
+          "d": "XMVIZ"
+        },
+        "answer": "b",
+        "solution": "Each letter of the word is five steps ahead of the corresponding letter of the code."
+      },
+      {
+        "num": 5,
+        "prompt": "If in a certain language, REMOTE is coded as ROTEME, which word would be coded as PNIICC?",
+        "options": {
+          "a": "PICINC",
+          "b": "PICCIN",
+          "c": "NPIICC",
+          "d": "PICNIC"
+        },
+        "answer": "d",
+        "solution": "The groups of second and third letters and fourth and fifth letters in the word interchange places in the code."
+      },
+      {
+        "num": 6,
+        "prompt": "If in a certain language, SHIFT is coded as RFFBO, which word would be coded as LKUMB?",
+        "options": {
+          "a": "MMXQG",
+          "b": "KJTLA",
+          "c": "MJVLC",
+          "d": "KJVLA"
+        },
+        "answer": "a",
+        "solution": "The first, second, third, fourth and fifth letter in the word are respectively one, two,three, four and five steps ahead of the corresponding letter of the code."
+      },
+      {
+        "num": 7,
+        "prompt": "If ROBUST is coded as QNATRS in a certain language, which word would be coded as ZXCMP?",
+        "options": {
+          "a": "AYDNQ",
+          "b": "AWDLQ",
+          "c": "BZEOR",
+          "d": "YYBNO"
+        },
+        "answer": "a",
+        "solution": "Each letter of the word is one step ahead of the corresponding letter of the code."
+      },
+      {
+        "num": 8,
+        "prompt": "If in a certain language, UTENSIL is coded as WVGPUKN, which word would be coded as DMSFXG?",
+        "options": {
+          "a": "BKQDWE",
+          "b": "BKQDWF",
+          "c": "BKQDVF",
+          "d": "BKQDVE"
+        },
+        "answer": "d",
+        "solution": "Each letter of the word is two steps behind of the corresponding letter of the code."
+      },
+      {
+        "num": 9,
+        "prompt": "Directions \u00ad\u00ad\u00ad If A = C, B = D, C = E and so on, code the following:\u2018STUDENT\u2019",
+        "options": {
+          "a": "VWVFGPV",
+          "b": "UUWFGPV",
+          "c": "UVWFGPV",
+          "d": "UVVFGPV"
+        },
+        "answer": "c",
+        "solution": "ABCD EFGH IJKL MNOP QRST UVWX YZ All letters are replaced with the next but one letter STUDENT UVWFGPV"
+      },
+      {
+        "num": 10,
+        "prompt": "Directions \u00ad\u00ad\u00ad If A = Z, B = Y and so on, code the following:\u2018EDITOR\u2019",
+        "options": {
+          "a": "VWRGLI",
+          "b": "VWRGVI",
+          "c": "VWVGLI",
+          "d": "VWRLLI"
+        },
+        "answer": "a",
+        "solution": "ABCD EFGH IJKL MNOP QRST UVWX YZ In this the alphabets which count the same when counted from the beginning and the end are replaced. EDITOR : VWRGLI"
+      }
+    ]
+  },
+  {
+    "id": "coding_and_deconding_2_oir",
+    "name": "Coding And Deconding -2[OIR]",
+    "count": 15,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "In a certain code, TOGETHER is written as RQEGRJCT. In the same code, PAROLE will be written as",
+        "options": {
+          "a": "RCTQNG",
+          "b": "NCPQJG",
+          "c": "NCQPJG",
+          "d": "RCPQJK"
+        },
+        "answer": "b",
+        "solution": "The letters at odd positions are each moved two steps backward and those at even positions are each moved two steps forward to obtain the corresponding letters of the code."
+      },
+      {
+        "num": 2,
+        "prompt": "If DELHI is coded as CCIDD, how would you encode BOMBAY?",
+        "options": {
+          "a": "AMJXVS",
+          "b": "AJMTVT",
+          "c": "MJXVSU",
+          "d": "WXYZAX"
+        },
+        "answer": "a",
+        "solution": "The first, second, third, ... letters of the word are respectively moved one, two, three,.. Steps backward to obtain the corresponding letters of the code"
+      },
+      {
+        "num": 3,
+        "prompt": "If in a certain language, NATURE is coded as MASUQE, how is FAMINE coded in that code?",
+        "options": {
+          "a": "FBMJND",
+          "b": "GANIOE",
+          "c": "EALIME",
+          "d": "FZMHND"
+        },
+        "answer": "c",
+        "solution": "The second, fourth and sixth letters of the words remain unchanged, while the first,third and fifth letters are each moved one step backward to obtain the corresponding letters of the code."
+      },
+      {
+        "num": 4,
+        "prompt": "If FRIEND is coded as HUMJTK, how is CANDLE written in that code?",
+        "options": {
+          "a": "DCQHQK",
+          "b": "ESJFME",
+          "c": "EDRIRL",
+          "d": "FYOBOC"
+        },
+        "answer": "c",
+        "solution": "The first, second, third, fourth, fifth and sixth letters of the word are respectively moved two, three, four, five, six and seven steps forward to obtain the corresponding letters of the code."
+      },
+      {
+        "num": 5,
+        "prompt": "If DIAMOND is coded as VQYMKLV, how is FEMALE coded?",
+        "options": {
+          "a": "TVNYNV",
+          "b": "UVNZOV",
+          "c": "TUMZOU",
+          "d": "TUMYNU"
+        },
+        "answer": "d",
+        "solution": "If in the word, a letter is nth letter from the beginning of the English alphabet, then in the code the corresponding letter is the (n+ 1)th letter from the end of the alphabet."
+      },
+      {
+        "num": 6,
+        "prompt": "If VICTORY is coded as YLFWRUB, how can SUCCESS be coded?",
+        "options": {
+          "a": "VXFFHVV",
+          "b": "VXEEIVV",
+          "c": "VYEFIVV",
+          "d": "VYEEHVV"
+        },
+        "answer": "a",
+        "solution": "Each letter of the word is moved three steps forward to obtain the code."
+      },
+      {
+        "num": 7,
+        "prompt": "In a certain code, SUBSTITUTION is written as ITSBUSNOITUT. How is DISTRIBUTION written in that code?",
+        "options": {
+          "a": "IRTDISNOIUTB",
+          "b": "1RTSIDNOIBUT",
+          "c": "IRTDISNOITUB",
+          "d": "IRTSIDNOITUB"
+        },
+        "answer": "d",
+        "solution": "First, the first six letters and then the last six letters are written in a reverse order to obtain the code."
+      },
+      {
+        "num": 8,
+        "prompt": "If in a code language, COULD is written as BNTKC and MARGIN is written as LZQFHM, how will MOULDING be written in that code?",
+        "options": {
+          "a": "NITKHCMF",
+          "b": "CHMFINTK",
+          "c": "LNKTCHMF",
+          "d": "LNTKCHMF"
+        },
+        "answer": "d",
+        "solution": "Each letter in the word is moved one step backward to obtain the corresponding letter of the code."
+      },
+      {
+        "num": 9,
+        "prompt": "If in a certain language, COUNSEL is coded as BITIRAK, how is GUIDANCE written in that code?",
+        "options": {
+          "a": "FOHYZJBB",
+          "b": "EOHYZKBB",
+          "c": "HOHYBJBA",
+          "d": "FPHZZKAB"
+        },
+        "answer": "a",
+        "solution": "The letters at odd positions are each moved one step backward, while the letters at even positions are respectively moved six, five, four, three, two, ?? steps backward to obtain the corresponding letters of the code."
+      },
+      {
+        "num": 10,
+        "prompt": "If in a certain language, GAMBLE is coded as FBLCKF, how is FLOWER coded in that code?",
+        "options": {
+          "a": "HNQYGT",
+          "b": "GMPVDS",
+          "c": "GKPVFQ",
+          "d": "EMNXDS"
+        },
+        "answer": "d",
+        "solution": "The first, third and fifth letters are each moved one step backward, while the second, fourth and sixth letters are each moved one step forward to obtain the corresponding letters of the code."
+      },
+      {
+        "num": 11,
+        "prompt": "In a certain code, REFRIGERATOR is coded as ROTAREGIRFER. Which word would be coded as NOITINUMMA?",
+        "options": {
+          "a": "AMMUNITION",
+          "b": "NMMUNITIOA",
+          "c": "ANMOMIUTNI",
+          "d": "AMNTOMUIIN"
+        },
+        "answer": "a",
+        "solution": "The order of letters of the word is reversed in the code. So, reverse the letters in the code to get the word."
+      },
+      {
+        "num": 12,
+        "prompt": "If in a certain language, TRIANGLE is coded as SQHZMFKD, which word would be coded as DWZLOKD?",
+        "options": {
+          "a": "FIGMENT",
+          "b": "DISJOIN",
+          "c": "DISMISS",
+          "d": "EXAMPLE"
+        },
+        "answer": "d",
+        "solution": "Each letter of the word is one step ahead of the corresponding letter of the code."
+      },
+      {
+        "num": 13,
+        "prompt": "If FULFNHW is the code for CRICKET, then EULGH is the code for which word?",
+        "options": {
+          "a": "PRIDE",
+          "b": "BRIDE",
+          "c": "BLADE",
+          "d": "BLIND"
+        },
+        "answer": "b",
+        "solution": "Each letter of the word is three steps behind the corresponding letter of the code."
+      },
+      {
+        "num": 14,
+        "prompt": "If in a certain language, CALCUTTA is coded as GEPGYXXE, which word would be coded as FSQFCE?",
+        "options": {
+          "a": "BOMBAY",
+          "b": "BOMYAB",
+          "c": "BOMBYA",
+          "d": "BOBAMY"
+        },
+        "answer": "c",
+        "solution": "Each letter of the word is four steps behind the corresponding letter of the code."
+      },
+      {
+        "num": 15,
+        "prompt": "If ELCSUM is the code for MUSCLE, which word has the code LATIPAC?",
+        "options": {
+          "a": "CAPRICE",
+          "b": "CONFESS",
+          "c": "CONDUCE",
+          "d": "CAPITAL"
+        },
+        "answer": "d",
+        "solution": "In the code, the letters of the word are put in the reverse order of positions."
+      }
+    ]
+  },
+  {
+    "id": "coding_and_deconding_1_oir",
+    "name": "Coding And Deconding -1[OIR]",
+    "count": 15,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "If MADRAS can be written as ARSARS, how can ARKONAM be written in that code?",
+        "options": {
+          "a": "ROAAKNM",
+          "b": "ROAKANM",
+          "c": "ROAKNNM",
+          "d": "ROKANAM"
+        },
+        "answer": "a",
+        "solution": "The word is first written twice and the letters at the even positions in the word so obtained from the code."
+      },
+      {
+        "num": 2,
+        "prompt": "In a certain code, COMPUTER is written as RFUVQNPC. How is MEDICINE written in the same code?",
+        "options": {
+          "a": "EOJDEJFM",
+          "b": "MFEJDJOE",
+          "c": "MFEDJJOE",
+          "d": "EOJDJEFM"
+        },
+        "answer": "d",
+        "solution": "The letters of the word are written in a reverse order and each letter, except the first and the last one is moved one step forward, to obtain the code."
+      },
+      {
+        "num": 3,
+        "prompt": "If in a certain language FASHION is coded as FOIHSAN, how is PROBLEM coded in that code?",
+        "options": {
+          "a": "PELBROM",
+          "b": "PRBOELM",
+          "c": "PELBORM",
+          "d": "RPBOELM"
+        },
+        "answer": "c",
+        "solution": "The first and the last letters of the word remain as such and the remaining letters are written in a reverse order, to obtain the code."
+      },
+      {
+        "num": 4,
+        "prompt": "If BOMBAY is written as MYMYMY, how will TAMILNADU be written in that code?",
+        "options": {
+          "a": "TIATIATIA",
+          "b": "IATIATIAT",
+          "c": "MNUMNUMNU",
+          "d": "ALDALDALD"
+        },
+        "answer": "c",
+        "solution": "The letters at the third and sixth places are repeated thrice to code BOMBAY as MYMYMY. Similarly, the letters at the third, sixth and ninth places are repeated thrice to code TAMIL NADU as MNUMNUMNU."
+      },
+      {
+        "num": 5,
+        "prompt": "If CIGARETTE is coded as GICERAETT, then DIRECTION will be coded as",
+        "options": {
+          "a": "NOIETCRID",
+          "b": "RIDTCENOI",
+          "c": "IRDCTIONE",
+          "d": "NORTECDII"
+        },
+        "answer": "b",
+        "solution": "The word in divided into groups of three letters each and then the letters in each group are written in a reverse order to obtain the code."
+      },
+      {
+        "num": 6,
+        "prompt": "According to a military code, SYSTEM is SYSMET and NEARER is AENRER. What is the code for FRACTION?",
+        "options": {
+          "a": "CARFNOIT",
+          "b": "CARFTION",
+          "c": "FRACNOIT",
+          "d": "ARFCNOIT"
+        },
+        "answer": "a",
+        "solution": "The letters in the first half and the latter half of the word are separately reversed to obtain the code."
+      },
+      {
+        "num": 7,
+        "prompt": "In a certain code, TRIPPLE is written as SQHOOKD. How is DISPOSE written in that code?",
+        "options": {
+          "a": "DSOESPI",
+          "b": "CHRONRD",
+          "c": "ESOPSID",
+          "d": "ESJTPTF"
+        },
+        "answer": "b",
+        "solution": "Each letter in the word is moved one step backward to obtain the corresponding letter of the code."
+      },
+      {
+        "num": 8,
+        "prompt": "If FRAGRANCE is written as SBHSBODFG, how can IMPOSING be written?",
+        "options": {
+          "a": "NQTPJOHJ",
+          "b": "NQPTJHOJ",
+          "c": "NQPTJOHI",
+          "d": "NQPTJOHJ"
+        },
+        "answer": "d",
+        "solution": "Each letter in the word is moved one step forward and the first letter of the group. So obtained is put at the end, to obtain the code."
+      },
+      {
+        "num": 9,
+        "prompt": "If in a certain language KINDLE is coded as ELDNIK, how is EXOTIC coded in that code?",
+        "options": {
+          "a": "EOXITC",
+          "b": "EXOTLC",
+          "c": "CITOXE",
+          "d": "COXITE"
+        },
+        "answer": "c",
+        "solution": "The letters of the word are written in a reverse order to obtain the code."
+      },
+      {
+        "num": 10,
+        "prompt": "In a code, CORNER is written as GSVRIV. How can CENTRAL be written in that code?",
+        "options": {
+          "a": "DFOUSBM",
+          "b": "GIRXVEP",
+          "c": "GNFJKER",
+          "d": "GJRYVEP"
+        },
+        "answer": "b",
+        "solution": "Each letter of the word is moved four steps forward to obtain the code."
+      },
+      {
+        "num": 11,
+        "prompt": "In a certain code, MONKEY is written as XDJMNL. How is TIGER written in that code?",
+        "options": {
+          "a": "UJHFS",
+          "b": "SDFHS",
+          "c": "SHFDQ",
+          "d": "QDFHS"
+        },
+        "answer": "d",
+        "solution": "The letters of the word are written in a reverse order and then each latter is moved one step backward to obtain the code."
+      },
+      {
+        "num": 12,
+        "prompt": "If in a certain code, TEACHER is written as VGCEJGT, how would DULLARD be written in the same code?",
+        "options": {
+          "a": "FWNNCSF",
+          "b": "FWNNCTF",
+          "c": "FWMNCTF",
+          "d": "FWNNBTE"
+        },
+        "answer": "b",
+        "solution": "Each letter of the word is moved two steps forward to obtain the code."
+      },
+      {
+        "num": 13,
+        "prompt": "If JOSEPH is coded as FKOALD, then GEORGE will be coded as",
+        "options": {
+          "a": "CAKNCA",
+          "b": "CADMNO",
+          "c": "CAKNIT",
+          "d": "DBLODB"
+        },
+        "answer": "a",
+        "solution": "Each letter of the word is moved four steps backward to obtain the code."
+      },
+      {
+        "num": 14,
+        "prompt": "In a certain code, PAPER is written as SCTGW. How is MOTHER written in that code?",
+        "options": {
+          "a": "ORVLGW",
+          "b": "PQXJJT",
+          "c": "PQVJGT",
+          "d": "PQXKJV"
+        },
+        "answer": "b",
+        "solution": "The first, third and fifth letters of the word are respectively moved three, four and five steps forward, while the letters at even positions are each moved two steps forward, to obtain the corresponding letters of the code."
+      },
+      {
+        "num": 15,
+        "prompt": "If in a certain language, MADRAS is coded as NBESBT, how is BOMBAY coded in that code?",
+        "options": {
+          "a": "CPOCBZ",
+          "b": "CPNCBZ",
+          "c": "CQOCBZ",
+          "d": "CPNCBX"
+        },
+        "answer": "b",
+        "solution": "Each letter in the word is moved one step forward to obtain the corresponding letter of the code."
+      }
+    ]
+  },
+  {
+    "id": "last_alphabet_2_oir",
+    "name": "Last Alphabet -2[OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Quota, Quiz, Quit, Quirk",
+        "options": {},
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 2,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Raffle, Read, Recoil, Rebel",
+        "options": {},
+        "answer": "l",
+        "solution": ""
+      },
+      {
+        "num": 3,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Short, Shape, Shade, Sense",
+        "options": {},
+        "answer": "t",
+        "solution": ""
+      },
+      {
+        "num": 4,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Thanks, Tilt, Thud, Till",
+        "options": {},
+        "answer": "t",
+        "solution": ""
+      },
+      {
+        "num": 5,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Trough, Try, Tussle, Tune",
+        "options": {},
+        "answer": "e",
+        "solution": ""
+      },
+      {
+        "num": 6,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Unease, Undone, Unheard, Unity",
+        "options": {},
+        "answer": "y",
+        "solution": ""
+      },
+      {
+        "num": 7,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Van, Vendetta, Vary, Vase",
+        "options": {},
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 8,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Worth, Wealth, Wave, Wasp",
+        "options": {},
+        "answer": "h",
+        "solution": ""
+      },
+      {
+        "num": 9,
+        "prompt": "Write the last alphabet of the word which comes last in dictionary. Echo, Edge, Eerie, Effort",
+        "options": {},
+        "answer": "t",
+        "solution": ""
+      },
+      {
+        "num": 10,
+        "prompt": "Write the last alphabet of the word which comes last in dictionary. Grade, Glint, Glare, Gig",
+        "options": {},
+        "answer": "e",
+        "solution": ""
+      }
+    ]
+  },
+  {
+    "id": "last_alphabet_1_oir",
+    "name": "Last Alphabet -1[OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Gulp, Guide, Hail, Gym",
+        "options": {},
+        "answer": "l",
+        "solution": ""
+      },
+      {
+        "num": 2,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Half, Hand, Hard, Handy",
+        "options": {},
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 3,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Inch, Imprint, Imply, Impair",
+        "options": {},
+        "answer": "h",
+        "solution": ""
+      },
+      {
+        "num": 4,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Jam, Japanese, Jar, Jog",
+        "options": {},
+        "answer": "g",
+        "solution": ""
+      },
+      {
+        "num": 5,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Kiss, Knack, Kite, Kit",
+        "options": {},
+        "answer": "k",
+        "solution": ""
+      },
+      {
+        "num": 6,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Lend, Level, Loan, Lid",
+        "options": {},
+        "answer": "n",
+        "solution": ""
+      },
+      {
+        "num": 7,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Menace, Merit, Mode, Mob",
+        "options": {},
+        "answer": "e",
+        "solution": ""
+      },
+      {
+        "num": 8,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Nutritious, Nutrition, Nut, Norm",
+        "options": {},
+        "answer": "s",
+        "solution": ""
+      },
+      {
+        "num": 9,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Oven, Ozone, Owen, Oxygen",
+        "options": {},
+        "answer": "e",
+        "solution": ""
+      },
+      {
+        "num": 10,
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Pack, Person, Phase, Phrase",
+        "options": {},
+        "answer": "e",
+        "solution": ""
+      }
+    ]
+  },
+  {
+    "id": "last_digit_1_oir",
+    "name": "Last Digit -1[OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Write the last digit of the smallest number from the following given 7547, 5792, 7203, 5934",
+        "options": {},
+        "answer": "2",
+        "solution": ""
+      },
+      {
+        "num": 2,
+        "prompt": "Write the last digit of the smallest number from the following given 467922, 46 8910, 461093, 497252",
+        "options": {},
+        "answer": "3",
+        "solution": ""
+      },
+      {
+        "num": 3,
+        "prompt": "Write the last digit of the smallest number from the following given 95278, 95231, 95715, 95700",
+        "options": {},
+        "answer": "1",
+        "solution": ""
+      },
+      {
+        "num": 4,
+        "prompt": "Write the last digit of the smallest number from the following given 82348, 81937, 80972, 80168",
+        "options": {},
+        "answer": "8",
+        "solution": ""
+      },
+      {
+        "num": 5,
+        "prompt": "Write the last digit of the smallest number from the following given 64789, 197283, 9862, 87252",
+        "options": {},
+        "answer": "2",
+        "solution": ""
+      },
+      {
+        "num": 6,
+        "prompt": "Write the last digit of the smallest number from the following given 5492888, 9137584, 5492868, 918364",
+        "options": {},
+        "answer": "8",
+        "solution": ""
+      },
+      {
+        "num": 7,
+        "prompt": "Write the last digit of the smallest number from the following given 3946, 3912, 3901, 3902",
+        "options": {},
+        "answer": "1",
+        "solution": ""
+      },
+      {
+        "num": 8,
+        "prompt": "Write the last digit of the smallest number from the following given 42018, 42011, 42002, 40012",
+        "options": {},
+        "answer": "2",
+        "solution": ""
+      },
+      {
+        "num": 9,
+        "prompt": "Write the last digit of the smallest number from the following given 74028, 72040, 72038, 73020",
+        "options": {},
+        "answer": "8",
+        "solution": ""
+      },
+      {
+        "num": 10,
+        "prompt": "Write the last digit of the smallest number from the following given 50183, 50202, 50999, 50284",
+        "options": {},
+        "answer": "3",
+        "solution": ""
+      }
+    ]
+  },
+  {
+    "id": "word_order_2_oir",
+    "name": "Word Order -2[OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Quiet",
+          "b": "Quick",
+          "c": "Queue",
+          "d": "Quote"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 2,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Remote",
+          "b": "Relish",
+          "c": "Rely",
+          "d": "Remedy"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 3,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Saga",
+          "b": "Show",
+          "c": "Scar",
+          "d": "Shot"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 4,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Taste",
+          "b": "Team",
+          "c": "Tape",
+          "d": "Tank"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 5,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Unique",
+          "b": "Unit",
+          "c": "Update",
+          "d": "Union"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 6,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Vault",
+          "b": "Vanity",
+          "c": "Value",
+          "d": "Veer"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 7,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Weak",
+          "b": "Wake",
+          "c": "Walk",
+          "d": "Wear"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 8,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Yell",
+          "b": "Yes",
+          "c": "Yelp",
+          "d": "Yen"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 9,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Zip",
+          "b": "Zone",
+          "c": "Zoo",
+          "d": "Zoology"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 10,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Ad",
+          "b": "Acid",
+          "c": "Acne",
+          "d": "Act"
+        },
+        "answer": "a",
+        "solution": ""
+      }
+    ]
+  },
+  {
+    "id": "word_order_1_oir",
+    "name": "Word Order -1[OIR]",
+    "count": 15,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Which word will comes last in the dictionary?",
+        "options": {
+          "a": "Adore",
+          "b": "Alike",
+          "c": "Alert",
+          "d": "Agent"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 2,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Bout",
+          "b": "Boost",
+          "c": "Brick",
+          "d": "Box"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 3,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Clap",
+          "b": "Cite",
+          "c": "Circle",
+          "d": "Clear"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 4,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Downfall",
+          "b": "Dock",
+          "c": "Dive",
+          "d": "Domain"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 5,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Entry",
+          "b": "Envy",
+          "c": "envisage",
+          "d": "Envy"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 6,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Fax",
+          "b": "Feat",
+          "c": "Feed",
+          "d": "Fault"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 7,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Grasp",
+          "b": "Graze",
+          "c": "Grey",
+          "d": "Gram"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 8,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Hiss",
+          "b": "High",
+          "c": "Hiccup",
+          "d": "Hike"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 9,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Impose",
+          "b": "Incense",
+          "c": "Impress",
+          "d": "Improve"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 10,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Jack",
+          "b": "Jam",
+          "c": "Jeans",
+          "d": "jog"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 11,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Lease",
+          "b": "Ledge",
+          "c": "Left",
+          "d": "Learn"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 12,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Mist",
+          "b": "Mind",
+          "c": "Minor",
+          "d": "Miss"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 13,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Novice",
+          "b": "Numerous",
+          "c": "Novel",
+          "d": "Number"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 14,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Obstruct",
+          "b": "Offence",
+          "c": "Offend",
+          "d": "Object"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 15,
+        "prompt": "Which word will come last in the dictionary?",
+        "options": {
+          "a": "Pepper",
+          "b": "Perch",
+          "c": "Perfect",
+          "d": "Phone"
+        },
+        "answer": "d",
+        "solution": ""
+      }
+    ]
+  },
+  {
+    "id": "cube_sets_oir",
+    "name": "Cube Sets [OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "SetA : Set: B From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "b",
+        "solution": "In Cube B right side face has similarity with set A cube",
+        "image": "/media/oir_cubes/cube_sets_q1.png"
+      },
+      {
+        "num": 2,
+        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "c",
+        "solution": "Cube C has one even number",
+        "image": "/media/oir_cubes/cube_sets_q2.png"
+      },
+      {
+        "num": 3,
+        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "c",
+        "solution": "Upper side of the cube C has stripes matching those of Set \u00adA",
+        "image": "/media/oir_cubes/cube_sets_q3.png"
+      },
+      {
+        "num": 4,
+        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "a",
+        "solution": "Set A: diagram have been cut away from the center towards one of the sides. Set B: Diagram have been cut from the middle Cube A, right side face has a cut in the upper half similar to the pattern in Set A",
+        "image": "/media/oir_cubes/cube_sets_q4.png"
+      },
+      {
+        "num": 5,
+        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "b",
+        "solution": "In cube B upper side face has overlapping pattern.",
+        "image": "/media/oir_cubes/cube_sets_q5.png"
+      },
+      {
+        "num": 6,
+        "prompt": "SET: A SET: B From the following cubes which cube matches with set A Cubes A, B & C recpectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "a",
+        "solution": "Set A has multiple of five, Set B has multiple of 3 In cube A, left has 25 which is a multiple of 5.",
+        "image": "/media/oir_cubes/cube_sets_q6.png"
+      },
+      {
+        "num": 7,
+        "prompt": "SetA: SetB: From the following cubes which cube matches with set A Cubes A, B & C respectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "b",
+        "solution": "In set A, there is a cut in the middle of each figure In set B, there is a cut at one of the sides. In Cube B upper side has a cut in the middle.",
+        "image": "/media/oir_cubes/cube_sets_q7.png"
+      },
+      {
+        "num": 8,
+        "prompt": "SET A: SET B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "a",
+        "solution": "In set A there is at least 1 circle inside the figure In set B there is at least 1 circle outside the figure. In cube A upper side there is one figure with one circle inside.",
+        "image": "/media/oir_cubes/cube_sets_q8.png"
+      },
+      {
+        "num": 9,
+        "prompt": "SET A: SET B: From the following cubes which cube matches with set A Cubes A, B and C respectively :",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "c",
+        "solution": "In Set A: the diagram is kind of repeated twice, In set B: there is 1 figure inside of the closed figures. Cube C upper face has a diagram which repeats twice, similar to set A",
+        "image": "/media/oir_cubes/cube_sets_q9.png"
+      },
+      {
+        "num": 10,
+        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "options": {
+          "a": "A",
+          "b": "B",
+          "c": "C"
+        },
+        "answer": "b",
+        "solution": "Set A: Two arms are facing towards the edges and away from the center. Set B: Two arms are facing away from the edges and towards the center. Cube B: right side has two figures in which the two arms are facing towards the edges and away from center.",
+        "image": "/media/oir_cubes/cube_sets_q10.png"
+      }
+    ]
+  },
+  {
+    "id": "similar_cubes_3_oir",
+    "name": "Similar Cubes -3 [OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Q1. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the north. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_3_q1.png"
+      },
+      {
+        "num": 2,
+        "prompt": "Q2. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_3_q2.png"
+      },
+      {
+        "num": 3,
+        "prompt": "Q3. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_3_q3.png"
+      },
+      {
+        "num": 4,
+        "prompt": "Q4. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "No: Two different symbols",
+        "image": "/media/oir_cubes/similar_cubes_3_q4.png"
+      },
+      {
+        "num": 5,
+        "prompt": "Q5. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_3_q5.png"
+      },
+      {
+        "num": 6,
+        "prompt": "Q6. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the north. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_3_q6.png"
+      },
+      {
+        "num": 7,
+        "prompt": "Q7. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_3_q7.png"
+      },
+      {
+        "num": 8,
+        "prompt": "Q8. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_3_q8.png"
+      },
+      {
+        "num": 9,
+        "prompt": "Q9. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_3_q9.png"
+      },
+      {
+        "num": 10,
+        "prompt": "Q10. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the north. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_3_q10.png"
+      }
+    ]
+  },
+  {
+    "id": "similar_cubes_2_oir",
+    "name": "Similar Cubes -2 [OIR]",
+    "count": 10,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Q1. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "no \u00ad the cube has been rotated by 90 degree toward the west. While it may look that two of the symbols are same but if we look at the symbol of , it has not rotated accordingly by 90 degree.",
+        "image": "/media/oir_cubes/similar_cubes_2_q1.png"
+      },
+      {
+        "num": 2,
+        "prompt": "Q2. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_2_q2.png"
+      },
+      {
+        "num": 3,
+        "prompt": "Q3. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "no\u00ad even though it looks as if the cube has been rotated by 90 degree north but two of the symbol of clearly different.",
+        "image": "/media/oir_cubes/similar_cubes_2_q3.png"
+      },
+      {
+        "num": 4,
+        "prompt": "Q4. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_2_q4.png"
+      },
+      {
+        "num": 5,
+        "prompt": "Q5. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "No\u00ad even thought it looks as if the cubes have been rotated by 90 degree to south, it we look at the diagram with two dots, the digram has not rotated by 90 degree.",
+        "image": "/media/oir_cubes/similar_cubes_2_q5.png"
+      },
+      {
+        "num": 6,
+        "prompt": "Q6. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "No, even though two of the symbols are same, there orientation have not changed whereas a new symbol has emerged. We can say that this is a different cube.",
+        "image": "/media/oir_cubes/similar_cubes_2_q6.png"
+      },
+      {
+        "num": 7,
+        "prompt": "Q7. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_2_q7.png"
+      },
+      {
+        "num": 8,
+        "prompt": "Q8. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_2_q8.png"
+      },
+      {
+        "num": 9,
+        "prompt": "Q9. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "No: None of the symbols match.",
+        "image": "/media/oir_cubes/similar_cubes_2_q9.png"
+      },
+      {
+        "num": 10,
+        "prompt": "Q10. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "No: Even though two of the symbols are same, orientation of \u2018I\u2019 has not changed. It is in the same direction.",
+        "image": "/media/oir_cubes/similar_cubes_2_q10.png"
+      }
+    ]
+  },
+  {
+    "id": "similar_cubes_1_oir",
+    "name": "Similar Cubes -1 [OIR]",
+    "count": 15,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Q1. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_1_q1.png"
+      },
+      {
+        "num": 2,
+        "prompt": "Q2. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_1_q2.png"
+      },
+      {
+        "num": 3,
+        "prompt": "Q3. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_1_q3.png"
+      },
+      {
+        "num": 4,
+        "prompt": "Q4. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "No\u00ad Clearly two of the symbols are different and as a result we cannot say conclusively if the two symbols are similar.",
+        "image": "/media/oir_cubes/similar_cubes_1_q4.png"
+      },
+      {
+        "num": 5,
+        "prompt": "Q5. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "No\u00ad even though of the symbols remain same but there orientation does not change while the arrow direction changes in the front face",
+        "image": "/media/oir_cubes/similar_cubes_1_q5.png"
+      },
+      {
+        "num": 6,
+        "prompt": "Q6. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the north. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_1_q6.png"
+      },
+      {
+        "num": 7,
+        "prompt": "Q7. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_1_q7.png"
+      },
+      {
+        "num": 8,
+        "prompt": "Q8. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_1_q8.png"
+      },
+      {
+        "num": 9,
+        "prompt": "Q9. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "No: the symbols in these two cubes just do not match",
+        "image": "/media/oir_cubes/similar_cubes_1_q9.png"
+      },
+      {
+        "num": 10,
+        "prompt": "Q10. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "Yes: the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_1_q10.png"
+      },
+      {
+        "num": 11,
+        "prompt": "Q11. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad cube is rotated by 90 degree towards the west. hiding one of the visible sides while showing a new one",
+        "image": "/media/oir_cubes/similar_cubes_1_q11.png"
+      },
+      {
+        "num": 12,
+        "prompt": "Q12. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad cube is rotated by 90 degree towards the north side. hiding one of the visible sides while showing a new one",
+        "image": "/media/oir_cubes/similar_cubes_1_q12.png"
+      },
+      {
+        "num": 13,
+        "prompt": "Q13. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "b",
+        "solution": "no\u00ad Two of the symbols are different, hence we can say that they are not similar. or we not sure if they are equal.",
+        "image": "/media/oir_cubes/similar_cubes_1_q13.png"
+      },
+      {
+        "num": 14,
+        "prompt": "Q14. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one",
+        "image": "/media/oir_cubes/similar_cubes_1_q14.png"
+      },
+      {
+        "num": 15,
+        "prompt": "Q15. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "options": {
+          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "b": "No (Incompatible faces/orientation)"
+        },
+        "answer": "a",
+        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "image": "/media/oir_cubes/similar_cubes_1_q15.png"
+      }
+    ]
+  },
+  {
+    "id": "absurd_statements_and_statement_justification_oir",
+    "name": "Absurd Statements And Statement Justification [OIR",
+    "count": 20,
+    "recommended_minutes": 10,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Milky Way is a galaxy from which we get milk when it rains",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 2,
+        "prompt": "Today\u2019s students are not as obedient as they were in older days",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 3,
+        "prompt": "Today\u2019s youth believe in late marriage",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 4,
+        "prompt": "France is one of the member states of European Union.",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 5,
+        "prompt": "A rainbow is a bow that is made of colorful wood.",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 6,
+        "prompt": "India will win next cricket world cup.",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 7,
+        "prompt": "India is world\u2019s most populated country in the world",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 8,
+        "prompt": "Paper which is widely used for writing purpose is an organic material.",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 9,
+        "prompt": "Summer season starts in India starts in the month of November.",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 10,
+        "prompt": "Automobile is a kind of phone used for voice communication.",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 11,
+        "prompt": "Today\u2019s generation is more corrupt when compared to olden days.",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 12,
+        "prompt": "Coal is also called as black gold because it is made of gold which is black in color.",
+        "options": {
+          "a": "true",
+          "b": "false",
+          "c": "probable",
+          "d": "absurd"
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 13,
+        "prompt": "Statement: India is a secular country because",
+        "options": {
+          "a": "Indi 'a s prime minister is a secular person",
+          "b": "Indi 'a s people are secular",
+          "c": "Indian constitution is secular",
+          "d": "Cause it is a democratic country"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 14,
+        "prompt": "Statement: A fish can breathe in water because",
+        "options": {
+          "a": "Fish do 'n t have a nose",
+          "b": "Fish do 'n t need oxygen to live",
+          "c": "Fish do ' n t breathe",
+          "d": "Fish have gills which helps them in breathing in water."
+        },
+        "answer": "d",
+        "solution": ""
+      },
+      {
+        "num": 15,
+        "prompt": "Statement: A large number of highly educated youth migrates every year from India to western country because",
+        "options": {
+          "a": "They do ' n t want to live in India",
+          "b": "In search of suitable job opportunity",
+          "c": "India is highly populated",
+          "d": "They do 'n t like Indian climate"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 16,
+        "prompt": "Statement: plastic is a non\u00adbiodegradable material because",
+        "options": {
+          "a": "plastic is not an organic material",
+          "b": "microbes do ' n t like its taste",
+          "c": "It is acidic in nature",
+          "d": "It grows naturally"
+        },
+        "answer": "a",
+        "solution": ""
+      },
+      {
+        "num": 17,
+        "prompt": "Statement: India has 28 states because",
+        "options": {
+          "a": "India was created by joining 28 states in 1947",
+          "b": "India has a federal government,",
+          "c": "it was more difficult to govern one large state",
+          "d": "people were not ready to live in a single state"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 18,
+        "prompt": "Statement: Many national parks have been created in India because",
+        "options": {
+          "a": "National parks have lots of forest area, it provides clean air.",
+          "b": "National parks have a lot of open space",
+          "c": "A national park is a park in use for conservation purposes.",
+          "d": "National parks have rivers."
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 19,
+        "prompt": "Statement: Renewable sources of energy must be used because",
+        "options": {
+          "a": "Renewable energy is cheap",
+          "b": "Renewable sources of energy are environmental friendly.",
+          "c": "fossil fuel is costly",
+          "d": "Fossil fuel will be finished in near future"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 20,
+        "prompt": "Statement: Indian government has stopped telegram service because",
+        "options": {
+          "a": "Because it was an outdated service, no longer useful",
+          "b": "It took a lot of time for a telegram to reach its destination",
+          "c": "People were not using this service",
+          "d": "Telegram department was causing huge financial loses for telecommunication ministry."
+        },
+        "answer": "d",
+        "solution": ""
+      }
+    ]
+  },
+  {
+    "id": "numerical_ability_oir",
+    "name": "Numerical Ability [OIR]",
+    "count": 15,
+    "recommended_minutes": 8,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "By how many degrees a minute\u00adhand rotates in 45 minutes?",
+        "options": {
+          "a": "45\u00b0",
+          "b": "90\u00b0",
+          "c": "180\u00b0",
+          "d": "270\u00b0"
+        },
+        "answer": "d",
+        "solution": "Minute\u00adhand covers 360\u00b0 in 1 hour that is one complete rotation. or Hence in 45 minutes it will rotate by 45\u00d7 6= 270\u00b0"
+      },
+      {
+        "num": 2,
+        "prompt": "Degree covered by hour\u00ad hand in 12 hours is",
+        "options": {
+          "a": "45\u00b0",
+          "b": "90\u00b0",
+          "c": "180\u00b0",
+          "d": "360\u00b0"
+        },
+        "answer": "d",
+        "solution": "In 12 hour an hour\u00adhand rotates by 360\u00b0 i.e. one complete revolution. Hence in one hour it does Therefore in 12 hours it will cover, 30\u00b0\u00d7 12=360\u00b0"
+      },
+      {
+        "num": 3,
+        "prompt": "What is the angle covered by a hour\u00adhand between 8 a.m and 5 p.m",
+        "options": {
+          "a": "45",
+          "b": "95",
+          "c": "270",
+          "d": "360"
+        },
+        "answer": "c",
+        "solution": "In one hour, hour\u00ad hand covers 30\u00b0 , hence in 9 hours it will cover 30\u00b0 \u00d7 9 = 270\u00b0"
+      },
+      {
+        "num": 4,
+        "prompt": "By what degree has the hour\u00adhand rotated between 1 : 40 pm and 5 p.m.",
+        "options": {
+          "a": "100",
+          "b": "110",
+          "c": "90",
+          "d": "150"
+        },
+        "answer": "a",
+        "solution": "From 1 : 40 pm to 5 p.m the time covered is 3 hours and 20 minutes. In 60 minutes, hours\u00adhand covers 30\u00b0 hence in 20 minute it will cover, In 3 hours, hour\u00adhand will cover 3 \u00d7 30 = 90 degree Hence in total, hour\u00adhand will cover 90 + 5 = 100\u00b0 degrees"
+      },
+      {
+        "num": 5,
+        "prompt": "What is the angle between the two hands of a clock, when the clock shows 3 hours 25 minutes?",
+        "options": {
+          "a": "45. 5\u00b0",
+          "b": "46\u00b0",
+          "c": "46.5\u00b0",
+          "d": "47.5\u00b0"
+        },
+        "answer": "d",
+        "solution": "At 3 hour and 25 minute If we take 12 o\u2019clock as point of reference Minute\u00adhand has covered Hour\u00adhand has covered Hence difference in angle"
+      },
+      {
+        "num": 6,
+        "prompt": "The angle between the minute hand and the hour hand of a clock when the time is 4:20, is",
+        "options": {
+          "a": "0\u00b0",
+          "b": "5\u00b0",
+          "c": "10\u00b0",
+          "d": "20\u00b0"
+        },
+        "answer": "c",
+        "solution": "Angled covered by hour hand in Angle covered by minute hand in 20 min Therefore the angles between the hands is 130\u00b0 \u00ad 120\u00b0 = 10\u00b0"
+      },
+      {
+        "num": 7,
+        "prompt": "A hunter kills half of the birds on a particular tree after some time he comes back and kills one\u00adthird of the remaining birds, if 10 birds are left in the end then what was the original number of birds on the tree.",
+        "options": {
+          "a": "10",
+          "b": "20",
+          "c": "30",
+          "d": "40"
+        },
+        "answer": "c",
+        "solution": "Let x be the original number of birds Birds left after the hunter killed half of them = x/2 Bird left after killing one\u00adthird of the remaining = Now x/3 = 10 Hence, x = 30"
+      },
+      {
+        "num": 8,
+        "prompt": "A hunter kills half and one birds of the total which were sitting on a particular tree after some time he comes back and again kills half and one birds of the remaining birds. If 3 birds are left on the tree then what was the original number of birds on the tree.",
+        "options": {
+          "a": "9",
+          "b": "14",
+          "c": "18",
+          "d": "20"
+        },
+        "answer": "c",
+        "solution": "Let x be the original number of birds on the tree Birds left after the hunter kills half and one of the total birds Birds left after the hunter again kills half and one of the remaining Birds left at the end = 3 Hence Hence the initial numbers of birds on the tree were 18."
+      },
+      {
+        "num": 9,
+        "prompt": "Free notebooks were distributed equally among children of a class. The number of notebooks each child got was one\u00adeighth of the number of children. Had the number of children been half, each child would have got 16 notebooks. Total how many notebooks were distributed?",
+        "options": {
+          "a": "312",
+          "b": "432",
+          "c": "512",
+          "d": "720"
+        },
+        "answer": "c",
+        "solution": "Let total number of children be x. Then \u2234number of notebooks"
+      },
+      {
+        "num": 10,
+        "prompt": "A bag contains 9 sand bags and these 9 sand bags contain 3 smaller bags each. What is the total number smaller bags.",
+        "options": {
+          "a": "3",
+          "b": "9",
+          "c": "27",
+          "d": "81"
+        },
+        "answer": "c",
+        "solution": "9 \u00d7 3 =27"
+      },
+      {
+        "num": 11,
+        "prompt": "Ram, Ramesh and Rakesh share out a certain sum of money between them. Ram gets 35%, Ramesh gets 3/5 and Rakesh gets Rs 125. How much is the original sum of money?",
+        "options": {
+          "a": "1500",
+          "b": "1800",
+          "c": "2000",
+          "d": "2500"
+        },
+        "answer": "d",
+        "solution": "35% = 7/20 and 3/5 = 12/20 ie 19/20 in total Ramesh\u2019s share of Rs 125 must therefore be 1/20 Total sum of money, therefore, is Rs 125 \u00d7 20 = 2,500"
+      },
+      {
+        "num": 12,
+        "prompt": "A sum of Rs. 1360 has been divided among A, B and C such that A gets 2/3 of what B gets and B gets 1/4 of what C gets. B's share is:",
+        "options": {
+          "a": "150",
+          "b": "200",
+          "c": "240",
+          "d": "300"
+        },
+        "answer": "c",
+        "solution": ""
+      },
+      {
+        "num": 13,
+        "prompt": "One\u00adthird of Mohan\u2019s savings in National Savings Certificate is equal to one\u00adhalf of his savings in Public Provident Fund. If he has Rs. 1,50,000 as total savings, how much has he saved in Public Provident Fund ?",
+        "options": {
+          "a": "30000",
+          "b": "60000",
+          "c": "45000",
+          "d": "70000"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 14,
+        "prompt": "A, B, C hired a car for Rs 520 and used it for 7, 8 and 11 hours respectively. Hire charges paid by B were:",
+        "options": {
+          "a": "Rs 140",
+          "b": "Rs 160",
+          "c": "Rs 180",
+          "d": "Rs 220"
+        },
+        "answer": "b",
+        "solution": ""
+      },
+      {
+        "num": 15,
+        "prompt": "P and Q started a business investing Rs 85 000 and Rs 15 000 respectively. In what ratio the profit earned after 2 years be divided between P and Q respectively?",
+        "options": {
+          "a": "3:4",
+          "b": "3:5",
+          "c": "15:23",
+          "d": "None of these"
+        },
+        "answer": "d",
+        "solution": ""
+      }
+    ]
+  },
+  {
+    "id": "ssb_oir_extra_verbal_logic",
+    "name": "Verbal Logic: Blood Relations, Directions & Syllogisms [SSB OIR]",
+    "count": 12,
+    "recommended_minutes": 7,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Pointing to a photograph, Capt Arjun said, 'He is the son of the only daughter of my father.' How is the boy in the photograph related to Arjun?",
+        "options": {
+          "a": "Nephew",
+          "b": "Brother",
+          "c": "Son",
+          "d": "Cousin"
+        },
+        "answer": "a",
+        "solution": "Only daughter of Arjun's father = Arjun's sister (or wife if female speaker, but Arjun is Capt/male). Sister's son = Nephew."
+      },
+      {
+        "num": 2,
+        "prompt": "A is the brother of B. B is the daughter of C. D is the father of A. How is C related to D?",
+        "options": {
+          "a": "Sister",
+          "b": "Wife",
+          "c": "Mother",
+          "d": "Daughter"
+        },
+        "answer": "b",
+        "solution": "A and B are children of D (father) and C. Hence C is the mother of A & B and wife of D."
+      },
+      {
+        "num": 3,
+        "prompt": "A patrol team marches 6 km North, turns right and marches 8 km East, then turns right and marches 6 km South. How far and in which direction is it from the starting point?",
+        "options": {
+          "a": "8 km East",
+          "b": "14 km North-East",
+          "c": "8 km West",
+          "d": "6 km South"
+        },
+        "answer": "a",
+        "solution": "6 km North and 6 km South cancel out vertically; net displacement is 8 km East."
+      },
+      {
+        "num": 4,
+        "prompt": "Facing South-West, Priya turns 135\u00b0 clockwise, then 90\u00b0 anticlockwise. Which direction is she facing now?",
+        "options": {
+          "a": "North",
+          "b": "West",
+          "c": "North-West",
+          "d": "South-East"
+        },
+        "answer": "b",
+        "solution": "Net rotation = 135\u00b0 CW - 90\u00b0 ACW = 45\u00b0 CW from SW = West."
+      },
+      {
+        "num": 5,
+        "prompt": "Statements: All cadets are disciplined. Some disciplined persons are athletes. Conclusions: I. Some cadets are athletes. II. Some athletes are disciplined.",
+        "options": {
+          "a": "Only I follows",
+          "b": "Only II follows",
+          "c": "Both I and II follow",
+          "d": "Neither follows"
+        },
+        "answer": "b",
+        "solution": "From 'Some disciplined are athletes', 'Some athletes are disciplined' (II) definitely follows. I is only a possibility."
+      },
+      {
+        "num": 6,
+        "prompt": "Statements: No coward is a leader. All soldiers are leaders. Conclusions: I. No soldier is a coward. II. Some leaders are soldiers.",
+        "options": {
+          "a": "Only I",
+          "b": "Only II",
+          "c": "Both I and II",
+          "d": "Neither"
+        },
+        "answer": "c",
+        "solution": "Soldiers \u2282 Leaders, and Leaders \u2229 Cowards = \u2205, so both I and II follow."
+      },
+      {
+        "num": 7,
+        "prompt": "If 'A + B' means A is father of B, 'A - B' means A is sister of B, 'A \u00d7 B' means A is mother of B, then what does 'P + Q - R' mean?",
+        "options": {
+          "a": "P is uncle of R",
+          "b": "P is father of R",
+          "c": "R is son of P",
+          "d": "P is brother of R"
+        },
+        "answer": "b",
+        "solution": "P is father of Q, and Q is sister of R, so P is father of R."
+      },
+      {
+        "num": 8,
+        "prompt": "At 4:30 PM, if the minute hand points East, in which direction does the hour hand point?",
+        "options": {
+          "a": "North-East",
+          "b": "South-East",
+          "c": "North",
+          "d": "North-West"
+        },
+        "answer": "a",
+        "solution": "Normally at 4:30, minute hand is at 6 (South) and hour hand is at 4:30 (South-East, 45\u00b0 ACW from minute hand). Rotating South -> East (90\u00b0 ACW) puts hour hand 45\u00b0 ACW from East = North-East."
+      },
+      {
+        "num": 9,
+        "prompt": "In a row of 40 cadets, Vikram is 14th from the left. What is his rank from the right?",
+        "options": {
+          "a": "26th",
+          "b": "27th",
+          "c": "28th",
+          "d": "25th"
+        },
+        "answer": "b",
+        "solution": "Rank from right = 40 - 14 + 1 = 27th."
+      },
+      {
+        "num": 10,
+        "prompt": "Five candidates P, Q, R, S, T sit in a line facing North. T sits at an extreme end. Q is between P and R. S is to the immediate right of R and immediate left of T. Who sits in the exact middle?",
+        "options": {
+          "a": "P",
+          "b": "Q",
+          "c": "R",
+          "d": "S"
+        },
+        "answer": "c",
+        "solution": "Order from left: P - Q - R - S - T. R is in the exact middle."
+      },
+      {
+        "num": 11,
+        "prompt": "If '+' means '\u00d7', '\u00d7' means '-', '-' means '\u00f7', and '\u00f7' means '+', evaluate: 18 - 3 + 4 \u00d7 2 \u00f7 5",
+        "options": {
+          "a": "27",
+          "b": "25",
+          "c": "22",
+          "d": "29"
+        },
+        "answer": "a",
+        "solution": "18 \u00f7 3 \u00d7 4 - 2 + 5 = 6 \u00d7 4 - 2 + 5 = 24 - 2 + 5 = 27."
+      },
+      {
+        "num": 12,
+        "prompt": "Choose the odd pair out:",
+        "options": {
+          "a": "Admiral : Navy",
+          "b": "General : Army",
+          "c": "Air Chief Marshal : Air Force",
+          "d": "Brigadier : Police"
+        },
+        "answer": "d",
+        "solution": "Brigadier is an Army rank, not Police."
+      }
+    ]
+  },
+  {
+    "id": "ssb_oir_extra_quant_clock",
+    "name": "Speed Quant: Clocks, Calendars, Ratios & Averages [SSB OIR]",
+    "count": 10,
+    "recommended_minutes": 6,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "What is the angle between the hour and minute hands of a clock at 3:20?",
+        "options": {
+          "a": "10\u00b0",
+          "b": "20\u00b0",
+          "c": "30\u00b0",
+          "d": "15\u00b0"
+        },
+        "answer": "b",
+        "solution": "Angle = |30H - 5.5M| = |30\u00d73 - 5.5\u00d720| = |90 - 110| = 20\u00b0."
+      },
+      {
+        "num": 2,
+        "prompt": "If 15 August 2026 is a Saturday, what day of the week is 15 August 2027?",
+        "options": {
+          "a": "Sunday",
+          "b": "Monday",
+          "c": "Friday",
+          "d": "Saturday"
+        },
+        "answer": "a",
+        "solution": "2027 is non-leap, so +1 odd day -> Sunday."
+      },
+      {
+        "num": 3,
+        "prompt": "A train 150 m long passes a pole in 10 seconds. What is its speed in km/h?",
+        "options": {
+          "a": "45 km/h",
+          "b": "50 km/h",
+          "c": "54 km/h",
+          "d": "60 km/h"
+        },
+        "answer": "c",
+        "solution": "Speed = 150/10 = 15 m/s = 15 \u00d7 18/5 = 54 km/h."
+      },
+      {
+        "num": 4,
+        "prompt": "12 men can dig a trench in 8 days. How many days will 16 men take to dig the same trench?",
+        "options": {
+          "a": "5 days",
+          "b": "6 days",
+          "c": "7 days",
+          "d": "4 days"
+        },
+        "answer": "b",
+        "solution": "M1\u00d7D1 = M2\u00d7D2 => 12\u00d78 = 16\u00d7D2 => D2 = 6 days."
+      },
+      {
+        "num": 5,
+        "prompt": "The average age of 5 cadets is 21 years. When the instructor joins, the average becomes 23 years. What is the instructor's age?",
+        "options": {
+          "a": "31",
+          "b": "33",
+          "c": "35",
+          "d": "29"
+        },
+        "answer": "b",
+        "solution": "Instructor age = (6 \u00d7 23) - (5 \u00d7 21) = 138 - 105 = 33 years."
+      },
+      {
+        "num": 6,
+        "prompt": "In a batch, 60% cleared OIR and 40% of those who cleared OIR also cleared PPDT. What percentage of the total batch got screened in?",
+        "options": {
+          "a": "20%",
+          "b": "24%",
+          "c": "30%",
+          "d": "40%"
+        },
+        "answer": "b",
+        "solution": "40% of 60% = 0.4 \u00d7 0.6 = 0.24 = 24%."
+      },
+      {
+        "num": 7,
+        "prompt": "Find the missing number in the grid: [3, 5, 16] | [4, 6, 25] | [5, 7, ?]  (Pattern: a\u00d7b + 1)",
+        "options": {
+          "a": "35",
+          "b": "36",
+          "c": "37",
+          "d": "34"
+        },
+        "answer": "b",
+        "solution": "3\u00d75+1=16, 4\u00d76+1=25, so 5\u00d77+1=36."
+      },
+      {
+        "num": 8,
+        "prompt": "A boat goes 12 km downstream in 1 hour and returns upstream in 2 hours. What is the speed of the boat in still water?",
+        "options": {
+          "a": "8 km/h",
+          "b": "9 km/h",
+          "c": "10 km/h",
+          "d": "7.5 km/h"
+        },
+        "answer": "b",
+        "solution": "Downstream=12, Upstream=6 => Still water = (12+6)/2 = 9 km/h."
+      },
+      {
+        "num": 9,
+        "prompt": "If ratio of A:B = 2:3 and B:C = 4:5, find A:C.",
+        "options": {
+          "a": "8:15",
+          "b": "6:15",
+          "c": "2:5",
+          "d": "8:12"
+        },
+        "answer": "a",
+        "solution": "A:B:C = 8:12:15 => A:C = 8:15."
+      },
+      {
+        "num": 10,
+        "prompt": "Two numbers are in ratio 3:5 and their LCM is 75. Find the smaller number.",
+        "options": {
+          "a": "15",
+          "b": "25",
+          "c": "10",
+          "d": "20"
+        },
+        "answer": "a",
+        "solution": "Let numbers be 3x, 5x -> LCM = 15x = 75 -> x = 5 -> smaller = 15."
+      }
+    ]
+  },
+  {
+    "id": "ssb_oir_extra_nonverbal_visual",
+    "name": "Non-Verbal Visual: Mirror, Dice, Matrix & Odd Figure [SSB OIR]",
+    "count": 8,
+    "recommended_minutes": 6,
+    "questions": [
+      {
+        "num": 1,
+        "prompt": "Find the MIRROR IMAGE (vertical mirror on the right) of the figure:",
+        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"20\" y=\"15\" width=\"90\" height=\"90\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><polygon points=\"35,90 35,30 85,60\" fill=\"#1e293b\"/><circle cx=\"85\" cy=\"30\" r=\"8\" fill=\"#d97706\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"110\" stroke=\"#ef4444\" stroke-dasharray=\"4 3\" stroke-width=\"2\"/><text x=\"145\" y=\"65\" font-size=\"13\" fill=\"#475569\">Mirror MN \u2192 Choose correct reflection</text></svg>",
+        "options": {
+          "a": "Triangle points LEFT, orange dot on TOP-LEFT",
+          "b": "Triangle points LEFT, orange dot on BOTTOM-LEFT",
+          "c": "Triangle points RIGHT, orange dot on TOP-LEFT",
+          "d": "Triangle points DOWN, orange dot on TOP-RIGHT"
+        },
+        "answer": "a",
+        "solution": "Vertical mirror reverses Left\u2194Right while preserving Top\u2194Bottom. Right-pointing triangle flips to point LEFT, and top-right orange dot flips to TOP-LEFT."
+      },
+      {
+        "num": 2,
+        "prompt": "Find the WATER IMAGE (horizontal mirror at bottom) of the shape:",
+        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"40\" y=\"12\" width=\"100\" height=\"75\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><polygon points=\"90,22 65,65 115,65\" fill=\"#0f172a\"/><rect x=\"50\" y=\"20\" width=\"14\" height=\"14\" fill=\"#2563eb\"/><line x1=\"25\" y1=\"98\" x2=\"290\" y2=\"98\" stroke=\"#0284c7\" stroke-dasharray=\"5 3\" stroke-width=\"2\"/><text x=\"160\" y=\"55\" font-size=\"12\" fill=\"#475569\">Water surface at bottom</text></svg>",
+        "options": {
+          "a": "Inverted triangle pointing DOWN, blue square at BOTTOM-LEFT",
+          "b": "Upright triangle pointing UP, blue square at BOTTOM-RIGHT",
+          "c": "Inverted triangle pointing DOWN, blue square at TOP-RIGHT",
+          "d": "Inverted triangle pointing DOWN, blue square at BOTTOM-RIGHT"
+        },
+        "answer": "a",
+        "solution": "Water image flips Top\u2194Bottom while keeping Left\u2194Right unchanged. Top-pointing triangle points DOWN; top-left blue square moves to BOTTOM-LEFT."
+      },
+      {
+        "num": 3,
+        "prompt": "A 4\u00d74\u00d74 solid cube painted red on all outer faces is cut into 64 unit cubes. How many small cubes have EXACTLY TWO faces painted?",
+        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"25\" y=\"20\" width=\"70\" height=\"70\" fill=\"#fca5a5\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"42\" y1=\"20\" x2=\"42\" y2=\"90\" stroke=\"#991b1b\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"90\" stroke=\"#991b1b\"/><line x1=\"78\" y1=\"20\" x2=\"78\" y2=\"90\" stroke=\"#991b1b\"/><line x1=\"25\" y1=\"37\" x2=\"95\" y2=\"37\" stroke=\"#991b1b\"/><line x1=\"25\" y1=\"55\" x2=\"95\" y2=\"55\" stroke=\"#991b1b\"/><line x1=\"25\" y1=\"73\" x2=\"95\" y2=\"73\" stroke=\"#991b1b\"/><text x=\"115\" y=\"58\" font-size=\"13\" fill=\"#1e293b\">4 \u00d7 4 \u00d7 4 Painted Cube (n = 4)</text></svg>",
+        "options": {
+          "a": "12",
+          "b": "24",
+          "c": "8",
+          "d": "16"
+        },
+        "answer": "b",
+        "solution": "Cubes with 2 painted faces sit on the 12 edges (excluding corners): 12 \u00d7 (n - 2) = 12 \u00d7 (4 - 2) = 24."
+      },
+      {
+        "num": 4,
+        "prompt": "Two positions of a standard dice are shown. Which number is opposite to face 3?",
+        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"30\" y=\"25\" width=\"60\" height=\"60\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"54\" y=\"62\" font-size=\"22\" font-weight=\"bold\">3</text><text x=\"36\" y=\"42\" font-size=\"12\">Top:1</text><text x=\"72\" y=\"42\" font-size=\"12\">R:2</text><rect x=\"135\" y=\"25\" width=\"60\" height=\"60\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"159\" y=\"62\" font-size=\"22\" font-weight=\"bold\">3</text><text x=\"141\" y=\"42\" font-size=\"12\">Top:4</text><text x=\"177\" y=\"42\" font-size=\"12\">R:5</text></svg>",
+        "options": {
+          "a": "6",
+          "b": "4",
+          "c": "2",
+          "d": "1"
+        },
+        "answer": "a",
+        "solution": "Faces adjacent to 3 are 1, 2, 4, and 5. The only remaining face opposite to 3 is 6."
+      },
+      {
+        "num": 5,
+        "prompt": "Count the total number of triangles in the figure below:",
+        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"90,15 25,105 155,105\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"90\" y1=\"15\" x2=\"90\" y2=\"105\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"57\" y1=\"60\" x2=\"123\" y2=\"60\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"180\" y=\"64\" font-size=\"12\" fill=\"#475569\">Divided vertically + 1 horizontal cut</text></svg>",
+        "options": {
+          "a": "4",
+          "b": "5",
+          "c": "6",
+          "d": "8"
+        },
+        "answer": "c",
+        "solution": "Top level has 2 small + 1 combined = 3 triangles; full height has 2 large halves + 1 whole = 3 triangles. Total = 3 + 3 = 6."
+      },
+      {
+        "num": 6,
+        "prompt": "Find the missing pattern in the 3\u00d73 Figure Matrix (Row rule: Sides increase +1 per column):",
+        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"15\" y=\"8\" width=\"150\" height=\"104\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"26\" y=\"30\" font-size=\"12\">R1: Triangle | Square | Pentagon</text><text x=\"26\" y=\"62\" font-size=\"12\">R2: Square | Pentagon | Hexagon</text><text x=\"26\" y=\"94\" font-size=\"12\">R3: Pentagon | Hexagon | [ ? ]</text></svg>",
+        "options": {
+          "a": "Heptagon (7 sides)",
+          "b": "Triangle (3 sides)",
+          "c": "Octagon (8 sides)",
+          "d": "Circle"
+        },
+        "answer": "a",
+        "solution": "Sides progress 3\u21924\u21925, 4\u21925\u21926, so Row 3 progresses 5\u21926\u21927 (Heptagon)."
+      },
+      {
+        "num": 7,
+        "prompt": "Spot the Odd Figure Out based on symmetry/rotation:",
+        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><text x=\"20\" y=\"55\" font-size=\"14\" fill=\"#0f172a\">(a) \u25b2   (b) \u25a0   (c) \u2605   (d) \u25fa (Scalene right triangle)</text><text x=\"20\" y=\"85\" font-size=\"11\" fill=\"#475569\">Compare regular vs irregular polygons</text></svg>",
+        "options": {
+          "a": "Equilateral Triangle",
+          "b": "Square",
+          "c": "Regular 5-point Star",
+          "d": "Scalene Right Triangle"
+        },
+        "answer": "d",
+        "solution": "(a), (b), (c) are symmetric regular shapes; (d) is asymmetric."
+      },
+      {
+        "num": 8,
+        "prompt": "A square sheet is folded in half left-to-right, then bottom-to-top, and a single circle is punched in the center of the folded quarter. How many holes appear when unfolded?",
+        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"25\" y=\"20\" width=\"70\" height=\"70\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"90\" stroke=\"#ef4444\" stroke-dasharray=\"3 3\"/><line x1=\"25\" y1=\"55\" x2=\"95\" y2=\"55\" stroke=\"#ef4444\" stroke-dasharray=\"3 3\"/><circle cx=\"77\" cy=\"37\" r=\"6\" fill=\"#0f172a\"/><text x=\"115\" y=\"58\" font-size=\"12\" fill=\"#334155\">2 Folds (4 layers) + 1 punch</text></svg>",
+        "options": {
+          "a": "2 holes",
+          "b": "4 holes",
+          "c": "8 holes",
+          "d": "1 hole"
+        },
+        "answer": "b",
+        "solution": "2 folds create 4 layers; punching away from creases creates 4 symmetric holes."
+      }
+    ]
+  }
+]

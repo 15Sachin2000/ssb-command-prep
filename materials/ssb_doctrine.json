@@ -1,0 +1,473 @@
+{
+  "olqs": [
+    {
+      "factor": "Factor I: Planning & Organising",
+      "code": "EI",
+      "name": "Effective Intelligence",
+      "desc": "Practical intelligence applied to solve everyday & novel situations efficiently."
+    },
+    {
+      "factor": "Factor I: Planning & Organising",
+      "code": "RA",
+      "name": "Reasoning Ability",
+      "desc": "Grasping essentials, logical analysis, and arriving at sound conclusions."
+    },
+    {
+      "factor": "Factor I: Planning & Organising",
+      "code": "OA",
+      "name": "Organising Ability",
+      "desc": "Arranging resources, manpower, time, and sequence systematically for a goal."
+    },
+    {
+      "factor": "Factor I: Planning & Organising",
+      "code": "PE",
+      "name": "Power of Expression",
+      "desc": "Clear, concise, and persuasive communication in writing and speech."
+    },
+    {
+      "factor": "Factor II: Social Adjustment",
+      "code": "SA",
+      "name": "Social Adaptability",
+      "desc": "Adjusting smoothly with people of varied backgrounds, superiors, peers, and subordinates."
+    },
+    {
+      "factor": "Factor II: Social Adjustment",
+      "code": "CO",
+      "name": "Cooperation",
+      "desc": "Willingness to work harmoniously in a team toward a collective objective."
+    },
+    {
+      "factor": "Factor II: Social Adjustment",
+      "code": "SR",
+      "name": "Sense of Responsibility",
+      "desc": "Owning duties, adhering to moral/social standards, and executing tasks without supervision."
+    },
+    {
+      "factor": "Factor III: Social Effectiveness",
+      "code": "IN",
+      "name": "Initiative",
+      "desc": "Taking the first positive step in an unfamiliar or unstructured situation."
+    },
+    {
+      "factor": "Factor III: Social Effectiveness",
+      "code": "SC",
+      "name": "Self-Confidence",
+      "desc": "Faith in one's ability to handle challenges calmly without arrogance."
+    },
+    {
+      "factor": "Factor III: Social Effectiveness",
+      "code": "SD",
+      "name": "Speed of Decision",
+      "desc": "Reaching workable, timely decisions under pressure."
+    },
+    {
+      "factor": "Factor III: Social Effectiveness",
+      "code": "IG",
+      "name": "Ability to Influence the Group",
+      "desc": "Inspiring willing cooperation and guiding peers through logic and example."
+    },
+    {
+      "factor": "Factor III: Social Effectiveness",
+      "code": "LI",
+      "name": "Liveliness",
+      "desc": "Buoyant, cheerful attitude that keeps morale high during stress or setbacks."
+    },
+    {
+      "factor": "Factor IV: Dynamic",
+      "code": "DE",
+      "name": "Determination",
+      "desc": "Sustained effort and resolve to achieve goals despite obstacles."
+    },
+    {
+      "factor": "Factor IV: Dynamic",
+      "code": "CU",
+      "name": "Courage",
+      "desc": "Calculated willingness to face physical or moral risk and stand by principles."
+    },
+    {
+      "factor": "Factor IV: Dynamic",
+      "code": "ST",
+      "name": "Stamina",
+      "desc": "Physical and mental endurance to perform steadily over prolonged stress."
+    }
+  ],
+  "schedule_5_days": [
+    {
+      "day": "Day 0 (Arrival)",
+      "title": "Reporting & Documentation",
+      "events": [
+        "Report at Selection Centre North, Near PAP Chowk, Jalandhar by 06:00 AM (No entry after 06:30 AM; pickup bus at Jalandhar Cantt Platform 1 at 05:00 AM departing 05:50 AM).",
+        "Document verification (Originals + 2 self-attested copies, 3 PIQ copies, Appendices A-N).",
+        "Chest Number allocation, mobile phone deposit, administrative briefing."
+      ]
+    },
+    {
+      "day": "Day 1 (Stage I)",
+      "title": "Screening Test (OIR + PPDT)",
+      "events": [
+        "OIR Test: Two booklets (Verbal & Non-Verbal Reasoning), 40-50 Qs each (~17-30 min per booklet). Aim for OIR 1 or 2.",
+        "PPDT: Hazy picture shown for 30 sec -> 1 min to mark Box (No. of characters, Age, Sex, Mood) & Action + 4 min Story Writing -> Tea break -> 1 min Individual Narration (without reading paper) -> 15 min Group Discussion for Common Story.",
+        "Stage I results declared afternoon; screened-in candidates get new chest numbers."
+      ]
+    },
+    {
+      "day": "Day 2 (Stage II - Psych)",
+      "title": "Psychological Battery",
+      "events": [
+        "TAT (Thematic Apperception Test): 11 hazy/clear pictures + 1 Blank slide. 30 sec viewing + 4 min writing per slide (48 min total). Assesses Hero, Past-Present-Future structure, constructive action.",
+        "WAT (Word Association Test): 60 words shown for 15 sec each (15 min total). First spontaneous constructive sentence.",
+        "SRT (Situation Reaction Test): 60 real-life situations in a booklet, 30 min total (~30 sec/situation). Practical, complete, courageous action.",
+        "SDT (Self-Description Test): 15 min total covering 5 viewpoints (Parents, Teachers/Superiors, Friends, Self, Ideal/Improvement).",
+        "Personal Interviews (PI) begin in afternoon for selected chest numbers."
+      ]
+    },
+    {
+      "day": "Day 3 (Stage II - GTO 1)",
+      "title": "Group Testing Officer \u2014 Day 1",
+      "events": [
+        "Group Discussion (GD): 2 topics (15-20 min each), unstructured peer discussion.",
+        "Group Planning Exercise (GPE / MPE): Map model briefing -> 5 min read -> 10 min written individual plan -> 15 min GD -> Common plan narration.",
+        "PGT (Progressive Group Task): 4 stages with planks, balli, rope, load; Color/Group/Rigidity/Distance rules.",
+        "HGT (Half Group Task): Smaller group of 4-5 for closer individual assessment.",
+        "GOR (Snake Race): Team obstacle race carrying coiled tent/snake.",
+        "Personal Interviews continue in afternoon."
+      ]
+    },
+    {
+      "day": "Day 4 (Stage II - GTO 2)",
+      "title": "Group Testing Officer \u2014 Day 2",
+      "events": [
+        "Lecturette: Pick card with 4 topics, 3 min prep + 3 min extempore speech.",
+        "Individual Obstacles (IO): 10 numbered obstacles (1-10 pts) in 3 minutes.",
+        "Command Task (CT): Act as Commander, pick 2 subordinates, solve obstacle task under GTO pressure.",
+        "Final Group Task (FGT): Full group final obstacle task.",
+        "Remaining Personal Interviews completed."
+      ]
+    },
+    {
+      "day": "Day 5 (Conference)",
+      "title": "Board Conference & Results",
+      "events": [
+        "Brief appearance before full board (President, Dy President, Psychologists, GTOs, IO).",
+        "Cross-verification of borderline cases across Manasa (Psych), Vacha (IO), Karmana (GTO).",
+        "Final Recommendation Result declared; recommended candidates proceed for 4-5 days of Medicals."
+      ]
+    }
+  ],
+  "ssc_tech_68_callup": {
+    "entry": "SSC (Tech)-68 Course (Apr 2027)",
+    "centre": "Selection Centre North, Near PAP Chowk, Jalandhar (~2 km from Jalandhar Cantt Rly Stn)",
+    "reporting_time": "06:00 AM sharp (strictly closed after 06:30 AM). Bus at Platform 1 Parking Area at 05:00 AM (departs 05:50 AM).",
+    "cutoffs": {
+      "Civil": "60%",
+      "Computer Science": "78%",
+      "Electrical": "60%",
+      "Electronics": "60%",
+      "Mechanical": "60%",
+      "Misc Engg Streams": "60%"
+    },
+    "checklist": [
+      {
+        "id": "arrival_form",
+        "category": "Pre-Travel",
+        "item": "Submit Arrival Confirmation Google Form at least 5 days before reporting date"
+      },
+      {
+        "id": "piq_copies",
+        "category": "Forms",
+        "item": "Fill online PIQ on Join Indian Army Portal & carry 3 printed copies"
+      },
+      {
+        "id": "online_app",
+        "category": "Forms",
+        "item": "1 copy of Online Application duly signed with self-attested photo"
+      },
+      {
+        "id": "originals_10th",
+        "category": "Originals + 2 Copies",
+        "item": "Matriculation (10th) Certificate (only accepted DOB proof) & Marksheet"
+      },
+      {
+        "id": "originals_12th",
+        "category": "Originals + 2 Copies",
+        "item": "10+2 Pass Certificate & Marksheet"
+      },
+      {
+        "id": "originals_engg",
+        "category": "Originals + 2 Copies",
+        "item": "Engineering Degree / Provisional Degree (<6 months old) & ALL Semester Marksheets (stream name must match application)"
+      },
+      {
+        "id": "cgpa_conv",
+        "category": "Academic",
+        "item": "CGPA-to-% Conversion Certificate (Appendix G for passed / Appendix H for final year, or university formula copy)"
+      },
+      {
+        "id": "final_yr_app",
+        "category": "Academic",
+        "item": "If final year: Appendix F (Cumulative % undertaking) & Appendix J (Completion/No-Backlog cert by 01 Apr 2027)"
+      },
+      {
+        "id": "id_proof",
+        "category": "Identity",
+        "item": "Original Valid ID (Aadhaar/Voter/Passport/DL/PAN) + 1 photocopy of Aadhaar + Delhi residence proof if applicable"
+      },
+      {
+        "id": "app_a",
+        "category": "Appendices",
+        "item": "Appendix A: No Claim / Risk Certificate (signed; parent sign if <18)"
+      },
+      {
+        "id": "app_b",
+        "category": "Appendices",
+        "item": "Appendix B: Eligibility Undertaking Certificate"
+      },
+      {
+        "id": "app_c",
+        "category": "Appendices",
+        "item": "Appendix C: Certificate for Not Having Duplicate Profiles/IDs"
+      },
+      {
+        "id": "app_e",
+        "category": "Appendices",
+        "item": "Appendix E: Details of Previous SSB Attempts"
+      },
+      {
+        "id": "app_k",
+        "category": "Appendices",
+        "item": "Appendix K: Never Debarred / Not Withdrawn from PCTA Certificate"
+      },
+      {
+        "id": "app_m",
+        "category": "TA (First Attempt)",
+        "item": "Appendix M (TA Form) + Tickets/Boarding Pass + Cancelled Cheque / 1st page Passbook copy"
+      },
+      {
+        "id": "tattoo",
+        "category": "Tattoo Policy",
+        "item": "Only inner forearm / back of hand allowed; bring Exhibit I/II (Tribal) or Exhibit III (Non-Tribal) if applicable"
+      },
+      {
+        "id": "photos",
+        "category": "Kit & Gear",
+        "item": "30 Passport size colour photos in light shirt, white background (head 25-35mm, not digitally edited)"
+      },
+      {
+        "id": "dress_formals",
+        "category": "Kit & Gear",
+        "item": "1-2 sets Dark trouser + Light shirt, Black/Brown lace shoes, Neck tie (optional), NO institute logos"
+      },
+      {
+        "id": "dress_gto",
+        "category": "Kit & Gear",
+        "item": "White shorts & T-shirts (Summer) / Track Suit (Dec-Feb Winter 5-20\u00b0C) + White Sports Shoes + 4 pairs socks (2W, 2B)"
+      },
+      {
+        "id": "stationery",
+        "category": "Kit & Gear",
+        "item": "Blue/black pens, pencil, eraser, 10x A4 white sheets; Max \u20b91000 extra cash; NO smartwatch/laptop/pendrive"
+      }
+    ]
+  },
+  "lecturette_topics": [
+    {
+      "category": "Defence & Security",
+      "topics": [
+        "Atmanirbhar Bharat in Defence",
+        "Agnipath Scheme & Armed Forces",
+        "Cyber Warfare & National Security",
+        "Drone Warfare in Modern Conflicts",
+        "India's Maritime Security in Indo-Pacific",
+        "Border Infrastructure & BRO",
+        "Role of Armed Forces in Disaster Relief",
+        "Space Militarization & Defence Space Agency"
+      ]
+    },
+    {
+      "category": "Technology & Engineering",
+      "topics": [
+        "Artificial Intelligence in Defence",
+        "Semiconductor Mission India",
+        "Electric Vehicles vs Green Hydrogen",
+        "5G & Edge Computing in Battlefield",
+        "Quantum Computing & Encryption",
+        "Renewable Energy Transition",
+        "Cybersecurity for Critical Infrastructure",
+        "Robotics & Autonomous Systems"
+      ]
+    },
+    {
+      "category": "National & Social",
+      "topics": [
+        "Uniform Civil Code",
+        "Brain Drain vs Brain Gain",
+        "Skill India & Youth Employability",
+        "Women Empowerment in Armed Forces",
+        "Urbanization & Smart Cities",
+        "Mental Health Awareness in Youth",
+        "Climate Change & Himalayan Ecology",
+        "Sports Culture in India"
+      ]
+    },
+    {
+      "category": "International Affairs",
+      "topics": [
+        "India-Middle East-Europe Economic Corridor",
+        "BRICS Expansion & Global South",
+        "QUAD & Indo-Pacific Stability",
+        "India's Neighbourhood First Policy",
+        "Global Supply Chain Resilience",
+        "UN Reforms & India's UNSC Bid",
+        "Arctic Geopolitics",
+        "Energy Security & Crude Diplomacy"
+      ]
+    }
+  ],
+  "gpe_scenarios": [
+    {
+      "id": "gpe_1",
+      "title": "Dholpur River Flood & Railway Sabotage Alert",
+      "map_svg": "<svg viewBox=\"0 0 380 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"0\" y=\"0\" width=\"380\" height=\"160\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"80\" x2=\"360\" y2=\"80\" stroke=\"#475569\" stroke-width=\"4\"/><line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"150\" stroke=\"#0ea5e9\" stroke-width=\"5\"/><line x1=\"20\" y1=\"130\" x2=\"360\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><circle cx=\"50\" cy=\"80\" r=\"7\" fill=\"#16a34a\"/><text x=\"20\" y=\"65\" font-size=\"10\" font-weight=\"bold\">Rampur (Jeep Leak)</text><circle cx=\"160\" cy=\"80\" r=\"7\" fill=\"#dc2626\"/><text x=\"168\" y=\"70\" font-size=\"10\" font-weight=\"bold\">Timber Bridge (Bus)</text><circle cx=\"160\" cy=\"130\" r=\"7\" fill=\"#dc2626\"/><text x=\"168\" y=\"148\" font-size=\"10\" font-weight=\"bold\">Rly Culvert (4PM)</text><circle cx=\"310\" cy=\"80\" r=\"8\" fill=\"#2563eb\"/><text x=\"270\" y=\"65\" font-size=\"10\" font-weight=\"bold\">Dholpur PHC &amp; PS (10km)</text></svg>",
+      "brief": "You are 8 engineering students returning by jeep from a survey camp near Rampur (10 km from Dholpur Town) at 3:00 PM. Your jeep has a minor radiator leak. Developments: (1) Timber bridge 3 km east across River Narmadi partially collapsed with a school bus stuck (12 children inside). (2) Forest Guard spots two armed men planting explosives at Railway Culvert 5 km south where Shatabdi Express passes at 4:00 PM. (3) One teammate slipped and has a suspected ankle fracture. (4) A farmer asks help chasing stray cattle from his crop 2 km west. Resources: Jeep (drives 15 km with water refills), Forest Guard's motorcycle, first-aid kit, 20m nylon rope, mobile signal 4 km south, Police & PHC at Dholpur (10 km). Sunset 6:00 PM.",
+      "key_priorities": [
+        "1. Prevent Shatabdi train tragedy (4:00 PM deadline) + School bus children rescue",
+        "2. Police/RPF alert via bike + mobile signal zone",
+        "3. First aid & jeep evacuation of injured teammate to PHC Dholpur",
+        "4. Delegate cattle issue to villagers",
+        "5. Clear time-distance math & regrouping at Dholpur by 5:30 PM"
+      ]
+    },
+    {
+      "id": "gpe_2",
+      "title": "Pinewood Hill Station Landslide & Cardiac Emergency",
+      "map_svg": "<svg viewBox=\"0 0 380 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"0\" y=\"0\" width=\"380\" height=\"160\" fill=\"#f8fafc\"/><path d=\"M 30 30 Q 190 95 340 135\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><circle cx=\"70\" cy=\"45\" r=\"7\" fill=\"#dc2626\"/><text x=\"35\" y=\"30\" font-size=\"10\" font-weight=\"bold\">Landslide NH-22 (4km\u2191)</text><circle cx=\"170\" cy=\"85\" r=\"7\" fill=\"#16a34a\"/><text x=\"145\" y=\"72\" font-size=\"10\" font-weight=\"bold\">Pinewood Camp</text><circle cx=\"245\" cy=\"70\" r=\"7\" fill=\"#ea580c\"/><text x=\"220\" y=\"56\" font-size=\"10\" font-weight=\"bold\">Rest House (Cardiac)</text><circle cx=\"120\" cy=\"120\" r=\"7\" fill=\"#ca8a04\"/><text x=\"65\" y=\"140\" font-size=\"10\" font-weight=\"bold\">Pump Electric Sparks</text><circle cx=\"330\" cy=\"132\" r=\"8\" fill=\"#2563eb\"/><text x=\"260\" y=\"152\" font-size=\"10\" font-weight=\"bold\">Dist Hospital (14km\u2193)</text></svg>",
+      "brief": "8 friends on a cycling expedition at Pinewood Camp at 10:00 AM: (1) Landslide 4 km uphill on NH-22 trapped a tourist tempo traveller (2 passengers with head injuries). (2) Caretaker at Forest Rest House (2 km east) has severe chest pain (suspected cardiac event). (3) High-tension wires snapped near village water pump 1.5 km west, sparking dry grass near huts. (4) Luggage van driver ran out of diesel 6 km downhill. Resources: 6 geared cycles, 1 Forest Dept pickup truck at Rest House, 1 Walkie-Talkie at Rest House linked to Range Office/Police, first-aid box, 1 fire extinguisher. Must reach District HQ (14 km downhill) by 2:00 PM.",
+      "key_priorities": [
+        "1. Cardiac patient in pickup truck to District Hospital + Walkie-Talkie alert to Police/Ambulance/Electricity Dept",
+        "2. Cycles uphill to landslide victims (first aid & stabilize for ambulance)",
+        "3. Extinguisher + isolation at electric spark hazard near huts",
+        "4. Arrange diesel on return/last priority"
+      ]
+    },
+    {
+      "id": "gpe_3",
+      "title": "NH-44 Ammonia Tanker Leak & School Evacuation",
+      "map_svg": "<svg viewBox=\"0 0 380 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"0\" y=\"0\" width=\"380\" height=\"160\" fill=\"#f8fafc\"/><line x1=\"30\" y1=\"85\" x2=\"350\" y2=\"85\" stroke=\"#334155\" stroke-width=\"4\"/><circle cx=\"60\" cy=\"85\" r=\"7\" fill=\"#dc2626\"/><text x=\"20\" y=\"70\" font-size=\"10\" font-weight=\"bold\">Ammonium Leak Tanker</text><circle cx=\"185\" cy=\"85\" r=\"7\" fill=\"#16a34a\"/><text x=\"155\" y=\"70\" font-size=\"10\" font-weight=\"bold\">Toll Plaza (Your Bus)</text><circle cx=\"265\" cy=\"40\" r=\"7\" fill=\"#ea580c\"/><text x=\"215\" y=\"28\" font-size=\"10\" font-weight=\"bold\">Primary School (1.5km)</text><circle cx=\"330\" cy=\"85\" r=\"8\" fill=\"#2563eb\"/><text x=\"285\" y=\"110\" font-size=\"10\" font-weight=\"bold\">District HQ (12km)</text></svg>",
+      "brief": "You are 8 NSS volunteers in a college mini-bus stopped at Toll Plaza at 11:30 AM. (1) An ammonia gas tanker overturned 2 km west and white fumes are drifting eastward toward a Primary School (1.5 km NE, 60 children). (2) Two drivers are trapped inside the tanker cabin. (3) A motorcyclist skidded in panic near the toll booth with a bleeding arm. (4) You have a college cultural competition at District HQ (12 km east) at 2:30 PM. Resources: Mini-bus, toll booth landline & megaphone, water tanker parked at toll, 8 wet towels/cloths, basic first aid.",
+      "key_priorities": [
+        "1. Stop highway traffic via toll staff + Call Fire/HAZMAT/Police/Ambulance via toll landline",
+        "2. Evacuate Primary School upwind using mini-bus + wet cloths",
+        "3. Rescue trapped drivers from upwind direction using wet cloths & water spray",
+        "4. Treat motorcyclist & send to PHC; competition secondary"
+      ]
+    },
+    {
+      "id": "gpe_4",
+      "title": "Ferry Ghat Boat Capsize & Dam Sluice Warning",
+      "map_svg": "<svg viewBox=\"0 0 380 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"0\" y=\"0\" width=\"380\" height=\"160\" fill=\"#f8fafc\"/><line x1=\"20\" y1=\"40\" x2=\"360\" y2=\"40\" stroke=\"#0284c7\" stroke-width=\"5\"/><line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"145\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"80\" cy=\"40\" r=\"7\" fill=\"#dc2626\"/><text x=\"30\" y=\"25\" font-size=\"10\" font-weight=\"bold\">Capsize Boat (6km W)</text><circle cx=\"180\" cy=\"40\" r=\"7\" fill=\"#16a34a\"/><text x=\"190\" y=\"30\" font-size=\"10\" font-weight=\"bold\">Ferry Ghat (NCC Team)</text><circle cx=\"290\" cy=\"40\" r=\"7\" fill=\"#ea580c\"/><text x=\"245\" y=\"25\" font-size=\"10\" font-weight=\"bold\">Dam Sluice Alert</text><circle cx=\"180\" cy=\"135\" r=\"8\" fill=\"#2563eb\"/><text x=\"192\" y=\"140\" font-size=\"10\" font-weight=\"bold\">Town PS &amp; Hospital (8km)</text></svg>",
+      "brief": "You are 8 NCC cadets at Ferry Ghat at 2:00 PM: (1) A wooden boat capsized 6 km upstream (west) with 5 villagers clinging to logs. (2) Dam control siren warns excess water will be released in 45 minutes, flooding low-lying bank huts 3 km east. (3) An elderly woman at Ghat collapsed from heatstroke. (4) Your return train leaves Town Railway Station (8 km south) at 5:30 PM. Resources: 1 motorboat (capacity 6), 2 life jackets, 30m rope, bicycles (4), Ghat Chowkidar's mobile phone.",
+      "key_priorities": [
+        "1. Call Police/SDRF & Dam Control immediately; send 3 cadets in motorboat with jackets/rope to rescue 5 villagers",
+        "2. Send 2 cadets on cycles to warn & evacuate low-lying hut dwellers before 45-min sluice release",
+        "3. 3 cadets give ORS/shade/first aid to heatstroke patient & take to Town Hospital",
+        "4. Regroup at Town Station by 5:00 PM"
+      ]
+    }
+  ],
+  "gd_topics": [
+    {
+      "category": "Defence & Security",
+      "topic": "Should India focus more on indigenous R&D under Atmanirbhar Bharat or faster emergency defence imports?",
+      "angles": [
+        "Self-reliance & strategic autonomy",
+        "Immediate border readiness vs long gestation",
+        "Private sector + DRDO + iDEX synergy"
+      ]
+    },
+    {
+      "category": "Technology & Society",
+      "topic": "Is Artificial Intelligence a bigger employment creator or job disruptor for Indian youth?",
+      "angles": [
+        "Reskilling & productivity boost",
+        "Automation risk in routine IT/ops",
+        "AI in defence, healthcare, and agri-tech"
+      ]
+    },
+    {
+      "category": "National Affairs",
+      "topic": "What is the biggest bottleneck in India becoming a developed nation by 2047: Infrastructure, Education Quality, or Governance?",
+      "angles": [
+        "Skill-employability gap",
+        "Digital public infrastructure vs physical logistics",
+        "Administrative execution at district level"
+      ]
+    },
+    {
+      "category": "International",
+      "topic": "India's Multi-Alignment Policy in a Polarized World (QUAD vs BRICS): Strength or Tightrope?",
+      "angles": [
+        "Strategic autonomy & energy security",
+        "Indo-Pacific deterrence",
+        "Global South leadership"
+      ]
+    },
+    {
+      "category": "Social & Youth",
+      "topic": "Brain Drain vs Brain Gain: How can India retain top engineering talent?",
+      "angles": [
+        "R&D ecosystem & compensation",
+        "Startup & defence-tech opportunities",
+        "Global diaspora leverage"
+      ]
+    },
+    {
+      "category": "Environment",
+      "topic": "Economic Growth vs Himalayan & Environmental Conservation: How to balance development?",
+      "angles": [
+        "Sustainable border infrastructure",
+        "Disaster-resilient engineering",
+        "Green hydrogen & renewables"
+      ]
+    }
+  ],
+  "pi_question_bank": [
+    {
+      "category": "CIQ-1: Education, Engineering & SSC(Tech)-68",
+      "questions": [
+        "Walk me through your academic journey from 10th, 12th to Engineering \u2014 why did your marks rise or dip at each stage?",
+        "Explain your final-year Engineering project in simple layman terms, your exact role, and one real-world failure mode you solved.",
+        "What are your 3 favorite and 2 least favorite engineering subjects? Expect rapid technical cross-questions on them.",
+        "With a high corporate salary available for engineers, why choose Short Service Commission (Tech) in the Indian Army?",
+        "What happens if you don't get permanent commission after 10/14 years of SSC?"
+      ]
+    },
+    {
+      "category": "CIQ-2: Family, Friends & Self-Awareness",
+      "questions": [
+        "Describe each family member, whom you are closest to, and whom you approach first during a serious crisis.",
+        "How do you spend your pocket money/salary, and how do you contribute financially or practically at home?",
+        "Tell me about your 3 closest friends \u2014 what do they like and dislike about you?",
+        "What are 3 genuine weaknesses you are currently fixing, and what concrete action did you take this month?",
+        "Describe a time you failed or received harsh criticism \u2014 how did you react?"
+      ]
+    },
+    {
+      "category": "CIQ-3: Army, SCN Jalandhar & General Awareness",
+      "questions": [
+        "Name the 7 Commands of the Indian Army and their headquarters (especially Western Command & Jalandhar's strategic role).",
+        "What is the difference between Corps of Engineers, Corps of Signals, and EME? Which arm would you opt for as an engineer and why?",
+        "Name the Chief of Defence Staff, COAS, CNS, CAS, and 3 major recent defence acquisitions/indigenous systems.",
+        "Explain 2 major geopolitical flashpoints affecting India right now (e.g. LAC, Indo-Pacific, West Asia, Drone/Cyber warfare).",
+        "Rapid-fire: Capital/Currency of 3 neighbouring countries, state Governor/CM, and 3 recent national events."
+      ]
+    },
+    {
+      "category": "CIQ-4: Practical Officer Situational Probes",
+      "questions": [
+        "You are leading a detachment and two senior jawans refuse an order due to exhaustion in bad weather. What do you do?",
+        "During college fest organization, your treasurer misappropriates \u20b915,000 two days before the event. How do you handle it?",
+        "How would you handle a teammate during GTO who keeps shouting and blocking everyone's ideas?"
+      ]
+    }
+  ]
+}

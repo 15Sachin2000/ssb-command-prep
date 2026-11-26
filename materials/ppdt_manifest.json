@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "filename": "ppdt_01.jpg",
+    "title": "Office / Discussion Scene (2 Characters)",
+    "source": "Screening test.pdf p.2"
+  },
+  {
+    "id": 2,
+    "filename": "ppdt_02.jpg",
+    "title": "Rural / Outdoor Tree & Figures (3 Characters)",
+    "source": "Screening test.pdf p.2"
+  },
+  {
+    "id": 3,
+    "filename": "ppdt_03.jpg",
+    "title": "Large Crowd / Gathering Scene",
+    "source": "Screening test.pdf p.2"
+  },
+  {
+    "id": 4,
+    "filename": "ppdt_04.jpg",
+    "title": "Four Figures Outdoor / Rural Action",
+    "source": "Screening test.pdf p.3"
+  },
+  {
+    "id": 5,
+    "filename": "ppdt_05.jpg",
+    "title": "Desk / Counselling / Office Conversation",
+    "source": "Screening test.pdf p.3"
+  },
+  {
+    "id": 6,
+    "filename": "ppdt_06.jpg",
+    "title": "Elephant & Riders Forest Scene",
+    "source": "Screening test.pdf p.3"
+  }
+]
