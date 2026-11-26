@@ -168,11 +168,16 @@
             </p>
           </div>
           <div>
-            <label class="field-label">Gemini Model</label>
-            <select class="input" id="cfgGeminiModel">
-              <option value="gemini-2.5-pro">gemini-2.5-pro (Recommended — Best for TAT, PPDT, GPE &amp; PI)</option>
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Free-Tier Friendly)</option>
+            <div class="flex-row" style="justify-content:space-between;margin-bottom:6px;">
+              <label class="field-label" style="margin:0;">Gemini Model</label>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="fetchAvailableGeminiModels(this)">↻ Load Models for My Key</button>
+            </div>
+            <select class="input" id="cfgGeminiModel" onchange="document.getElementById('cfgGeminiModelCustom').value = this.value">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Free Tier — Fast Multimodal)</option>
+              <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (Pro Reasoning — Best Judgment)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Everyday Workhorse)</option>
             </select>
+            <input class="input" id="cfgGeminiModelCustom" style="margin-top:6px;" placeholder="Or type exact model ID (e.g. gemini-3.1-pro-preview)" />
           </div>
           <hr class="sep" />
           <div>

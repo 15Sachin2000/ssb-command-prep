@@ -661,7 +661,7 @@ Return ONLY valid JSON matching this schema:
 
     const cfg = SSBStorage.loadConfig();
     const apiKey = (cfg.gemini_api_key || "").trim();
-    const model = cfg.gemini_model || "gemini-2.5-pro";
+    const model = cfg.gemini_model || "gemini-2.5-flash";
     let geminiErr = null;
 
     if (apiKey && !force_local) {

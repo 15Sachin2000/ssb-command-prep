@@ -43,14 +43,20 @@ const SSBStorage = (() => {
   function loadConfig() {
     try {
       const raw = localStorage.getItem(LS_CONFIG);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const cfg = JSON.parse(raw);
+        if (cfg.gemini_model === "gemini-2.5-pro") {
+          cfg.gemini_model = "gemini-3.1-pro-preview";
+        }
+        return cfg;
+      }
     } catch (_) {}
     return {
       candidate_name: "Candidate",
       entry: "SSC (Tech)-68 (Apr 2027)",
       board: "Selection Centre North, Jalandhar",
       gemini_api_key: "",
-      gemini_model: "gemini-2.5-pro",
+      gemini_model: "gemini-2.5-flash",
     };
   }
 

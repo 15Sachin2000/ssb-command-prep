@@ -142,7 +142,7 @@ function updateHeaderStats() {
   const btext = document.getElementById("engineBadgeText");
   if ((state.config?.gemini_api_key || "").trim()) {
     badge.classList.add("gemini");
-    btext.textContent = `AI: Your Gemini (${state.config.gemini_model || "2.5-pro"})`;
+    btext.textContent = `AI: Your Gemini (${state.config.gemini_model || "gemini-2.5-flash"})`;
   } else {
     badge.classList.remove("gemini");
     btext.textContent = "AI: Tesseract.js + Local Rubric";
@@ -1063,20 +1063,53 @@ function openSettingsModal() {
   document.getElementById("cfgEntry").value = c.entry || "SSC (Tech)-68 (Apr 2027)";
   document.getElementById("cfgBoard").value = c.board || "Selection Centre North, Jalandhar";
   document.getElementById("cfgGeminiKey").value = c.gemini_api_key || "";
-  document.getElementById("cfgGeminiModel").value = c.gemini_model || "gemini-2.5-pro";
+  const mdl = c.gemini_model || "gemini-2.5-flash";
+  const sel = document.getElementById("cfgGeminiModel");
+  if ([...sel.options].some((o) => o.value === mdl)) sel.value = mdl;
+  document.getElementById("cfgGeminiModelCustom").value = mdl;
   document.getElementById("settingsModal").classList.remove("hidden");
 }
 function closeSettingsModal() { document.getElementById("settingsModal").classList.add("hidden"); }
 function saveSettings() {
+  const customMdl = document.getElementById("cfgGeminiModelCustom").value.trim();
+  const selMdl = document.getElementById("cfgGeminiModel").value;
   state.config = SSBStorage.saveConfig({
     candidate_name: document.getElementById("cfgName").value.trim() || "Candidate",
     entry: document.getElementById("cfgEntry").value.trim(),
     board: document.getElementById("cfgBoard").value.trim(),
     gemini_api_key: document.getElementById("cfgGeminiKey").value.trim(),
-    gemini_model: document.getElementById("cfgGeminiModel").value,
+    gemini_model: customMdl || selMdl || "gemini-2.5-flash",
   });
   updateHeaderStats();
   closeSettingsModal();
+}
+
+async function fetchAvailableGeminiModels(btnEl) {
+  const key = document.getElementById("cfgGeminiKey").value.trim();
+  if (!key) { alert("Paste your Gemini API key first."); return; }
+  const orig = btnEl.textContent;
+  btnEl.disabled = true; btnEl.textContent = "Loading...";
+  try {
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    const models = (data.models || [])
+      .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent") && /gemini/i.test(m.name))
+      .map((m) => m.name.replace(/^models\//, ""));
+    if (!models.length) throw new Error("No generateContent Gemini models returned for this key.");
+    const sel = document.getElementById("cfgGeminiModel");
+    sel.innerHTML = models.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+    const preferred = models.find((m) => m === "gemini-2.5-flash") || models.find((m) => m.includes("flash")) || models[0];
+    sel.value = preferred;
+    document.getElementById("cfgGeminiModelCustom").value = preferred;
+    btnEl.textContent = `✓ Loaded ${models.length} models`;
+    setTimeout(() => { btnEl.textContent = orig; }, 2200);
+  } catch (err) {
+    alert("Could not load models: " + err.message);
+    btnEl.textContent = orig;
+  } finally {
+    btnEl.disabled = false;
+  }
 }
 
 async function downloadBackupJSON() {
