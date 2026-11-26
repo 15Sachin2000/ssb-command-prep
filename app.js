@@ -117,7 +117,12 @@ async function init() {
     state.piq = SSBStorage.getPIQ();
     state.checklist = SSBStorage.getChecklist();
     await refreshProgress();
-    renderCurrentView();
+    const initialTab = (window.location.hash || "").replace(/^#/, "");
+    if (initialTab && TAB_META[initialTab]) {
+      switchTab(initialTab);
+    } else {
+      renderCurrentView();
+    }
   } catch (err) {
     document.getElementById("viewContainer").innerHTML = `<div class="card"><h3>Failed to load static SSB materials</h3><p class="muted">${esc(err.message)}</p></div>`;
   }
@@ -157,6 +162,9 @@ function setupNavigation() {
     btn.addEventListener("click", () => {
       clearRunningTimer();
       state.tab = btn.dataset.tab;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `#${state.tab}`);
+      }
       document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const [title, sub] = TAB_META[state.tab] || ["SSB Prep", ""];
@@ -1354,7 +1362,12 @@ async function restoreBackupJSON(inp) {
     state.piq = SSBStorage.getPIQ();
     state.checklist = SSBStorage.getChecklist();
     await refreshProgress();
-    renderCurrentView();
+    const initialTab = (window.location.hash || "").replace(/^#/, "");
+    if (initialTab && TAB_META[initialTab]) {
+      switchTab(initialTab);
+    } else {
+      renderCurrentView();
+    }
     alert("Backup restored into this browser!");
   } catch (err) { alert("Restore failed: " + err.message); }
   finally {
