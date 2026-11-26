@@ -159,10 +159,6 @@ html, body {
 .btn-ghost:hover { background: var(--bg-card-hover); }
 .btn-sm { padding: 6px 11px; font-size: 12px; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-icon {
-  background: transparent; border: 1px solid var(--border); color: var(--muted);
-  width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
-}
 
 .input, .textarea, select.input {
   width: 100%; background: #0c1117; border: 1px solid var(--border);
@@ -291,10 +287,23 @@ table.tbl tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .modal-lg { max-width: 960px; }
 .modal-xl { max-width: 1080px; }
 .modal-header {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
   padding: 16px 20px; border-bottom: 1px solid var(--border);
 }
+.modal-header > div:first-child { min-width: 0; flex: 1; }
+.modal-header-right {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.modal-header-actions {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+}
 .modal-header h2 { margin: 0; font-size: 17px; }
+.btn-icon {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  width: 32px; height: 32px; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+  display: grid; place-items: center;
+}
+.btn-icon:hover { background: var(--bg-card-hover); color: var(--text); }
 .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
 .modal-footer {
   padding: 14px 20px; border-top: 1px solid var(--border);

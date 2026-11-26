@@ -1054,12 +1054,10 @@ function openEvalModal(att) {
     <tr><td style="width:24%;"><strong>${esc(it.item)}</strong></td><td style="width:28%;">${esc(it.user_response)}</td><td style="width:28%;color:#a9d9a4;">${esc(it.expected)}</td><td style="width:20%;"><span class="badge ${it.status === "strong" || it.status === "correct" ? "good" : it.status === "skipped" ? "warn" : "bad"}">${esc(it.status)}</span><div class="muted small" style="margin-top:4px;">${esc(it.note)}</div></td></tr>
   `).join("");
 
+  const topLoadBar = document.getElementById("evalLoadingBar");
+  if (topLoadBar) topLoadBar.classList.add("hidden");
   document.getElementById("evalModalBody").innerHTML = `
     <div class="stack">
-      <div id="evalLoadingBar" class="loading-banner hidden">
-        <div class="spinner"></div>
-        <span id="evalLoadingText">Re-evaluating your response with SSB Assessor...</span>
-      </div>
       ${ev.gemini_error ? `
         <div class="card" style="background:var(--danger-soft);border-color:rgba(224,108,108,0.45);padding:12px 14px;">
           <div style="color:#fca5a5;font-size:12.5px;margin-bottom:8px;">
