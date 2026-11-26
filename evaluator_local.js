@@ -216,33 +216,65 @@ Return ONLY valid JSON matching this schema:
       return { ok: true, parsed };
     }
 
+    async function discoverFallbackModels() {
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(api_key)}`);
+        if (!r.ok) return [];
+        const d = await r.json();
+        return (d.models || [])
+          .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent") && /gemini/i.test(m.name))
+          .map((m) => m.name.replace(/^models\//, ""))
+          .filter((m) => !/^gemini-(1|2\.0)\./i.test(m));
+      } catch (_) {
+        return [];
+      }
+    }
+
     try {
       const tried = new Set();
-      let currentModel = model || "gemini-3.8-flash";
-      const candidates = [currentModel, "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.1-pro-preview"];
+      const currentModel = model || "gemini-3.8-flash";
+      const candidates = [currentModel, "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.1-pro-preview", "gemini-flash-latest"];
+      let discovered = false;
       let lastErr = "";
 
       for (let step = 0; step < candidates.length; step++) {
         const m = candidates[step];
         if (!m || tried.has(m)) continue;
         tried.add(m);
-        const res = await invokeModel(m);
+        let res = await invokeModel(m);
+        // Transient 503/429: quick 1.2s retry on same model once before failing over
+        if (!res.ok && (res.status === 503 || res.status === 429)) {
+          await new Promise((r) => setTimeout(r, 1200));
+          res = await invokeModel(m);
+        }
         if (res.ok) {
-          if (m !== model) {
+          // Only permanently update saved model if original model had a 404 deprecation
+          if (m !== model && lastErr.includes("HTTP 404")) {
             SSBStorage.saveConfig({ gemini_model: m });
           }
           return { parsed: res.parsed, error: null };
         }
-        lastErr = `Gemini HTTP ${res.status}: ${res.errTxt.slice(0, 260)}`;
+        lastErr = `Gemini HTTP ${res.status} (${m}): ${res.errTxt.slice(0, 220)}`;
         if (res.status === 404) {
-          // If Google explicitly names the replacement model in the 404 message, prioritize it next
           const hint = res.errTxt.match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
           if (hint && hint[1] && !tried.has(hint[1])) {
             candidates.splice(step + 1, 0, hint[1]);
           }
           continue;
         }
-        break; // Non-404 error (e.g. 401 bad key or 429 quota) -> don't loop models
+        if (res.status === 503 || res.status === 429) {
+          if (!discovered) {
+            discovered = true;
+            const live = await discoverFallbackModels();
+            for (const lm of live) {
+              if (!tried.has(lm) && !candidates.includes(lm) && /flash|hydrogen|lite|pro/i.test(lm)) {
+                candidates.push(lm);
+              }
+            }
+          }
+          continue; // Fail over to next available model during demand spikes
+        }
+        break; // Auth error (400/401/403) -> stop immediately
       }
       return { parsed: null, error: lastErr };
     } catch (err) {
