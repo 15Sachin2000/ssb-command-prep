@@ -178,8 +178,11 @@ const SSBEvaluator = (() => {
     const DISCOVER_TIMEOUT_MS = 8000;
     const TOTAL_BUDGET_MS = 120000;
     const MAX_MODEL_ATTEMPTS = 4;
-    const notify = (msg) => {
-      try { if (typeof onStatus === "function") onStatus(msg); } catch (_) {}
+    const perModelLimitSec = Math.round(PER_MODEL_TIMEOUT_MS / 1000);
+    const notify = (title, detail = "", maxSec = perModelLimitSec) => {
+      try {
+        if (typeof onStatus === "function") onStatus({ title, detail, maxSec });
+      } catch (_) {}
     };
 
     const parts = [];
@@ -247,9 +250,13 @@ Return ONLY valid JSON matching this schema:
 }`;
     parts.push({ text: systemPrompt });
 
+    let lastSwitchReason = "";
     async function invokeModel(targetModel, attemptIdx) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(api_key)}`;
-      notify(`Evaluating with Gemini AI (${targetModel} • try ${attemptIdx}/${MAX_MODEL_ATTEMPTS}, ${Math.round(PER_MODEL_TIMEOUT_MS / 1000)}s limit)...`);
+      const detail = lastSwitchReason
+        ? `Model: ${targetModel} • ${lastSwitchReason}`
+        : `Model: ${targetModel} • Auto-failover enabled`;
+      notify(`Evaluating with Gemini AI (Attempt ${attemptIdx}/${MAX_MODEL_ATTEMPTS})`, detail, perModelLimitSec);
       try {
         const resp = await fetchWithTimeout(endpoint, {
           method: "POST",
@@ -341,13 +348,16 @@ Return ONLY valid JSON matching this schema:
           if (hint && hint[1] && !tried.has(hint[1])) {
             candidates.splice(step + 1, 0, hint[1]);
           }
-          notify(`${m} returned 404 — switching model...`);
+          lastSwitchReason = `${m} returned 404`;
+          notify("Switching Gemini model...", `${m} unavailable (404)`, perModelLimitSec);
           continue;
         }
         if (res.status === 503 || res.status === 429 || res.status === 408 || res.status === 0) {
+          const reason = res.timedOut ? "timed out" : `HTTP ${res.status || "ERR"}`;
+          lastSwitchReason = `Switched after ${reason} on ${m}`;
           if (!discovered && attemptCount < MAX_MODEL_ATTEMPTS) {
             discovered = true;
-            notify(`${m} returned ${res.timedOut ? "timeout" : `HTTP ${res.status}`} — checking alternate Gemini models...`);
+            notify("Failing over Gemini model...", `${m} returned ${reason} — scanning alternates`, perModelLimitSec);
             const live = await discoverFallbackModels();
             for (const lm of live) {
               if (!tried.has(lm) && !candidates.includes(lm) && /flash|hydrogen|lite|pro/i.test(lm)) {
@@ -355,7 +365,7 @@ Return ONLY valid JSON matching this schema:
               }
             }
           } else if (attemptCount < MAX_MODEL_ATTEMPTS) {
-            notify(`${m} unavailable (${res.timedOut ? "timeout" : `HTTP ${res.status}`}) — failing over...`);
+            notify("Failing over Gemini model...", `${m} returned ${reason} — trying backup`, perModelLimitSec);
           }
           continue; // Immediately fail over to distinct model instead of stalling on the overloaded one
         }

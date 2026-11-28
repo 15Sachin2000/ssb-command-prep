@@ -1036,19 +1036,53 @@ async function discardPendingDraft() {
 let activeSubmitAbortCtrl = null;
 let activeReEvalAbortCtrl = null;
 
-/** Creates a 1s live elapsed ticker on a loading label element while async AI calls run. */
-function createEvalTicker(el, initialMsg) {
-  let baseMsg = initialMsg || "";
-  const startedAt = Date.now();
+/** Creates a live 1s status + timer + progress ticker for submit/re-eval loading panels. */
+function createEvalTicker(prefix, initialStatus, showLimit = false) {
+  const headlineEl = document.getElementById(`${prefix}Text`);
+  const subEl = document.getElementById(`${prefix}Sub`);
+  const timerEl = document.getElementById(`${prefix}Timer`);
+  const fillEl = document.getElementById(`${prefix}Progress`);
+  const fmtMMSS = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+  let stateObj = typeof initialStatus === "string"
+    ? { title: initialStatus, detail: "", maxSec: showLimit ? 75 : 0 }
+    : { ...initialStatus };
+  const totalStartedAt = Date.now();
+  let stepStartedAt = totalStartedAt;
+  let lastTitle = stateObj.title;
+
   const render = () => {
-    if (!el) return;
-    const sec = Math.floor((Date.now() - startedAt) / 1000);
-    el.textContent = sec > 0 ? `${baseMsg} (${sec}s elapsed)` : baseMsg;
+    const totalSec = Math.floor((Date.now() - totalStartedAt) / 1000);
+    const stepSec = Math.floor((Date.now() - stepStartedAt) / 1000);
+    if (headlineEl) headlineEl.textContent = stateObj.title || "Evaluating...";
+    if (subEl) subEl.textContent = stateObj.detail || "";
+    if (timerEl) {
+      timerEl.textContent = stateObj.maxSec > 0
+        ? `${fmtMMSS(totalSec)} / ${fmtMMSS(stateObj.maxSec)}`
+        : fmtMMSS(totalSec);
+    }
+    if (fillEl) {
+      const pct = stateObj.maxSec > 0
+        ? Math.min(96, Math.max(8, Math.round((stepSec / stateObj.maxSec) * 92) + 6))
+        : 100;
+      fillEl.style.width = `${pct}%`;
+    }
   };
+
   render();
   const timerId = setInterval(render, 1000);
   return {
-    setMessage(msg) { baseMsg = msg; render(); },
+    setMessage(next) {
+      const norm = typeof next === "string"
+        ? { title: next, detail: stateObj.detail, maxSec: stateObj.maxSec }
+        : next;
+      if (norm.title && norm.title !== lastTitle) {
+        lastTitle = norm.title;
+        stepStartedAt = Date.now();
+      }
+      stateObj = { ...stateObj, ...norm };
+      render();
+    },
     stop() { clearInterval(timerId); },
   };
 }
@@ -1056,7 +1090,9 @@ function createEvalTicker(el, initialMsg) {
 function cancelActiveSubmitEval() {
   if (activeSubmitAbortCtrl) {
     const loadText = document.getElementById("submitLoadingText");
-    if (loadText) loadText.textContent = "Stopping Gemini AI request...";
+    const loadSub = document.getElementById("submitLoadingSub");
+    if (loadText) loadText.textContent = "Stopping Gemini AI...";
+    if (loadSub) loadSub.textContent = "Aborting in-flight network request";
     activeSubmitAbortCtrl.abort();
   }
 }
@@ -1064,7 +1100,9 @@ function cancelActiveSubmitEval() {
 function cancelActiveReEval() {
   if (activeReEvalAbortCtrl) {
     const loadText = document.getElementById("evalLoadingText");
-    if (loadText) loadText.textContent = "Stopping Gemini AI request...";
+    const loadSub = document.getElementById("evalLoadingSub");
+    if (loadText) loadText.textContent = "Stopping Gemini AI...";
+    if (loadSub) loadSub.textContent = "Aborting in-flight network request";
     activeReEvalAbortCtrl.abort();
   }
 }
@@ -1224,13 +1262,14 @@ async function confirmSubmitForEvaluation(forceLocal = false) {
   if (cancelBtn) cancelBtn.classList.toggle("hidden", forceLocal || !hasGemini);
   btn.textContent = forceLocal ? "Evaluating Offline..." : "Evaluating with AI...";
   if (btnLocal && forceLocal) btnLocal.textContent = "Running Local Rubric...";
+  const hasAnyImages = Boolean(s.uploaded_images.length || s.prompt_payload?.slide_images?.length || s.prompt_payload?.image_path);
   const initialStatus = forceLocal
-    ? "Running Local DIPR SSB Rubric..."
+    ? { title: "Running Local DIPR SSB Rubric", detail: "Instant browser scoring", maxSec: 0 }
     : hasGemini
-    ? "Evaluating your handwritten sheet & stimulus with Gemini AI (auto-failover active)..."
-    : "Evaluating with Local DIPR SSB Rubric...";
+    ? { title: "Starting Gemini AI Assessment", detail: "Auto-failover & request timeout enabled", maxSec: hasAnyImages ? 75 : 45 }
+    : { title: "Running Local DIPR SSB Rubric", detail: "Offline scoring active", maxSec: 0 };
   if (loadBar) loadBar.classList.remove("hidden");
-  const ticker = createEvalTicker(loadText, initialStatus);
+  const ticker = createEvalTicker("submitLoading", initialStatus, !forceLocal && hasGemini);
   if (s.test_type === "PPDT") {
     s.prompt_payload.ppdt_box = {
       characters: document.getElementById("ppdtBoxChars").value.trim(),
@@ -1375,10 +1414,10 @@ async function reEvaluateCurrentAttempt(forceLocal = false) {
   if (btn) btn.textContent = forceLocal ? "↻ Retry with AI" : "⏳ Evaluating AI...";
   if (btnLocal && forceLocal) btnLocal.textContent = "⏳ Running Local...";
   const initialStatus = forceLocal
-    ? "Re-evaluating offline using Tesseract OCR + Local DIPR SSB Rubric..."
-    : "Re-evaluating with Gemini Multimodal AI (auto-failover active)...";
+    ? { title: "Re-evaluating Offline", detail: "Tesseract OCR + Local DIPR SSB Rubric", maxSec: 0 }
+    : { title: "Starting Gemini AI Re-evaluation", detail: "Auto-failover & request timeout enabled", maxSec: 75 };
   if (loadBar) loadBar.classList.remove("hidden");
-  const ticker = createEvalTicker(loadText, initialStatus);
+  const ticker = createEvalTicker("evalLoading", initialStatus, !forceLocal);
   try {
     const att = await SSBStorage.getAttempt(state.currentInspectAttemptId);
     if (!att) return;
