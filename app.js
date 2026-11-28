@@ -6,6 +6,9 @@ const state = {
   ebookMap: {},
   progress: null,
   attempts: [],
+  allAttempts: [],
+  seenHistory: null,
+  filters: { oir: "all", ppdt: "all", tat: "all", wat: "all", srt: "all", piq: "all" },
   checklist: {},
   piq: {},
   config: {},
@@ -131,7 +134,10 @@ async function init() {
 
 async function refreshProgress() {
   state.progress = await SSBStorage.getProgressSummary();
-  state.attempts = await SSBStorage.listAttempts(30);
+  const all = await SSBStorage.listAttempts(0);
+  state.allAttempts = all;
+  state.attempts = all.slice(0, 30);
+  state.seenHistory = SSBStorage.extractSeenHistory(all, state.materials);
   try {
     state.pendingDraft = await SSBStorage.getDraft();
   } catch (_) {
@@ -139,6 +145,78 @@ async function refreshProgress() {
   }
   renderDraftBanner();
   updateHeaderStats();
+}
+
+function getSeen() {
+  if (!state.seenHistory) {
+    state.seenHistory = SSBStorage.extractSeenHistory(state.allAttempts || state.attempts || [], state.materials);
+  }
+  return state.seenHistory;
+}
+
+function shuffleItems(arr) {
+  const copy = [...(arr || [])];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/** Picks up to `count` items strictly from unseen items first; falls back to full pool only when 0 unseen remain. */
+function pickUnseenPool(items, isSeenFn, count) {
+  const unseen = shuffleItems(items.filter((it) => !isSeenFn(it)));
+  if (unseen.length > 0) {
+    return { selected: unseen.slice(0, count), unseenRemaining: unseen.length, recycled: false };
+  }
+  return { selected: shuffleItems(items).slice(0, count), unseenRemaining: 0, recycled: true };
+}
+
+function setSectionFilter(key, val) {
+  state.filters[key] = val;
+  renderCurrentView();
+}
+
+async function resetSectionUnseen(testTypes, label) {
+  const types = Array.isArray(testTypes) ? testTypes : [testTypes];
+  if (!confirm(`Reset your "Unseen" pool for ${label || types.join(", ")}? Your evaluated reports and OLQ scores will remain safe in history.`)) return;
+  types.forEach((t) => SSBStorage.setUnseenReset(t));
+  await refreshProgress();
+  renderCurrentView();
+}
+
+function renderCoverageBanner({ title, unseen, total, unitLabel, doneLabel = "Done", filterKey = null, counts = null, actionsHtml = "", resetTypes = null }) {
+  const safeTotal = Math.max(1, total);
+  const done = Math.max(0, total - unseen);
+  const pct = Math.min(100, Math.round((done / safeTotal) * 100));
+  const curFilter = filterKey ? (state.filters[filterKey] || "all") : "all";
+  const filterHtml = filterKey && counts ? `
+    <div class="filter-pills">
+      <button class="filter-pill ${curFilter === "unseen" ? "active" : ""}" onclick="setSectionFilter('${filterKey}', 'unseen')">Unseen (${counts.unseen})</button>
+      <button class="filter-pill ${curFilter === "all" ? "active" : ""}" onclick="setSectionFilter('${filterKey}', 'all')">All (${counts.total})</button>
+      <button class="filter-pill ${curFilter === "done" ? "active" : ""}" onclick="setSectionFilter('${filterKey}', 'done')">${doneLabel} (${counts.done})</button>
+    </div>` : "";
+  const resetBtn = resetTypes && done > 0
+    ? `<button class="btn btn-ghost btn-sm" onclick="resetSectionUnseen(${JSON.stringify(resetTypes).replace(/"/g, "&quot;")}, '${esc(title)}')" title="Start a fresh unseen cycle without deleting reports">↺ Reset Pool</button>`
+    : "";
+
+  return `
+    <div class="coverage-banner">
+      <div class="coverage-top">
+        <div class="coverage-stats">
+          <strong style="font-size:13.5px;">${esc(title)}</strong>
+          <span class="badge ${unseen > 0 ? "info" : "good"}">${unseen} / ${total} ${esc(unitLabel)} Unseen</span>
+          <span class="badge ${done > 0 ? "good" : ""}">${done} ${esc(doneLabel)} (${pct}%)</span>
+          ${unseen === 0 && total > 0 ? `<span class="badge warn">All Completed — Reset Pool for Fresh Cycle</span>` : ""}
+        </div>
+        <div class="flex-row" style="gap:8px;">
+          ${actionsHtml}
+          ${resetBtn}
+        </div>
+      </div>
+      <div class="coverage-track"><div class="coverage-fill" style="width:${pct}%"></div></div>
+      ${filterHtml}
+    </div>`;
 }
 
 function renderDraftBanner() {
@@ -375,14 +453,69 @@ function renderDashboard(el) {
 }
 
 // ---------- 2. OIR ----------
+function getAllUniqueOIRQuestions(sets) {
+  const uniq = new Map();
+  for (const s of (sets || [])) {
+    for (const q of (s.questions || [])) {
+      const k = SSBStorage.normTextKey(q.prompt);
+      if (k && !uniq.has(k)) uniq.set(k, q);
+    }
+  }
+  return [...uniq.values()];
+}
+
 function renderOIR(el) {
   const sets = state.materials?.oir || [];
+  const seen = getSeen();
   if (!state.oirSession) {
+    const allUniqueQs = getAllUniqueOIRQuestions(sets);
+    const unseenUniqueQs = allUniqueQs.filter((q) => !seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt)));
+    const enriched = sets.map((s) => {
+      const qs = s.questions || [];
+      const unseenInSet = qs.filter((q) => !seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt))).length;
+      const best = seen.oirDeckBest.get(s.id);
+      const isDone = best !== undefined || unseenInSet === 0;
+      return { s, unseenInSet, best, isDone };
+    });
+    const unseenBookletCount = enriched.filter((x) => !x.isDone).length;
+    const filterVal = state.filters.oir || "all";
+    const visibleSets = enriched.filter((x) => filterVal === "all" || (filterVal === "unseen" ? !x.isDone : x.isDone));
+
     el.innerHTML = `
       <div class="card">
-        <div class="card-header"><div><h3 class="card-title">Select OIR Reasoning Booklet</h3><p class="muted small" style="margin:2px 0 0;">${sets.length} sets • Includes Visual Cubes, Mirror/Water, Blood Relations, Directions, Syllogisms &amp; Clocks.</p></div></div>
+        <div class="card-header">
+          <div><h3 class="card-title">Select OIR Reasoning Booklet</h3><p class="muted small" style="margin:2px 0 0;">${sets.length} sets • Includes Visual Cubes, Mirror/Water, Blood Relations, Directions, Syllogisms &amp; Clocks.</p></div>
+        </div>
+        ${renderCoverageBanner({
+          title: "OIR Question Bank Coverage",
+          unseen: unseenUniqueQs.length,
+          total: allUniqueQs.length,
+          unitLabel: "Questions",
+          doneLabel: "Solved",
+          filterKey: "oir",
+          counts: { total: sets.length, unseen: unseenBookletCount, done: sets.length - unseenBookletCount },
+          resetTypes: "OIR",
+          actionsHtml: `
+            <button class="btn btn-primary btn-sm" onclick="startRandomUnseenOIRMix(15)">⚡ Quick ${Math.min(15, unseenUniqueQs.length || 15)} Unseen Qs</button>
+            <button class="btn btn-ghost btn-sm" onclick="startRandomUnseenOIRBooklet()">🎲 Random Unseen Booklet</button>
+          `,
+        })}
         <div class="grid-3">
-          ${sets.map((s) => `<div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;margin-bottom:4px;">${esc(s.name)}</div><div class="muted small" style="margin-bottom:10px;">${s.count} Questions • ${s.recommended_minutes} min target</div><button class="btn btn-primary btn-sm" onclick="startOIR('${esc(s.id)}')">Start Timed Test</button></div>`).join("")}
+          ${visibleSets.length ? visibleSets.map(({ s, unseenInSet, best, isDone }) => {
+            const pctDone = s.count ? Math.round(((s.count - unseenInSet) / s.count) * 100) : 0;
+            return `<div class="card" style="background:var(--bg-elev);">
+              <div class="flex-row" style="justify-content:space-between;margin-bottom:4px;">
+                <strong style="font-size:14px;">${esc(s.name)}</strong>
+                <span class="badge ${isDone ? "good" : "info"}">${best !== undefined ? `Done • ${best}/10` : isDone ? "Completed" : "Unseen"}</span>
+              </div>
+              <div class="muted small">${unseenInSet}/${s.count} unseen • ${s.recommended_minutes} min target</div>
+              <div class="mini-progress-track"><div class="mini-progress-fill" style="width:${pctDone}%"></div></div>
+              <div class="flex-row">
+                <button class="btn btn-primary btn-sm" onclick="startOIR('${esc(s.id)}')">Start Timed Test</button>
+                ${unseenInSet > 0 && unseenInSet < s.count ? `<button class="btn btn-ghost btn-sm" onclick="startOIR('${esc(s.id)}', true)">Unseen Only (${unseenInSet})</button>` : ""}
+              </div>
+            </div>`;
+          }).join("") : `<div class="muted small">No OIR booklets match this filter.</div>`}
         </div>
       </div>`;
     return;
@@ -406,9 +539,46 @@ function renderOIR(el) {
     </div>`;
 }
 
-function startOIR(setId) {
+function startOIR(setId, unseenOnly = false) {
   const s = (state.materials?.oir || []).find((x) => x.id === setId);
   if (!s) return;
+  let setToRun = s;
+  if (unseenOnly) {
+    const seen = getSeen();
+    const filtered = (s.questions || []).filter((q) => !seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt)));
+    if (filtered.length) {
+      const renumbered = filtered.map((q, idx) => ({ ...q, num: idx + 1 }));
+      setToRun = { ...s, id: `${s.id}_unseen`, name: `${s.name} (Unseen ${renumbered.length})`, questions: renumbered, count: renumbered.length, recommended_minutes: Math.max(3, Math.ceil(renumbered.length * 0.5)) };
+    }
+  }
+  launchOIRSession(setToRun);
+}
+
+function startRandomUnseenOIRBooklet() {
+  const sets = state.materials?.oir || [];
+  if (!sets.length) return;
+  const seen = getSeen();
+  const { selected } = pickUnseenPool(sets, (s) => seen.oirDeckBest.has(s.id), 1);
+  if (selected[0]) launchOIRSession(selected[0]);
+}
+
+function startRandomUnseenOIRMix(count = 15) {
+  const sets = state.materials?.oir || [];
+  const allUnique = getAllUniqueOIRQuestions(sets);
+  if (!allUnique.length) return;
+  const seen = getSeen();
+  const { selected } = pickUnseenPool(allUnique, (q) => seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt)), count);
+  const renumbered = selected.map((q, idx) => ({ ...q, num: idx + 1 }));
+  launchOIRSession({
+    id: `oir_unseen_mix_${renumbered.length}`,
+    name: `Quick ${renumbered.length} Unseen OIR Sprint`,
+    count: renumbered.length,
+    recommended_minutes: Math.max(4, Math.ceil(renumbered.length * 0.55)),
+    questions: renumbered,
+  });
+}
+
+function launchOIRSession(s) {
   clearRunningTimer();
   const planned = (s.recommended_minutes || 10) * 60;
   state.oirSession = { set: s, answers: {}, planned, remaining: planned, startedAt: Date.now() };
@@ -465,13 +635,15 @@ async function submitOIR() {
 }
 
 // ---------- 3. PPDT ----------
-function getCompletedDeckIds(testType) {
-  return new Set((state.attempts || []).filter((a) => a.test_type === testType).map((a) => String(a.deck_id || "")));
-}
-
 function renderPPDT(el) {
   const pics = state.materials?.ppdt || [];
-  const doneSet = getCompletedDeckIds("PPDT");
+  const doneSet = getSeen().ppdtIds;
+  const unseenCount = pics.filter((p) => !doneSet.has(Number(p.id))).length;
+  const filterVal = state.filters.ppdt || "all";
+  const visiblePics = pics.filter((p) => {
+    const isDone = doneSet.has(Number(p.id));
+    return filterVal === "all" || (filterVal === "unseen" ? !isDone : isDone);
+  });
   if (!state.ppdtSession) {
     el.innerHTML = `
       <div class="card">
@@ -480,11 +652,21 @@ function renderPPDT(el) {
           <div class="flex-row">
             <label class="flex-row small"><input type="checkbox" id="ppdtHazeToggle" checked /> Simulate SSB Haze</label>
             <label class="flex-row small"><input type="checkbox" ${state.revealPPDTPreviews ? "checked" : ""} onchange="state.revealPPDTPreviews = this.checked; renderCurrentView();" /> 👀 Reveal Previews</label>
-            <button class="btn btn-primary btn-sm" onclick="startRandomPPDT()">🎲 Random Unseen PPDT</button>
           </div>
         </div>
-        <div class="grid-3">${pics.map((p) => {
-          const isDone = doneSet.has(`ppdt_${p.id}`);
+        ${renderCoverageBanner({
+          title: "PPDT Sealed Card Coverage",
+          unseen: unseenCount,
+          total: pics.length,
+          unitLabel: "Cards",
+          doneLabel: "Practiced",
+          filterKey: "ppdt",
+          counts: { total: pics.length, unseen: unseenCount, done: pics.length - unseenCount },
+          resetTypes: "PPDT",
+          actionsHtml: `<button class="btn btn-primary btn-sm" onclick="startRandomPPDT()">🎲 Random Unseen PPDT</button>`,
+        })}
+        <div class="grid-3">${visiblePics.length ? visiblePics.map((p) => {
+          const isDone = doneSet.has(Number(p.id));
           return `<div class="card" style="background:var(--bg-elev);">
             ${state.revealPPDTPreviews
               ? `<img src="${mediaUrl(`ppdt/${p.filename}`)}" style="width:100%;height:150px;object-fit:cover;border-radius:8px;background:#fff;" />`
@@ -498,7 +680,7 @@ function renderPPDT(el) {
             ${state.revealPPDTPreviews ? `<div class="muted small" style="margin-bottom:8px;">${esc(p.title)}</div>` : ""}
             <button class="btn btn-primary btn-sm" onclick="startPPDT(${p.id})">Launch 30s + 4m Drill</button>
           </div>`;
-        }).join("")}</div>
+        }).join("") : `<div class="muted small">No PPDT cards match this filter.</div>`}</div>
       </div>`;
     return;
   }
@@ -516,11 +698,9 @@ function renderPPDT(el) {
 function startRandomPPDT() {
   const pics = state.materials?.ppdt || [];
   if (!pics.length) return;
-  const doneSet = getCompletedDeckIds("PPDT");
-  const unseen = pics.filter((p) => !doneSet.has(`ppdt_${p.id}`));
-  const pool = unseen.length ? unseen : pics;
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  startPPDT(pick.id);
+  const seen = getSeen().ppdtIds;
+  const { selected } = pickUnseenPool(pics, (p) => seen.has(Number(p.id)), 1);
+  if (selected[0]) startPPDT(selected[0].id);
 }
 function startPPDT(picId) {
   const pic = (state.materials?.ppdt || []).find((x) => x.id === picId);
@@ -560,36 +740,40 @@ function finishPPDTAndSubmit() {
 }
 
 // ---------- 4. TAT ----------
-function getSeenTATIds() {
-  const seen = new Set();
-  for (const a of (state.attempts || [])) {
-    if (a.test_type !== "TAT") continue;
-    for (const s of (a.prompt_payload?.slides || [])) {
-      const m = String(s).match(/TAT #(\d+)/);
-      if (m) seen.add(Number(m[1]));
-    }
-  }
-  return seen;
-}
-
 function renderTAT(el) {
   const pics = state.materials?.tat || [];
-  const seenIds = getSeenTATIds();
+  const seenIds = getSeen().tatIds;
+  const unseenCount = pics.filter((p) => !seenIds.has(Number(p.id))).length;
+  const filterVal = state.filters.tat || "all";
+  const visiblePics = pics.filter((p) => {
+    const isSeen = seenIds.has(Number(p.id));
+    return filterVal === "all" || (filterVal === "unseen" ? !isSeen : isSeen);
+  });
   if (!state.tatSession) {
     el.innerHTML = `
       <div class="card">
         <div class="card-header">
-          <div><h3 class="card-title">TAT Simulator (${pics.length} Sealed Pictures • ${pics.length - seenIds.size} Unseen)</h3><p class="muted small" style="margin:2px 0 0;">All slides stay <strong>hidden until the 30s timer starts</strong> so you test genuine spontaneous perception.</p></div>
+          <div><h3 class="card-title">TAT Simulator (${pics.length} Sealed Pictures)</h3><p class="muted small" style="margin:2px 0 0;">All slides stay <strong>hidden until the 30s timer starts</strong> — draws strictly unseen pictures first.</p></div>
           <label class="flex-row small"><input type="checkbox" ${state.revealTATPreviews ? "checked" : ""} onchange="state.revealTATPreviews = this.checked; renderCurrentView();" /> 👀 Reveal Previews (Review Mode)</label>
         </div>
+        ${renderCoverageBanner({
+          title: "TAT Picture Bank Coverage",
+          unseen: unseenCount,
+          total: pics.length,
+          unitLabel: "Pictures",
+          doneLabel: "Done",
+          filterKey: "tat",
+          counts: { total: pics.length, unseen: unseenCount, done: pics.length - unseenCount },
+          resetTypes: "TAT",
+        })}
         <div class="grid-3" style="margin-bottom:16px;">
-          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Full SSB 12-Slide Cycle</div><p class="muted small">11 random unseen pictures + 12th Blank Slide (48 mins).</p><button class="btn btn-primary btn-sm" onclick="startTAT(12, true)">Start Full 12 Slides</button></div>
-          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Half Battery (6 Slides)</div><p class="muted small">5 random unseen pictures + 1 Blank Slide (27 mins).</p><button class="btn btn-ghost btn-sm" onclick="startTAT(6, true)">Start 6 Slides</button></div>
-          <div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;">Single-Picture Sprint</div><p class="muted small">1 random unseen picture (4.5 mins).</p><button class="btn btn-ghost btn-sm" onclick="startTAT(1, false)">Random 1 Picture</button></div>
+          <div class="card" style="background:var(--bg-elev);"><div class="flex-row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;"><div style="font-weight:700;">Full SSB 12 Unseen</div><span class="badge info" style="flex-shrink:0;">48m</span></div><p class="muted small">11 unseen pictures + 12th Blank Slide.</p><button class="btn btn-primary btn-sm" onclick="startTAT(12, true)">Start 12 Unseen Slides</button></div>
+          <div class="card" style="background:var(--bg-elev);"><div class="flex-row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;"><div style="font-weight:700;">Half Battery (6 Unseen)</div><span class="badge info" style="flex-shrink:0;">27m</span></div><p class="muted small">${unseenCount >= 5 ? "5 unseen pictures + 1 Blank Slide (no repeats)." : `Uses ${unseenCount} remaining unseen + Blank.`}</p><button class="btn btn-primary btn-sm" onclick="startTAT(6, true)">Start 6 Unseen Slides</button></div>
+          <div class="card" style="background:var(--bg-elev);"><div class="flex-row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;"><div style="font-weight:700;">Single Unseen Sprint</div><span class="badge info" style="flex-shrink:0;">4.5m</span></div><p class="muted small">1 random unseen picture from remaining ${unseenCount}.</p><button class="btn btn-ghost btn-sm" onclick="startTAT(1, false)">🎲 Random Unseen Picture</button></div>
         </div>
-        <div class="field-label">Or pick a Sealed TAT Card (1–${pics.length}):</div>
-        <div class="grid-4" style="max-height:420px;overflow-y:auto;">${pics.map((p) => {
-          const isSeen = seenIds.has(p.id);
+        <div class="field-label">Or pick a Sealed TAT Card (${visiblePics.length} shown):</div>
+        <div class="grid-4" style="max-height:420px;overflow-y:auto;">${visiblePics.length ? visiblePics.map((p) => {
+          const isSeen = seenIds.has(Number(p.id));
           return `<div class="card" style="padding:10px;background:var(--bg-elev);">
             ${state.revealTATPreviews
               ? `<img src="${mediaUrl(`tat/${p.filename}`)}" style="width:100%;height:105px;object-fit:cover;border-radius:6px;background:#fff;" loading="lazy" />`
@@ -599,7 +783,7 @@ function renderTAT(el) {
               <button class="btn btn-primary btn-sm" onclick="startTATSingle(${p.id})">Start</button>
             </div>
           </div>`;
-        }).join("")}</div>
+        }).join("") : `<div class="muted small">No TAT cards match this filter.</div>`}</div>
       </div>`;
     return;
   }
@@ -613,13 +797,12 @@ function renderTAT(el) {
 }
 function startTAT(count, includeBlank) {
   const all = state.materials?.tat || [];
-  const seen = getSeenTATIds();
-  const unseen = all.filter((p) => !seen.has(p.id)).sort(() => Math.random() - 0.5);
-  const seenList = all.filter((p) => seen.has(p.id)).sort(() => Math.random() - 0.5);
-  const pool = [...unseen, ...seenList];
-  const slides = pool.slice(0, includeBlank ? count - 1 : count).map((p) => ({ ...p, blank: false }));
+  const seen = getSeen().tatIds;
+  const targetPics = includeBlank ? count - 1 : count;
+  const { selected } = pickUnseenPool(all, (p) => seen.has(Number(p.id)), targetPics);
+  const slides = selected.map((p) => ({ ...p, blank: false }));
   if (includeBlank) slides.push({ id: "BLANK", filename: "", blank: true });
-  beginTATSession(slides, count === 12 ? "Full 12-Slide TAT" : `TAT ${count}-Slide Drill`);
+  beginTATSession(slides, count === 12 ? "Full 12-Slide Unseen TAT" : `TAT ${slides.length}-Slide Unseen Drill`);
 }
 function startTATSingle(picId) {
   const pic = (state.materials?.tat || []).find((p) => p.id === picId);
@@ -665,15 +848,70 @@ function finishTATAndSubmit() {
 // ---------- 5. WAT ----------
 function renderWAT(el) {
   const decks = state.materials?.wat?.decks || [];
-  const masterCount = state.materials?.wat?.master_words?.length || 0;
+  const masterWords = state.materials?.wat?.master_words || [];
+  const seenWords = getSeen().watWords;
+  const uniqueMaster = [...new Map(masterWords.map((w) => [SSBStorage.normWordKey(w), w])).values()];
+  const unseenMaster = uniqueMaster.filter((w) => !seenWords.has(SSBStorage.normWordKey(w)));
+
   if (!state.watSession) {
+    const deckMeta = decks.map((d) => {
+      const unseenInDeck = (d.words || []).filter((w) => !seenWords.has(SSBStorage.normWordKey(w)));
+      return { d, unseenInDeck, isDone: unseenInDeck.length === 0 };
+    });
+    const unseenDecks = deckMeta.filter((x) => !x.isDone).length;
+    const filterVal = state.filters.wat || "all";
+    const visibleDecks = deckMeta.filter((x) => filterVal === "all" || (filterVal === "unseen" ? !x.isDone : x.isDone));
+
     el.innerHTML = `
       <div class="card">
         <div class="card-header">
-          <div><h3 class="card-title">WAT Projector Simulator (15s / Word)</h3><p class="muted small" style="margin:2px 0 0;">${decks.length} PPT decks &amp; ${masterCount} unique words loaded.</p></div>
-          <div class="flex-row"><button class="btn btn-primary btn-sm" onclick="startRandomWAT(60)">Random 60 (15m)</button><button class="btn btn-ghost btn-sm" onclick="startRandomWAT(30)">Random 30 (7.5m)</button><button class="btn btn-ghost btn-sm" onclick="startRandomWAT(15)">Quick 15</button></div>
+          <div><h3 class="card-title">WAT Projector Simulator (15s / Word)</h3><p class="muted small" style="margin:2px 0 0;">${decks.length} PPT decks • ${uniqueMaster.length} unique words — short drills draw strictly unanswered words first.</p></div>
         </div>
-        <div class="grid-4">${decks.map((d) => `<div class="card" style="background:var(--bg-elev);padding:13px;"><div style="font-weight:700;">${esc(d.name)}</div><div class="muted small" style="margin:4px 0 10px;">${d.count} words • ${(d.count * 15 / 60).toFixed(1)} min</div><button class="btn btn-primary btn-sm" onclick="startDeckWAT('${esc(d.id)}')">Run 15s Projector</button></div>`).join("")}</div>
+        ${renderCoverageBanner({
+          title: "WAT Unanswered Word Bank",
+          unseen: unseenMaster.length,
+          total: uniqueMaster.length,
+          unitLabel: "Words",
+          doneLabel: "Answered",
+          filterKey: "wat",
+          counts: { total: decks.length, unseen: unseenDecks, done: decks.length - unseenDecks },
+          resetTypes: "WAT",
+        })}
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card" style="background:var(--bg-elev);">
+            <div class="flex-row" style="justify-content:space-between;"><div style="font-weight:700;">Quick 15 Unanswered</div><span class="badge info">${((Math.min(15, unseenMaster.length || 15) * 15) / 60).toFixed(1)}m</span></div>
+            <p class="muted small">Picks ${Math.min(15, unseenMaster.length || 15)} fresh unanswered words (no repeats).</p>
+            <button class="btn btn-primary btn-sm" onclick="startRandomWAT(15)">⚡ Start Quick 15 Unanswered</button>
+          </div>
+          <div class="card" style="background:var(--bg-elev);">
+            <div class="flex-row" style="justify-content:space-between;"><div style="font-weight:700;">Quick 30 Unanswered</div><span class="badge info">${((Math.min(30, unseenMaster.length || 30) * 15) / 60).toFixed(1)}m</span></div>
+            <p class="muted small">Half-battery of ${Math.min(30, unseenMaster.length || 30)} unanswered words.</p>
+            <button class="btn btn-ghost btn-sm" onclick="startRandomWAT(30)">🎯 Start 30 Unanswered</button>
+          </div>
+          <div class="card" style="background:var(--bg-elev);">
+            <div class="flex-row" style="justify-content:space-between;"><div style="font-weight:700;">Full 60 Unanswered</div><span class="badge info">${((Math.min(60, unseenMaster.length || 60) * 15) / 60).toFixed(1)}m</span></div>
+            <p class="muted small">Full SSB 15-min cycle from remaining ${unseenMaster.length} unanswered.</p>
+            <button class="btn btn-ghost btn-sm" onclick="startRandomWAT(60)">📋 Start 60 Unanswered</button>
+          </div>
+        </div>
+        <div class="field-label">Or run a PPT Deck (${visibleDecks.length} shown):</div>
+        <div class="grid-4">${visibleDecks.length ? visibleDecks.map(({ d, unseenInDeck, isDone }) => {
+          const pctDone = d.count ? Math.round(((d.count - unseenInDeck.length) / d.count) * 100) : 0;
+          return `<div class="card" style="background:var(--bg-elev);padding:13px;">
+            <div class="flex-row" style="justify-content:space-between;margin-bottom:4px;">
+              <strong style="font-size:13.5px;">${esc(d.name)}</strong>
+              <span class="badge ${isDone ? "good" : "info"}">${isDone ? "All Done" : `${unseenInDeck.length}/${d.count} left`}</span>
+            </div>
+            <div class="muted small">${d.count} words • ${(d.count * 15 / 60).toFixed(1)} min</div>
+            <div class="mini-progress-track"><div class="mini-progress-fill" style="width:${pctDone}%"></div></div>
+            <div class="flex-row">
+              ${unseenInDeck.length > 0 && unseenInDeck.length < d.count
+                ? `<button class="btn btn-primary btn-sm" onclick="startDeckWAT('${esc(d.id)}', true)">Unseen (${unseenInDeck.length})</button>
+                   <button class="btn btn-ghost btn-sm" onclick="startDeckWAT('${esc(d.id)}', false)">Full</button>`
+                : `<button class="btn btn-primary btn-sm" onclick="startDeckWAT('${esc(d.id)}', false)">Run 15s Projector</button>`}
+            </div>
+          </div>`;
+        }).join("") : `<div class="muted small">No WAT decks match this filter.</div>`}</div>
       </div>`;
     return;
   }
@@ -685,8 +923,31 @@ function renderWAT(el) {
       <div class="projector-stage"><div class="muted small" style="margin-bottom:14px;">SLIDE #${s.idx + 1}</div><div class="wat-word-flash">${esc(s.words[s.idx])}</div><div style="width:280px;height:6px;background:#1a222d;border-radius:99px;margin-top:26px;overflow:hidden;"><div id="watProgressBar" style="height:100%;background:var(--accent);width:${(s.wordRemaining / 15) * 100}%;transition:width 0.3s linear;"></div></div></div>
     </div>`;
 }
-function startDeckWAT(deckId) { const d = (state.materials?.wat?.decks || []).find((x) => x.id === deckId); if (d) beginWATSession(d.words, d.id, d.name); }
-function startRandomWAT(n) { const pool = [...(state.materials?.wat?.master_words || [])].sort(() => Math.random() - 0.5); beginWATSession(pool.slice(0, n), `wat_random_${n}`, `Random ${n}-Word Mix`); }
+function startDeckWAT(deckId, unseenOnly = false) {
+  const d = (state.materials?.wat?.decks || []).find((x) => x.id === deckId);
+  if (!d) return;
+  let words = d.words || [];
+  let label = d.name;
+  let id = d.id;
+  if (unseenOnly) {
+    const seen = getSeen().watWords;
+    const filtered = words.filter((w) => !seen.has(SSBStorage.normWordKey(w)));
+    if (filtered.length) {
+      words = filtered;
+      label = `${d.name} (${filtered.length} Unseen)`;
+      id = `${d.id}_unseen`;
+    }
+  }
+  beginWATSession(words, id, label);
+}
+function startRandomWAT(n) {
+  const master = state.materials?.wat?.master_words || [];
+  const uniqueMaster = [...new Map(master.map((w) => [SSBStorage.normWordKey(w), w])).values()];
+  const seen = getSeen().watWords;
+  const { selected, recycled } = pickUnseenPool(uniqueMaster, (w) => seen.has(SSBStorage.normWordKey(w)), n);
+  const label = recycled ? `Random ${selected.length}-Word Mix (Recycled)` : `Unanswered ${selected.length}-Word Sprint`;
+  beginWATSession(selected, `wat_unseen_${selected.length}`, label);
+}
 function beginWATSession(words, id, name) {
   clearRunningTimer();
   state.watSession = { id, name, words, idx: 0, wordRemaining: 15, planned: words.length * 15, startedAt: Date.now() };
@@ -722,8 +983,70 @@ function finishWATAndSubmit() {
 // ---------- 6. SRT ----------
 function renderSRT(el) {
   const decks = state.materials?.srt || [];
+  const seenSRT = getSeen().srtTexts;
+  const allSits = decks.flatMap((d) => d.situations || []);
+  const totalUniqueSRT = new Map(allSits.map((s) => [SSBStorage.normTextKey(s.text), s])).size;
+  const unseenAll = [...new Map(allSits.map((s) => [SSBStorage.normTextKey(s.text), s])).values()]
+    .filter((s) => !seenSRT.has(SSBStorage.normTextKey(s.text)));
+
   if (!state.srtSession) {
-    el.innerHTML = `<div class="card"><div class="card-header"><div><h3 class="card-title">SRT Booklet Simulator (420 Situations)</h3><p class="muted small" style="margin:2px 0 0;">60 situations in 30 minutes (~30s/situation).</p></div></div><div class="grid-3">${decks.map((d) => `<div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;font-size:15px;">${esc(d.name)}</div><div class="muted small" style="margin:4px 0 12px;">${d.count} Situations</div><div class="flex-row"><button class="btn btn-primary btn-sm" onclick="startSRT('${esc(d.id)}', 60)">Full (${Math.min(60, d.count)} Qs)</button><button class="btn btn-ghost btn-sm" onclick="startSRT('${esc(d.id)}', 20)">Quick 20 Qs</button></div></div>`).join("")}</div></div>`;
+    const deckMeta = decks.map((d) => {
+      const unseenInDeck = (d.situations || []).filter((s) => !seenSRT.has(SSBStorage.normTextKey(s.text)));
+      return { d, unseenInDeck, isDone: unseenInDeck.length === 0 };
+    });
+    const unseenDecks = deckMeta.filter((x) => !x.isDone).length;
+    const filterVal = state.filters.srt || "all";
+    const visibleDecks = deckMeta.filter((x) => filterVal === "all" || (filterVal === "unseen" ? !x.isDone : x.isDone));
+
+    el.innerHTML = `<div class="card">
+      <div class="card-header">
+        <div><h3 class="card-title">SRT Booklet Simulator (${totalUniqueSRT} Situations)</h3><p class="muted small" style="margin:2px 0 0;">60 situations in 30 minutes (~30s/situation) — Quick 20 &amp; random mixes prioritize unanswered questions.</p></div>
+      </div>
+      ${renderCoverageBanner({
+        title: "SRT Unsolved Situation Bank",
+        unseen: unseenAll.length,
+        total: totalUniqueSRT,
+        unitLabel: "Situations",
+        doneLabel: "Solved",
+        filterKey: "srt",
+        counts: { total: decks.length, unseen: unseenDecks, done: decks.length - unseenDecks },
+        resetTypes: "SRT",
+      })}
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="card" style="background:var(--bg-elev);">
+          <div class="flex-row" style="justify-content:space-between;"><div style="font-weight:700;">Quick 20 Unanswered</div><span class="badge info">${Math.round(Math.min(20, unseenAll.length || 20) * 0.5)}m</span></div>
+          <p class="muted small">20 fresh unsolved situations drawn randomly across all ${decks.length} booklets.</p>
+          <button class="btn btn-primary btn-sm" onclick="startRandomUnseenSRT(20)">⚡ Start Quick 20 Unanswered</button>
+        </div>
+        <div class="card" style="background:var(--bg-elev);">
+          <div class="flex-row" style="justify-content:space-between;"><div style="font-weight:700;">Half Set (30 Unanswered)</div><span class="badge info">${Math.round(Math.min(30, unseenAll.length || 30) * 0.5)}m</span></div>
+          <p class="muted small">30 unsolved situations from remaining ${unseenAll.length}.</p>
+          <button class="btn btn-ghost btn-sm" onclick="startRandomUnseenSRT(30)">🎯 Start 30 Unanswered</button>
+        </div>
+        <div class="card" style="background:var(--bg-elev);">
+          <div class="flex-row" style="justify-content:space-between;"><div style="font-weight:700;">Full 60 Unanswered</div><span class="badge info">${Math.round(Math.min(60, unseenAll.length || 60) * 0.5)}m</span></div>
+          <p class="muted small">Full 60-situation SSB battery with zero previously solved repeats.</p>
+          <button class="btn btn-ghost btn-sm" onclick="startRandomUnseenSRT(60)">📋 Start 60 Unanswered</button>
+        </div>
+      </div>
+      <div class="field-label">Or pick an SRT Booklet (${visibleDecks.length} shown):</div>
+      <div class="grid-3">${visibleDecks.length ? visibleDecks.map(({ d, unseenInDeck, isDone }) => {
+        const pctDone = d.count ? Math.round(((d.count - unseenInDeck.length) / d.count) * 100) : 0;
+        const quickCount = unseenInDeck.length ? Math.min(20, unseenInDeck.length) : 20;
+        return `<div class="card" style="background:var(--bg-elev);">
+          <div class="flex-row" style="justify-content:space-between;margin-bottom:4px;">
+            <strong style="font-size:15px;">${esc(d.name)}</strong>
+            <span class="badge ${isDone ? "good" : "info"}">${isDone ? "All Solved" : `${unseenInDeck.length}/${d.count} Unseen`}</span>
+          </div>
+          <div class="muted small">${d.count} Situations</div>
+          <div class="mini-progress-track"><div class="mini-progress-fill" style="width:${pctDone}%"></div></div>
+          <div class="flex-row">
+            <button class="btn btn-primary btn-sm" onclick="startSRT('${esc(d.id)}', 20, true)">Quick ${quickCount} Unseen</button>
+            <button class="btn btn-ghost btn-sm" onclick="startSRT('${esc(d.id)}', ${unseenInDeck.length > 0 ? unseenInDeck.length : 60}, ${unseenInDeck.length > 0})">${unseenInDeck.length > 0 && unseenInDeck.length < d.count ? `All Unseen (${unseenInDeck.length})` : `Full (${Math.min(60, d.count)} Qs)`}</button>
+          </div>
+        </div>`;
+      }).join("") : `<div class="muted small">No SRT booklets match this filter.</div>`}</div>
+    </div>`;
     return;
   }
   const s = state.srtSession;
@@ -735,11 +1058,31 @@ function renderSRT(el) {
       : `<div class="projector-stage"><div class="badge warn" style="margin-bottom:14px;">SITUATION ${s.idx + 1} / ${s.situations.length}</div><div class="srt-card">${esc(s.situations[s.idx].text)}</div><div class="flex-row" style="margin-top:26px;"><button class="btn btn-ghost" onclick="stepSRT(-1)" ${s.idx === 0 ? "disabled" : ""}>← Prev</button><button class="btn btn-primary" onclick="stepSRT(1)" ${s.idx + 1 >= s.situations.length ? "disabled" : ""}>Next →</button></div></div>`}
     </div>`;
 }
-function startSRT(deckId, limit) {
+function startSRT(deckId, limit, unseenOnly = true) {
   const deck = (state.materials?.srt || []).find((d) => d.id === deckId); if (!deck) return;
+  const seen = getSeen().srtTexts;
+  let sits;
+  if (unseenOnly) {
+    const unseen = (deck.situations || []).filter((s) => !seen.has(SSBStorage.normTextKey(s.text)));
+    sits = (unseen.length ? shuffleItems(unseen) : (deck.situations || [])).slice(0, limit);
+  } else {
+    sits = (deck.situations || []).slice(0, limit);
+  }
+  launchSRTSession(deck.id, `${deck.name} (${sits.length}${unseenOnly ? " Unseen" : ""})`, sits);
+}
+function startRandomUnseenSRT(limit = 20) {
+  const decks = state.materials?.srt || [];
+  const allSits = [...new Map(decks.flatMap((d) => d.situations || []).map((s) => [SSBStorage.normTextKey(s.text), s])).values()];
+  if (!allSits.length) return;
+  const seen = getSeen().srtTexts;
+  const { selected, recycled } = pickUnseenPool(allSits, (s) => seen.has(SSBStorage.normTextKey(s.text)), limit);
+  const label = recycled ? `Random ${selected.length} SRT Mix (Recycled)` : `Unanswered ${selected.length} SRT Sprint`;
+  launchSRTSession(`srt_unseen_${selected.length}`, label, selected);
+}
+function launchSRTSession(id, name, sits) {
   clearRunningTimer();
-  const sits = deck.situations.slice(0, limit), planned = sits.length * 30;
-  state.srtSession = { id: deck.id, name: `${deck.name} (${sits.length})`, situations: sits, idx: 0, bookletView: true, planned, remaining: planned, startedAt: Date.now() };
+  const planned = sits.length * 30;
+  state.srtSession = { id, name, situations: sits, idx: 0, bookletView: true, planned, remaining: planned, startedAt: Date.now() };
   playCue(880, 200); renderCurrentView();
   state.activeTimer = setInterval(() => {
     const s = state.srtSession; if (!s) return clearRunningTimer();
@@ -766,8 +1109,22 @@ function finishSRTAndSubmit() {
 
 // ---------- 7. SDT ----------
 function renderSDT(el) {
+  const sdtAtts = getSeen().sdtAttempts || [];
+  const bestSDT = sdtAtts.length ? Math.max(...sdtAtts.map((x) => x.score)) : 0;
   if (!state.sdtSession) {
-    el.innerHTML = `<div class="card"><div class="card-header"><div><h3 class="card-title">Self-Description Test (SDT) — 15 Minutes</h3><p class="muted small" style="margin:2px 0 0;">Write 5 honest paragraphs covering all perspectives.</p></div><button class="btn btn-primary" onclick="startSDT()">▶ Start 15:00 SDT Timer</button></div><div class="grid-3"><div class="card" style="background:var(--bg-elev);"><strong>1. Parents</strong><p class="muted small">Expectations &amp; family role.</p></div><div class="card" style="background:var(--bg-elev);"><strong>2. Teachers / Bosses</strong><p class="muted small">Work ethic &amp; teamwork.</p></div><div class="card" style="background:var(--bg-elev);"><strong>3. Friends</strong><p class="muted small">Reliability &amp; social traits.</p></div><div class="card" style="background:var(--bg-elev);"><strong>4. Self Opinion</strong><p class="muted small">Strengths + workable weaknesses.</p></div><div class="card" style="background:var(--bg-elev);"><strong>5. Goals to Improve</strong><p class="muted small">Active self-development.</p></div></div></div>`;
+    el.innerHTML = `<div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Self-Description Test (SDT) — 15 Minutes</h3>
+          <p class="muted small" style="margin:2px 0 0;">Write 5 honest paragraphs covering all perspectives.</p>
+        </div>
+        <div class="flex-row">
+          <span class="badge ${sdtAtts.length ? "good" : "info"}">${sdtAtts.length ? `${sdtAtts.length} Completed • Best: ${bestSDT}/10` : "Not Yet Attempted"}</span>
+          <button class="btn btn-primary" onclick="startSDT()">▶ Start 15:00 SDT Timer</button>
+        </div>
+      </div>
+      <div class="grid-3"><div class="card" style="background:var(--bg-elev);"><strong>1. Parents</strong><p class="muted small">Expectations &amp; family role.</p></div><div class="card" style="background:var(--bg-elev);"><strong>2. Teachers / Bosses</strong><p class="muted small">Work ethic &amp; teamwork.</p></div><div class="card" style="background:var(--bg-elev);"><strong>3. Friends</strong><p class="muted small">Reliability &amp; social traits.</p></div><div class="card" style="background:var(--bg-elev);"><strong>4. Self Opinion</strong><p class="muted small">Strengths + workable weaknesses.</p></div><div class="card" style="background:var(--bg-elev);"><strong>5. Goals to Improve</strong><p class="muted small">Active self-development.</p></div></div>
+    </div>`;
     return;
   }
   const s = state.sdtSession;
@@ -796,13 +1153,42 @@ function finishSDTAndSubmit() {
 function renderGTO(el) {
   const doc = state.materials?.doctrine || {};
   const gpes = doc.gpe_scenarios || [], lectCats = doc.lecturette_topics || [], gdTopics = doc.gd_topics || [];
+  const seen = getSeen();
+  const isGPEDone = (g) => seen.gpeIds.has(String(g.id)) || seen.gpeIds.has(SSBStorage.normTextKey(g.title));
+  const isGDDone = (g) => seen.gdTopics.has(SSBStorage.normTextKey(g.topic));
+  const allLectTopics = lectCats.flatMap((c) => c.topics || []);
+  const unseenGPECount = gpes.filter((g) => !isGPEDone(g)).length;
+  const unseenGDCount = gdTopics.filter((g) => !isGDDone(g)).length;
+  const unseenLectCount = allLectTopics.filter((t) => !seen.lecturetteTopics.has(SSBStorage.normTextKey(t))).length;
+
   if (!state.gtoSession) {
+    const totalGTO = gpes.length + gdTopics.length + allLectTopics.length;
+    const unseenGTO = unseenGPECount + unseenGDCount + unseenLectCount;
     el.innerHTML = `
+      ${renderCoverageBanner({
+        title: `GTO Unseen Bank (GPE ${unseenGPECount}/${gpes.length} • GD ${unseenGDCount}/${gdTopics.length} • Lect ${unseenLectCount}/${allLectTopics.length})`,
+        unseen: unseenGTO,
+        total: totalGTO,
+        unitLabel: "Prompts",
+        doneLabel: "Practiced",
+        resetTypes: ["GPE", "GD", "LECTURETTE"],
+        actionsHtml: `
+          <button class="btn btn-primary btn-sm" onclick="startRandomUnseenGPE()">🎲 Random Unseen GPE</button>
+          <button class="btn btn-ghost btn-sm" onclick="drawLecturetteCard()">🎲 Unseen Lecturette</button>
+          <button class="btn btn-ghost btn-sm" onclick="startRandomUnseenGD()">🎲 Random Unseen GD</button>
+        `,
+      })}
       <div class="grid-2">
-        <div class="card"><div class="card-header"><h3 class="card-title">Group Planning Exercise (GPE — Visual Maps)</h3><span class="badge info">5m Read + 10m Write</span></div><div class="stack">${gpes.map((g) => `<div class="card" style="background:var(--bg-elev);"><div style="font-weight:700;margin-bottom:6px;">${esc(g.title)}</div>${g.map_svg ? `<div style="margin-bottom:8px;">${g.map_svg}</div>` : ""}<p class="muted small" style="margin:0 0 10px;">${esc(g.brief.slice(0, 150))}...</p><button class="btn btn-primary btn-sm" onclick="startGPE('${esc(g.id)}')">Start GPE Simulation</button></div>`).join("")}</div></div>
+        <div class="card"><div class="card-header"><h3 class="card-title">Group Planning Exercise (GPE — Visual Maps)</h3><span class="badge info">5m Read + 10m Write</span></div><div class="stack">${gpes.map((g) => {
+          const done = isGPEDone(g);
+          return `<div class="card" style="background:var(--bg-elev);"><div class="flex-row" style="justify-content:space-between;margin-bottom:6px;"><strong>${esc(g.title)}</strong><span class="badge ${done ? "good" : "info"}">${done ? "Practiced" : "Unseen"}</span></div>${g.map_svg ? `<div style="margin-bottom:8px;">${g.map_svg}</div>` : ""}<p class="muted small" style="margin:0 0 10px;">${esc(g.brief.slice(0, 150))}...</p><button class="btn btn-primary btn-sm" onclick="startGPE('${esc(g.id)}')">Start GPE Simulation</button></div>`;
+        }).join("")}</div></div>
         <div class="stack">
-          <div class="card"><div class="card-header"><h3 class="card-title">Lecturette Card Draw</h3><span class="badge warn">3m Prep + 3m Speech</span></div><p class="muted small">Draw 4 topics, choose 1, prep 3 min, speak 3 min (bell at 2:30).</p><button class="btn btn-primary" onclick="drawLecturetteCard()">🎲 Draw 4-Topic Card</button></div>
-          <div class="card"><div class="card-header"><h3 class="card-title">Group Discussion (GD)</h3><span class="badge good">15m Drill</span></div><div class="stack">${gdTopics.map((g, idx) => `<div class="oir-q-card" style="margin:0;"><span class="badge info" style="margin-bottom:4px;">${esc(g.category)}</span><div class="small" style="font-weight:600;margin-bottom:6px;">${esc(g.topic)}</div><button class="btn btn-ghost btn-sm" onclick="startGD(${idx})">Start 15m GD →</button></div>`).join("")}</div></div>
+          <div class="card"><div class="card-header"><h3 class="card-title">Lecturette Card Draw</h3><span class="badge warn">${unseenLectCount}/${allLectTopics.length} Unseen • 3m+3m</span></div><p class="muted small">Draws unseen topics first across all 4 difficulty categories (prep 3 min, speak 3 min).</p><button class="btn btn-primary" onclick="drawLecturetteCard()">🎲 Draw 4-Topic Unseen Card</button></div>
+          <div class="card"><div class="card-header"><h3 class="card-title">Group Discussion (GD)</h3><span class="badge good">${unseenGDCount}/${gdTopics.length} Unseen • 15m</span></div><div class="stack">${gdTopics.map((g, idx) => {
+            const done = isGDDone(g);
+            return `<div class="oir-q-card" style="margin:0;"><div class="flex-row" style="justify-content:space-between;margin-bottom:4px;"><span class="badge info">${esc(g.category)}</span><span class="badge ${done ? "good" : "warn"}">${done ? "Practiced" : "Unseen"}</span></div><div class="small" style="font-weight:600;margin-bottom:6px;">${esc(g.topic)}</div><button class="btn btn-ghost btn-sm" onclick="startGD(${idx})">Start 15m GD →</button></div>`;
+          }).join("")}</div></div>
         </div>
       </div>`;
     return;
@@ -817,11 +1203,31 @@ function renderGTO(el) {
   }
 }
 function startGPE(id) { const g = (state.materials?.doctrine?.gpe_scenarios || []).find((x) => x.id === id); if (!g) return; clearRunningTimer(); state.gtoSession = { kind: "GPE", item: g, phase: "read", remaining: 300, planned: 900, startedAt: Date.now() }; playCue(880, 180); renderCurrentView(); startGTOTimer(); }
+function startRandomUnseenGPE() {
+  const gpes = state.materials?.doctrine?.gpe_scenarios || [];
+  if (!gpes.length) return;
+  const seen = getSeen().gpeIds;
+  const { selected } = pickUnseenPool(gpes, (g) => seen.has(String(g.id)) || seen.has(SSBStorage.normTextKey(g.title)), 1);
+  if (selected[0]) startGPE(selected[0].id);
+}
 function startGD(idx) { const g = (state.materials?.doctrine?.gd_topics || [])[idx]; if (!g) return; clearRunningTimer(); state.gtoSession = { kind: "GD", item: g, phase: "discuss", remaining: 900, planned: 900, startedAt: Date.now() }; playCue(880, 180); renderCurrentView(); startGTOTimer(); }
+function startRandomUnseenGD() {
+  const gdTopics = state.materials?.doctrine?.gd_topics || [];
+  if (!gdTopics.length) return;
+  const seen = getSeen().gdTopics;
+  const indexed = gdTopics.map((g, idx) => ({ g, idx }));
+  const { selected } = pickUnseenPool(indexed, ({ g }) => seen.has(SSBStorage.normTextKey(g.topic)), 1);
+  if (selected[0]) startGD(selected[0].idx);
+}
 function sGPEWrite() { if (state.gtoSession) { state.gtoSession.phase = "write"; state.gtoSession.remaining = 600; playCue(760, 220); renderCurrentView(); } }
 function drawLecturetteCard() {
   const cats = state.materials?.doctrine?.lecturette_topics || [];
-  const card = cats.map((c) => ({ category: c.category, topic: c.topics[Math.floor(Math.random() * c.topics.length)] }));
+  const seen = getSeen().lecturetteTopics;
+  const card = cats.map((c) => {
+    const topics = c.topics || [];
+    const { selected } = pickUnseenPool(topics, (t) => seen.has(SSBStorage.normTextKey(t)), 1);
+    return { category: c.category, topic: selected[0] || topics[0] };
+  });
   clearRunningTimer(); state.gtoSession = { kind: "LECTURETTE", card, chosenTopic: "", phase: "pick", remaining: 180, planned: 360, startedAt: Date.now() }; renderCurrentView();
 }
 function pickLecturetteTopic(topic) { if (!state.gtoSession) return; state.gtoSession.chosenTopic = topic; state.gtoSession.phase = "prep"; state.gtoSession.remaining = 180; state.gtoSession.startedAt = Date.now(); playCue(920, 180); renderCurrentView(); startGTOTimer(); }
@@ -852,8 +1258,22 @@ function finishGTOAndSubmit() {
 }
 
 // ---------- 9. PIQ & PI ----------
+function isPIQuestionSeen(seenKeys, idx, q) {
+  return seenKeys.has(`pi_q_${idx + 1}`) || seenKeys.has(SSBStorage.normTextKey(q));
+}
+
 function renderPIQ(el) {
   const piq = state.piq || {}, packs = state.materials?.doctrine?.pi_question_bank || [];
+  const seenKeys = getSeen().piKeys;
+  const allPI = [];
+  packs.forEach((pack, pIdx) => {
+    (pack.questions || []).forEach((q, qIdx) => {
+      const idx = pIdx * 10 + qIdx;
+      allPI.push({ category: pack.category, qIdx, idx, q, done: isPIQuestionSeen(seenKeys, idx, q) });
+    });
+  });
+  const unseenPI = allPI.filter((x) => !x.done);
+  const filterVal = state.filters.piq || "all";
   el.innerHTML = `
     <div class="grid-2">
       <div class="card">
@@ -878,11 +1298,39 @@ function renderPIQ(el) {
       </div>
       <div class="card">
         <div class="card-header"><h3 class="card-title">IO Rapid-Fire &amp; SSC(Tech)-68 Bank</h3><span class="badge warn">PIQ-Aware</span></div>
-        <div class="stack" style="max-height:520px;overflow-y:auto;">
-          ${packs.map((pack, pIdx) => `<div><div class="badge info" style="margin-bottom:8px;">${esc(pack.category)}</div><div class="stack" style="gap:8px;">${pack.questions.map((q, qIdx) => `<div class="oir-q-card" style="margin:0;"><div class="small" style="font-weight:600;margin-bottom:6px;">Q${qIdx + 1}. ${esc(q)}</div><button class="btn btn-ghost btn-sm" onclick="openPISubmit(${pIdx * 10 + qIdx}, '${esc(q).replace(/'/g, "\\'")}')">Write &amp; Evaluate →</button></div>`).join("")}</div></div>`).join("")}
+        ${renderCoverageBanner({
+          title: "IO Question Coverage",
+          unseen: unseenPI.length,
+          total: allPI.length,
+          unitLabel: "Questions",
+          doneLabel: "Answered",
+          filterKey: "piq",
+          counts: { total: allPI.length, unseen: unseenPI.length, done: allPI.length - unseenPI.length },
+          resetTypes: "PI",
+          actionsHtml: `<button class="btn btn-primary btn-sm" onclick="startRandomUnseenPI()">⚡ Random Unseen IO Q</button>`,
+        })}
+        <div class="stack" style="max-height:460px;overflow-y:auto;">
+          ${packs.map((pack, pIdx) => {
+            const items = (pack.questions || []).map((q, qIdx) => {
+              const idx = pIdx * 10 + qIdx;
+              const done = isPIQuestionSeen(seenKeys, idx, q);
+              return { q, qIdx, idx, done };
+            }).filter((x) => filterVal === "all" || (filterVal === "unseen" ? !x.done : x.done));
+            if (!items.length) return "";
+            return `<div><div class="badge info" style="margin-bottom:8px;">${esc(pack.category)}</div><div class="stack" style="gap:8px;">${items.map(({ q, qIdx, idx, done }) => `<div class="oir-q-card" style="margin:0;"><div class="flex-row" style="justify-content:space-between;margin-bottom:6px;"><span class="small" style="font-weight:600;flex:1;">Q${qIdx + 1}. ${esc(q)}</span><span class="badge ${done ? "good" : "info"}" style="flex-shrink:0;">${done ? "Answered" : "Unseen"}</span></div><button class="btn btn-ghost btn-sm" onclick="openPISubmit(${idx}, '${esc(q).replace(/'/g, "\\'")}')">Write &amp; Evaluate →</button></div>`).join("")}</div></div>`;
+          }).join("") || `<div class="muted small">No IO questions match this filter.</div>`}
         </div>
       </div>
     </div>`;
+}
+function startRandomUnseenPI() {
+  const packs = state.materials?.doctrine?.pi_question_bank || [];
+  const seenKeys = getSeen().piKeys;
+  const allPI = [];
+  packs.forEach((pack, pIdx) => (pack.questions || []).forEach((q, qIdx) => allPI.push({ idx: pIdx * 10 + qIdx, q })));
+  if (!allPI.length) return;
+  const { selected } = pickUnseenPool(allPI, (x) => isPIQuestionSeen(seenKeys, x.idx, x.q), 1);
+  if (selected[0]) openPISubmit(selected[0].idx, selected[0].q);
 }
 function savePIQForm() {
   const fields = ["full_name", "home_town", "education_10th_pct", "education_12th_pct", "grad_stream", "grad_pct", "hobbies", "positions_of_responsibility", "why_armed_forces", "strengths", "weaknesses"];

@@ -147,14 +147,14 @@ const SSBStorage = (() => {
       const req = tx.objectStore(STORE_ATTEMPTS).getAll();
       req.onsuccess = () => {
         const all = (req.result || []).sort((a, b) => b.id - a.id);
-        resolve(all.slice(0, limit));
+        resolve(limit > 0 ? all.slice(0, limit) : all);
       };
       req.onerror = () => reject(req.error);
     });
   }
 
   async function getProgressSummary() {
-    const attempts = await listAttempts(500);
+    const attempts = await listAttempts(0);
     if (!attempts.length) {
       return {
         total_attempts: 0,
@@ -416,6 +416,178 @@ const SSBStorage = (() => {
     });
   }
 
+  function normWordKey(w) {
+    return String(w || "").trim().replace(/^\d+[.)\-\s]+/, "").toUpperCase();
+  }
+
+  function normTextKey(t) {
+    return String(t || "").trim().replace(/^\d+[.)\-\s]+/, "").replace(/\s+/g, " ").toLowerCase();
+  }
+
+  function setUnseenReset(testType) {
+    const cfg = loadConfig();
+    const cutoffs = { ...(cfg.unseen_cutoffs || {}), [testType]: new Date().toISOString() };
+    return saveConfig({ unseen_cutoffs: cutoffs });
+  }
+
+  function clearUnseenReset(testType) {
+    const cfg = loadConfig();
+    const cutoffs = { ...(cfg.unseen_cutoffs || {}) };
+    if (testType) delete cutoffs[testType];
+    else Object.keys(cutoffs).forEach((k) => delete cutoffs[k]);
+    return saveConfig({ unseen_cutoffs: cutoffs });
+  }
+
+  /**
+   * Retroactively extracts previously answered / seen items across all historical IndexedDB attempts
+   * (compatible with both old and new attempt records).
+   */
+  function extractSeenHistory(attempts, materials = null) {
+    const cfg = loadConfig();
+    const cutoffs = cfg.unseen_cutoffs || {};
+    const out = {
+      ppdtIds: new Set(),
+      tatIds: new Set(),
+      watWords: new Set(),
+      srtTexts: new Set(),
+      oirDeckBest: new Map(),
+      oirQuestions: new Set(),
+      gpeIds: new Set(),
+      gdTopics: new Set(),
+      lecturetteTopics: new Set(),
+      piKeys: new Set(),
+      sdtAttempts: [],
+    };
+
+    const tatFileToId = new Map((materials?.tat || []).map((t) => [String(t.filename || "").toLowerCase(), Number(t.id)]));
+    const ppdtFileToId = new Map((materials?.ppdt || []).map((p) => [String(p.filename || "").toLowerCase(), Number(p.id)]));
+
+    for (const a of (attempts || [])) {
+      const tt = a.test_type;
+      const cutoff = cutoffs[tt];
+      if (cutoff && a.created_at && a.created_at <= cutoff) continue;
+
+      const pp = a.prompt_payload || {};
+      const ev = a.evaluation || {};
+      const feedback = Array.isArray(ev.item_feedback) ? ev.item_feedback : [];
+      const isUnparsedPhotoFallback =
+        a.mode === "paper-photo" &&
+        /local/i.test(a.evaluator_engine || ev.evaluator_engine || "") &&
+        Number(a.attempted_items || 0) === 0;
+
+      if (tt === "PPDT") {
+        const mDeck = String(a.deck_id || "").match(/ppdt_(\d+)/i);
+        if (mDeck) out.ppdtIds.add(Number(mDeck[1]));
+        const mName = String(a.deck_name || "").match(/#(\d+)/);
+        if (mName) out.ppdtIds.add(Number(mName[1]));
+        const imgBase = String(pp.image_path || "").split("/").pop().toLowerCase();
+        if (imgBase && ppdtFileToId.has(imgBase)) out.ppdtIds.add(ppdtFileToId.get(imgBase));
+      } else if (tt === "TAT") {
+        for (const s of (pp.slides || [])) {
+          const m = String(s).match(/TAT\s*#?(\d+)/i);
+          if (m) out.tatIds.add(Number(m[1]));
+        }
+        for (const sp of (pp.slide_images || [])) {
+          const base = String(sp || "").split("/").pop().toLowerCase();
+          if (tatFileToId.has(base)) out.tatIds.add(tatFileToId.get(base));
+          const m = base.match(/(\d+)/);
+          if (m && !tatFileToId.size) out.tatIds.add(Number(m[1]));
+        }
+        if (pp.image_path) {
+          const base = String(pp.image_path).split("/").pop().toLowerCase();
+          if (tatFileToId.has(base)) out.tatIds.add(tatFileToId.get(base));
+        }
+        const mName = String(a.deck_name || "").match(/TAT\s*(?:Picture\s*)?#(\d+)/i);
+        if (mName) out.tatIds.add(Number(mName[1]));
+      } else if (tt === "WAT") {
+        const words = Array.isArray(pp.words) ? pp.words : [];
+        if (isUnparsedPhotoFallback || (!feedback.length && Number(a.attempted_items || 0) >= words.length && words.length)) {
+          words.forEach((w) => { const k = normWordKey(w); if (k) out.watWords.add(k); });
+        } else if (feedback.length) {
+          feedback.forEach((it, idx) => {
+            if (String(it.status || "").toLowerCase() === "skipped") return;
+            const mNum = String(it.item || "").match(/^(?:Word\s*#?|#)?(\d+)(?:[.)\-\s:]|$)/i);
+            const wordFromList = mNum ? words[Number(mNum[1]) - 1] : words[idx];
+            const k1 = normWordKey(wordFromList);
+            const k2 = normWordKey(it.item);
+            if (k1) out.watWords.add(k1);
+            if (k2) out.watWords.add(k2);
+          });
+        } else {
+          // Typed fallback without item_feedback: parse numbered lines if present
+          const lines = String(a.submitted_text || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          lines.forEach((line, idx) => {
+            const mNum = line.match(/^(\d+)[.)\s]/);
+            const w = mNum ? words[Number(mNum[1]) - 1] : words[idx];
+            const k = normWordKey(w);
+            if (k) out.watWords.add(k);
+          });
+        }
+      } else if (tt === "SRT") {
+        const sits = Array.isArray(pp.situations) ? pp.situations : [];
+        const sitTextAt = (i) => {
+          const s = sits[i];
+          return typeof s === "object" ? s.text : String(s || "");
+        };
+        if (isUnparsedPhotoFallback || (!feedback.length && Number(a.attempted_items || 0) >= sits.length && sits.length)) {
+          sits.forEach((_, idx) => { const k = normTextKey(sitTextAt(idx)); if (k) out.srtTexts.add(k); });
+        } else if (feedback.length) {
+          feedback.forEach((it, idx) => {
+            if (String(it.status || "").toLowerCase() === "skipped") return;
+            const mNum = String(it.item || "").match(/^(?:Situation|SRT|Q)?\s*#?(\d+)(?:[.)\-\s:]|$)/i);
+            const sitIdx = mNum ? Number(mNum[1]) - 1 : idx;
+            const raw = sitTextAt(sitIdx);
+            const k1 = normTextKey(raw);
+            const k2 = normTextKey(it.item);
+            if (k1) out.srtTexts.add(k1);
+            else if (k2) out.srtTexts.add(k2);
+          });
+        } else {
+          const lines = String(a.submitted_text || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          lines.forEach((line, idx) => {
+            const mNum = line.match(/^(\d+)[.)\s]/);
+            const raw = sitTextAt(mNum ? Number(mNum[1]) - 1 : idx);
+            const k = normTextKey(raw);
+            if (k) out.srtTexts.add(k);
+          });
+        }
+      } else if (tt === "OIR") {
+        const dId = String(a.deck_id || "");
+        if (dId && !dId.startsWith("oir_unseen_mix")) {
+          const prev = out.oirDeckBest.get(dId);
+          const sc = Number(a.overall_score || 0);
+          if (prev === undefined || sc > prev) out.oirDeckBest.set(dId, sc);
+        }
+        let ansMap = {};
+        try { ansMap = JSON.parse(a.submitted_text || "{}"); } catch (_) {}
+        const qs = Array.isArray(pp.questions) ? pp.questions : [];
+        qs.forEach((q, idx) => {
+          const answeredInMap = Boolean(String(ansMap[q.num] || ansMap[String(q.num)] || "").trim());
+          const fb = feedback[idx];
+          const answeredInFb = fb ? String(fb.status || "").toLowerCase() !== "skipped" : false;
+          if (answeredInMap || answeredInFb || Number(a.attempted_items || 0) >= qs.length) {
+            const k = normTextKey(q.prompt);
+            if (k) out.oirQuestions.add(k);
+          }
+        });
+      } else if (tt === "GPE") {
+        if (a.deck_id) out.gpeIds.add(String(a.deck_id));
+        if (pp.title || a.deck_name) out.gpeIds.add(normTextKey(pp.title || a.deck_name));
+      } else if (tt === "GD") {
+        if (pp.topic || a.deck_name) out.gdTopics.add(normTextKey(pp.topic || a.deck_name));
+      } else if (tt === "LECTURETTE") {
+        if (pp.topic || a.deck_name) out.lecturetteTopics.add(normTextKey(pp.topic || a.deck_name));
+      } else if (tt === "PI") {
+        if (a.deck_id) out.piKeys.add(String(a.deck_id));
+        if (pp.question) out.piKeys.add(normTextKey(pp.question));
+      } else if (tt === "SDT") {
+        out.sdtAttempts.push({ id: a.id, score: Number(a.overall_score || 0), created_at: a.created_at });
+      }
+    }
+
+    return out;
+  }
+
   return {
     OLQ_CODES,
     loadConfig,
@@ -431,6 +603,11 @@ const SSBStorage = (() => {
     saveDraft,
     getDraft,
     clearDraft,
+    normWordKey,
+    normTextKey,
+    setUnseenReset,
+    clearUnseenReset,
+    extractSeenHistory,
     getProgressSummary,
     exportProgressMarkdown,
     exportAllBackup,
