@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSB Command Prep — Real-Time Simulator &amp; AI Assessor</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d4a64a'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%230c1014'>★</text></svg>" />
-  <link rel="stylesheet" href="/styles.css?v=6" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 </head>
 <body>
@@ -114,9 +114,12 @@
             </div>
             <textarea id="submissionTextArea" class="textarea tall" placeholder="Without a Gemini key, Tesseract.js runs here (works best on block/print writing). For cursive sheets, add your Gemini key in Settings (reads photos directly) or click 🎤 Dictate Sheet to read your lines aloud..."></textarea>
             <div class="helper-note" id="submissionFormatHint"></div>
-            <div id="submitLoadingBar" class="loading-banner hidden" style="margin-top:10px;">
-              <div class="spinner"></div>
-              <span id="submitLoadingText">Evaluating your answer with SSB Assessor...</span>
+            <div id="submitLoadingBar" class="loading-banner hidden" style="margin-top:10px;justify-content:space-between;">
+              <div class="flex-row" style="gap:10px;">
+                <div class="spinner"></div>
+                <span id="submitLoadingText">Evaluating your answer with SSB Assessor...</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnCancelSubmitEval" data-keep-enabled="true" onclick="cancelActiveSubmitEval()">✕ Stop AI</button>
             </div>
             <div id="submitErrorBar" class="badge bad hidden" style="margin-top:10px;padding:10px 12px;border-radius:9px;display:block;"></div>
           </div>
@@ -152,9 +155,12 @@
           <button class="btn-icon" onclick="closeEvalModal()" title="Close">✕</button>
         </div>
       </div>
-      <div id="evalLoadingBar" class="loading-banner hidden" style="margin:12px 20px 0;">
-        <div class="spinner"></div>
-        <span id="evalLoadingText">Re-evaluating your response with SSB Assessor...</span>
+      <div id="evalLoadingBar" class="loading-banner hidden" style="margin:12px 20px 0;justify-content:space-between;">
+        <div class="flex-row" style="gap:10px;">
+          <div class="spinner"></div>
+          <span id="evalLoadingText">Re-evaluating your response with SSB Assessor...</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCancelReEval" data-keep-enabled="true" onclick="cancelActiveReEval()">✕ Stop AI</button>
       </div>
       <div class="modal-body" id="evalModalBody"></div>
     </div>
@@ -215,8 +221,8 @@
     </div>
   </div>
 
-  <script src="/storage.js?v=6"></script>
-  <script src="/evaluator_local.js?v=6"></script>
-  <script src="/app.js?v=6"></script>
+  <script src="/storage.js?v=7"></script>
+  <script src="/evaluator_local.js?v=7"></script>
+  <script src="/app.js?v=7"></script>
 </body>
 </html>

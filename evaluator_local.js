@@ -117,8 +117,49 @@ const SSBEvaluator = (() => {
     };
   }
 
-  async function fetchAssetBase64(url) {
-    const resp = await fetch(url);
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 25000, externalSignal = null) {
+    const ctrl = new AbortController();
+    let timedOut = false;
+    let userAborted = false;
+    const onExternalAbort = () => {
+      userAborted = true;
+      ctrl.abort();
+    };
+    if (externalSignal) {
+      if (externalSignal.aborted) {
+        const e = new Error("Evaluation stopped by user.");
+        e.name = "AbortError";
+        e.userAborted = true;
+        throw e;
+      }
+      externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+    }
+    const timer = setTimeout(() => {
+      timedOut = true;
+      ctrl.abort();
+    }, timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: ctrl.signal });
+    } catch (err) {
+      if (err?.name === "AbortError" || timedOut || userAborted) {
+        const msg = userAborted
+          ? "Evaluation stopped by user."
+          : `Request timed out after ${Math.round(timeoutMs / 1000)}s`;
+        const e = new Error(msg);
+        e.name = "AbortError";
+        e.timedOut = timedOut;
+        e.userAborted = userAborted;
+        throw e;
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+      if (externalSignal) externalSignal.removeEventListener("abort", onExternalAbort);
+    }
+  }
+
+  async function fetchAssetBase64(url, signal = null) {
+    const resp = await fetchWithTimeout(url, {}, 8000, signal);
     if (!resp.ok) return null;
     const blob = await resp.blob();
     const mime = blob.type || "image/jpeg";
@@ -131,7 +172,16 @@ const SSBEvaluator = (() => {
     return { mime_type: mime, data: b64 };
   }
 
-  async function callGeminiMultimodal({ test_type, prompt_payload, submitted_text, uploaded_images, planned_sec, actual_sec, api_key, model }) {
+  async function callGeminiMultimodal({ test_type, prompt_payload, submitted_text, uploaded_images, planned_sec, actual_sec, api_key, model, onStatus = null, signal = null }) {
+    const hasImages = Boolean((uploaded_images || []).length || prompt_payload.slide_images?.length || prompt_payload.image_path);
+    const PER_MODEL_TIMEOUT_MS = hasImages ? 75000 : 45000;
+    const DISCOVER_TIMEOUT_MS = 8000;
+    const TOTAL_BUDGET_MS = 120000;
+    const MAX_MODEL_ATTEMPTS = 4;
+    const notify = (msg) => {
+      try { if (typeof onStatus === "function") onStatus(msg); } catch (_) {}
+    };
+
     const parts = [];
     const stimPaths = prompt_payload.slide_images?.length
       ? prompt_payload.slide_images.slice(0, 11)
@@ -140,16 +190,19 @@ const SSBEvaluator = (() => {
       : [];
 
     for (let i = 0; i < stimPaths.length; i++) {
+      if (signal?.aborted) return { parsed: null, error: "Evaluation stopped by user.", userAborted: true };
       const rel = String(stimPaths[i] || "").replace(/^\/+/, "");
       if (!rel) continue;
       const url = rel.startsWith("materials/") ? `/${rel}` : `/materials/${rel}`;
       try {
-        const img = await fetchAssetBase64(url);
+        const img = await fetchAssetBase64(url, signal);
         if (img && img.data) {
           parts.push({ text: `STIMULUS PICTURE #${i + 1} SHOWN TO CANDIDATE:` });
           parts.push({ inline_data: img });
         }
-      } catch (_) {}
+      } catch (err) {
+        if (err?.userAborted) return { parsed: null, error: err.message, userAborted: true };
+      }
     }
 
     for (const img of (uploaded_images || []).slice(0, 6)) {
@@ -194,37 +247,53 @@ Return ONLY valid JSON matching this schema:
 }`;
     parts.push({ text: systemPrompt });
 
-    async function invokeModel(targetModel) {
+    async function invokeModel(targetModel, attemptIdx) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(api_key)}`;
-      const resp = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ role: "user", parts }],
-          generationConfig: { responseMimeType: "application/json" },
-        }),
-      });
-      if (!resp.ok) {
-        const errTxt = await resp.text();
-        return { ok: false, status: resp.status, errTxt };
+      notify(`Evaluating with Gemini AI (${targetModel} • try ${attemptIdx}/${MAX_MODEL_ATTEMPTS}, ${Math.round(PER_MODEL_TIMEOUT_MS / 1000)}s limit)...`);
+      try {
+        const resp = await fetchWithTimeout(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts }],
+            generationConfig: { responseMimeType: "application/json" },
+          }),
+        }, PER_MODEL_TIMEOUT_MS, signal);
+        if (!resp.ok) {
+          const errTxt = await resp.text();
+          return { ok: false, status: resp.status, errTxt };
+        }
+        const raw = await resp.json();
+        let textOut = raw?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        textOut = textOut.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsed = JSON.parse(textOut);
+        parsed.evaluator_engine = `gemini-multimodal (${targetModel})`;
+        return { ok: true, parsed };
+      } catch (err) {
+        return {
+          ok: false,
+          status: err?.timedOut ? 408 : 0,
+          errTxt: err?.message || "Network error",
+          userAborted: Boolean(err?.userAborted),
+          timedOut: Boolean(err?.timedOut),
+        };
       }
-      const raw = await resp.json();
-      let textOut = raw?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      textOut = textOut.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
-      const parsed = JSON.parse(textOut);
-      parsed.evaluator_engine = `gemini-multimodal (${targetModel})`;
-      return { ok: true, parsed };
     }
 
     async function discoverFallbackModels() {
       try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(api_key)}`);
+        const r = await fetchWithTimeout(
+          `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(api_key)}`,
+          {},
+          DISCOVER_TIMEOUT_MS,
+          signal
+        );
         if (!r.ok) return [];
         const d = await r.json();
         return (d.models || [])
           .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent") && /gemini/i.test(m.name))
           .map((m) => m.name.replace(/^models\//, ""))
-          .filter((m) => !/^gemini-(1|2\.0)\./i.test(m));
+          .filter((m) => !/^gemini-(1|2\.0)\./i.test(m) && !/embedding|tts|image|robotics/i.test(m));
       } catch (_) {
         return [];
       }
@@ -233,19 +302,28 @@ Return ONLY valid JSON matching this schema:
     try {
       const tried = new Set();
       const currentModel = model || "gemini-3.8-flash";
-      const candidates = [currentModel, "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.1-pro-preview", "gemini-flash-latest"];
+      const candidates = [currentModel, "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3-flash-preview", "gemini-flash-latest"];
       let discovered = false;
       let lastErr = "";
+      let attemptCount = 0;
+      const startedAt = Date.now();
 
       for (let step = 0; step < candidates.length; step++) {
+        if (signal?.aborted) {
+          return { parsed: null, error: "Evaluation stopped by user.", userAborted: true };
+        }
+        if (attemptCount >= MAX_MODEL_ATTEMPTS || (Date.now() - startedAt) >= TOTAL_BUDGET_MS) {
+          lastErr = lastErr || `Gemini AI failover budget (${Math.round(TOTAL_BUDGET_MS / 1000)}s / ${MAX_MODEL_ATTEMPTS} models) exhausted — falling back to Local SSB Rubric.`;
+          break;
+        }
         const m = candidates[step];
         if (!m || tried.has(m)) continue;
         tried.add(m);
-        let res = await invokeModel(m);
-        // Transient 503/429: quick 1.2s retry on same model once before failing over
-        if (!res.ok && (res.status === 503 || res.status === 429)) {
-          await new Promise((r) => setTimeout(r, 1200));
-          res = await invokeModel(m);
+        attemptCount += 1;
+
+        const res = await invokeModel(m, attemptCount);
+        if (res.userAborted) {
+          return { parsed: null, error: "Evaluation stopped by user.", userAborted: true };
         }
         if (res.ok) {
           // Only permanently update saved model if original model had a 404 deprecation
@@ -254,29 +332,36 @@ Return ONLY valid JSON matching this schema:
           }
           return { parsed: res.parsed, error: null };
         }
-        lastErr = `Gemini HTTP ${res.status} (${m}): ${res.errTxt.slice(0, 220)}`;
+        lastErr = res.timedOut
+          ? `Gemini timeout after ${Math.round(PER_MODEL_TIMEOUT_MS / 1000)}s (${m})`
+          : `Gemini HTTP ${res.status || "ERR"} (${m}): ${String(res.errTxt || "").slice(0, 220)}`;
+
         if (res.status === 404) {
-          const hint = res.errTxt.match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
+          const hint = String(res.errTxt || "").match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
           if (hint && hint[1] && !tried.has(hint[1])) {
             candidates.splice(step + 1, 0, hint[1]);
           }
+          notify(`${m} returned 404 — switching model...`);
           continue;
         }
-        if (res.status === 503 || res.status === 429) {
-          if (!discovered) {
+        if (res.status === 503 || res.status === 429 || res.status === 408 || res.status === 0) {
+          if (!discovered && attemptCount < MAX_MODEL_ATTEMPTS) {
             discovered = true;
+            notify(`${m} returned ${res.timedOut ? "timeout" : `HTTP ${res.status}`} — checking alternate Gemini models...`);
             const live = await discoverFallbackModels();
             for (const lm of live) {
               if (!tried.has(lm) && !candidates.includes(lm) && /flash|hydrogen|lite|pro/i.test(lm)) {
                 candidates.push(lm);
               }
             }
+          } else if (attemptCount < MAX_MODEL_ATTEMPTS) {
+            notify(`${m} unavailable (${res.timedOut ? "timeout" : `HTTP ${res.status}`}) — failing over...`);
           }
-          continue; // Fail over to next available model during demand spikes
+          continue; // Immediately fail over to distinct model instead of stalling on the overloaded one
         }
-        break; // Auth error (400/401/403) -> stop immediately
+        break; // Auth / bad request error (400/401/403) -> stop immediately
       }
-      return { parsed: null, error: lastErr };
+      return { parsed: null, error: lastErr || "Gemini AI unavailable." };
     } catch (err) {
       return { parsed: null, error: `Gemini request error: ${err.message}` };
     }
@@ -718,7 +803,7 @@ Return ONLY valid JSON matching this schema:
     };
   }
 
-  async function evaluateSubmission({ test_type, prompt_payload, submitted_text, uploaded_images, planned_sec, actual_sec, answers_map, ebookMap, force_local = false }) {
+  async function evaluateSubmission({ test_type, prompt_payload, submitted_text, uploaded_images, planned_sec, actual_sec, answers_map, ebookMap, force_local = false, onStatus = null, signal = null }) {
     if (test_type === "OIR") {
       return evaluateOIR(prompt_payload, answers_map || {}, actual_sec);
     }
@@ -729,10 +814,13 @@ Return ONLY valid JSON matching this schema:
     let geminiErr = null;
 
     if (apiKey && !force_local) {
-      const { parsed, error } = await callGeminiMultimodal({
+      const { parsed, error, userAborted } = await callGeminiMultimodal({
         test_type, prompt_payload, submitted_text, uploaded_images,
-        planned_sec, actual_sec, api_key: apiKey, model,
+        planned_sec, actual_sec, api_key: apiKey, model, onStatus, signal,
       });
+      if (userAborted) {
+        return { user_aborted: true, error: error || "Evaluation stopped by user." };
+      }
       if (parsed && typeof parsed.overall_score === "number") {
         return parsed;
       }

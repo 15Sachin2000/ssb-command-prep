@@ -1033,10 +1033,52 @@ async function discardPendingDraft() {
   renderCurrentView();
 }
 
+let activeSubmitAbortCtrl = null;
+let activeReEvalAbortCtrl = null;
+
+/** Creates a 1s live elapsed ticker on a loading label element while async AI calls run. */
+function createEvalTicker(el, initialMsg) {
+  let baseMsg = initialMsg || "";
+  const startedAt = Date.now();
+  const render = () => {
+    if (!el) return;
+    const sec = Math.floor((Date.now() - startedAt) / 1000);
+    el.textContent = sec > 0 ? `${baseMsg} (${sec}s elapsed)` : baseMsg;
+  };
+  render();
+  const timerId = setInterval(render, 1000);
+  return {
+    setMessage(msg) { baseMsg = msg; render(); },
+    stop() { clearInterval(timerId); },
+  };
+}
+
+function cancelActiveSubmitEval() {
+  if (activeSubmitAbortCtrl) {
+    const loadText = document.getElementById("submitLoadingText");
+    if (loadText) loadText.textContent = "Stopping Gemini AI request...";
+    activeSubmitAbortCtrl.abort();
+  }
+}
+
+function cancelActiveReEval() {
+  if (activeReEvalAbortCtrl) {
+    const loadText = document.getElementById("evalLoadingText");
+    if (loadText) loadText.textContent = "Stopping Gemini AI request...";
+    activeReEvalAbortCtrl.abort();
+  }
+}
+
 function setModalBusy(modalId, busy) {
   const modal = document.getElementById(modalId);
   if (!modal) return;
-  modal.querySelectorAll("button").forEach((b) => { b.disabled = busy; });
+  modal.querySelectorAll("button").forEach((b) => {
+    if (busy && b.dataset.keepEnabled === "true") {
+      b.disabled = false;
+      return;
+    }
+    b.disabled = busy;
+  });
 }
 
 async function handlePaperFiles(fileList) {
@@ -1175,20 +1217,20 @@ async function confirmSubmitForEvaluation(forceLocal = false) {
 
   state.busy.submitting = true;
   setModalBusy("submitModal", true);
+  activeSubmitAbortCtrl = new AbortController();
   const btn = document.getElementById("btnRunEvaluation");
   const btnLocal = document.getElementById("btnRunLocalEval");
+  const cancelBtn = document.getElementById("btnCancelSubmitEval");
+  if (cancelBtn) cancelBtn.classList.toggle("hidden", forceLocal || !hasGemini);
   btn.textContent = forceLocal ? "Evaluating Offline..." : "Evaluating with AI...";
   if (btnLocal && forceLocal) btnLocal.textContent = "Running Local Rubric...";
-  if (loadBar) {
-    loadBar.classList.remove("hidden");
-    if (loadText) {
-      loadText.textContent = forceLocal
-        ? "Running Local DIPR SSB Rubric..."
-        : hasGemini
-        ? "Evaluating your handwritten sheet & stimulus with Gemini AI (auto-failover enabled)..."
-        : "Evaluating with Local DIPR SSB Rubric...";
-    }
-  }
+  const initialStatus = forceLocal
+    ? "Running Local DIPR SSB Rubric..."
+    : hasGemini
+    ? "Evaluating your handwritten sheet & stimulus with Gemini AI (auto-failover active)..."
+    : "Evaluating with Local DIPR SSB Rubric...";
+  if (loadBar) loadBar.classList.remove("hidden");
+  const ticker = createEvalTicker(loadText, initialStatus);
   if (s.test_type === "PPDT") {
     s.prompt_payload.ppdt_box = {
       characters: document.getElementById("ppdtBoxChars").value.trim(),
@@ -1207,7 +1249,16 @@ async function confirmSubmitForEvaluation(forceLocal = false) {
       actual_sec: s.duration_actual_sec,
       ebookMap: state.ebookMap,
       force_local: forceLocal,
+      signal: activeSubmitAbortCtrl.signal,
+      onStatus: (msg) => ticker.setMessage(msg),
     });
+    if (ev?.user_aborted) {
+      if (errBar) {
+        errBar.classList.remove("hidden");
+        errBar.innerHTML = `<div>AI evaluation stopped. Your draft is saved — choose <strong>Evaluate Without AI (Local Rubric)</strong> or retry Gemini AI below.</div>`;
+      }
+      return;
+    }
     const saved = await SSBStorage.saveAttempt({
       test_type: s.test_type, deck_id: s.deck_id, deck_name: s.deck_name,
       mode: s.uploaded_images.length ? "paper-photo" : "typed",
@@ -1241,6 +1292,8 @@ async function confirmSubmitForEvaluation(forceLocal = false) {
       alert("Evaluation failed: " + err.message);
     }
   } finally {
+    ticker.stop();
+    activeSubmitAbortCtrl = null;
     state.busy.submitting = false;
     setModalBusy("submitModal", false);
     if (loadBar) loadBar.classList.add("hidden");
@@ -1312,20 +1365,20 @@ async function reEvaluateCurrentAttempt(forceLocal = false) {
   if (!state.currentInspectAttemptId || state.busy.reEval) return;
   state.busy.reEval = true;
   setModalBusy("evalModal", true);
+  activeReEvalAbortCtrl = new AbortController();
   const btn = document.getElementById("btnReEvalGemini");
   const btnLocal = document.getElementById("btnReEvalLocal");
+  const cancelBtn = document.getElementById("btnCancelReEval");
   const loadBar = document.getElementById("evalLoadingBar");
   const loadText = document.getElementById("evalLoadingText");
+  if (cancelBtn) cancelBtn.classList.toggle("hidden", forceLocal);
   if (btn) btn.textContent = forceLocal ? "↻ Retry with AI" : "⏳ Evaluating AI...";
   if (btnLocal && forceLocal) btnLocal.textContent = "⏳ Running Local...";
-  if (loadBar) {
-    loadBar.classList.remove("hidden");
-    if (loadText) {
-      loadText.textContent = forceLocal
-        ? "Re-evaluating offline using Tesseract OCR + Local DIPR SSB Rubric..."
-        : "Re-evaluating with Gemini Multimodal AI (automatic 503/429 failover active)...";
-    }
-  }
+  const initialStatus = forceLocal
+    ? "Re-evaluating offline using Tesseract OCR + Local DIPR SSB Rubric..."
+    : "Re-evaluating with Gemini Multimodal AI (auto-failover active)...";
+  if (loadBar) loadBar.classList.remove("hidden");
+  const ticker = createEvalTicker(loadText, initialStatus);
   try {
     const att = await SSBStorage.getAttempt(state.currentInspectAttemptId);
     if (!att) return;
@@ -1342,7 +1395,10 @@ async function reEvaluateCurrentAttempt(forceLocal = false) {
       planned_sec: att.duration_planned_sec, actual_sec: att.duration_actual_sec,
       ebookMap: state.ebookMap,
       force_local: forceLocal,
+      signal: activeReEvalAbortCtrl.signal,
+      onStatus: (msg) => ticker.setMessage(msg),
     });
+    if (ev?.user_aborted) return;
     const updated = {
       ...att,
       submitted_text: textToUse,
@@ -1361,6 +1417,8 @@ async function reEvaluateCurrentAttempt(forceLocal = false) {
   } catch (err) {
     alert("Re-evaluation error: " + err.message);
   } finally {
+    ticker.stop();
+    activeReEvalAbortCtrl = null;
     state.busy.reEval = false;
     setModalBusy("evalModal", false);
     if (loadBar) loadBar.classList.add("hidden");
