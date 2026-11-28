@@ -10,6 +10,8 @@ const state = {
   seenHistory: null,
   filters: { oir: "all", ppdt: "all", tat: "all", wat: "all", srt: "all", piq: "all" },
   checklist: {},
+  callup: null,
+  callupFiles: [],
   piq: {},
   config: {},
   muted: false,
@@ -18,7 +20,7 @@ const state = {
   pendingSubmission: null,
   pendingDraft: null,
   currentInspectAttemptId: null,
-  busy: { oir: false, ocr: false, submitting: false, reEval: false, models: false, restoring: false },
+  busy: { oir: false, ocr: false, submitting: false, reEval: false, models: false, restoring: false, callup: false },
   revealPPDTPreviews: false,
   revealTATPreviews: false,
   oirSession: null,
@@ -47,8 +49,8 @@ const TAB_META = {
   sdt: ["Day 2 • Self-Description Test (SDT)", "15-minute timed introspection across all 5 mandatory assessor perspectives."],
   gto: ["Day 3–4 • GTO (GPE, GD & Lecturette)", "Visual GPE map scenarios, 15m Group Discussion & 3m+3m Lecturette card simulator."],
   piq: ["Day 2–4 • PIQ & Personal Interview Coach", "Save your PIQ dossier in-browser and practice PIQ-aware rapid-fire IO questions."],
-  research: ["SSB Research & Coaching Doctrine", "5-day test architecture, 15 OLQs, Psychologist evaluation criteria & Lesson Plans."],
-  callup: ["SSC (Tech)-68 • SCN Jalandhar Dossier", "Call-up letter reporting schedule, cutoffs, Appendices A–N & kit checklist."],
+  research: ["SSB Research & Doctrine", "5-day test architecture & 15 Officer-Like Qualities (OLQs) assessment criteria."],
+  callup: ["Call-Up Letter & Joining Dossier", "Import your SSB call-up letter (PDF / photo / text) with AI to auto-generate orders & checklist."],
 };
 
 function playCue(freq = 880, durationMs = 180, type = "sine") {
@@ -105,21 +107,22 @@ async function fetchJSON(url) {
 async function init() {
   setupNavigation();
   setupDropzone();
+  setupCallupDropzone();
   try {
-    const [tat, ppdt, wat, srt, oir, lesson_plan, doctrine] = await Promise.all([
+    const [tat, ppdt, wat, srt, oir, doctrine] = await Promise.all([
       fetchJSON("/materials/tat_manifest.json"),
       fetchJSON("/materials/ppdt_manifest.json"),
       fetchJSON("/materials/wat_decks.json"),
       fetchJSON("/materials/srt_decks.json"),
       fetchJSON("/materials/oir_sets.json"),
-      fetchJSON("/materials/lesson_plan.json"),
       fetchJSON("/materials/ssb_doctrine.json"),
     ]);
-    state.materials = { tat, ppdt, wat, srt, oir, lesson_plan, doctrine };
+    state.materials = { tat, ppdt, wat, srt, oir, doctrine };
     state.ebookMap = Object.fromEntries((wat.ebook_samples || []).map((e) => [String(e.word).toUpperCase(), e.examples_raw]));
     state.config = SSBStorage.loadConfig();
     state.piq = SSBStorage.getPIQ();
     state.checklist = SSBStorage.getChecklist();
+    state.callup = SSBStorage.getCallup();
     await refreshProgress();
     const initialTab = (window.location.hash || "").replace(/^#/, "");
     if (initialTab && TAB_META[initialTab]) {
@@ -1284,12 +1287,12 @@ function renderPIQ(el) {
             <div><label class="field-label">Home Town &amp; State</label><input class="input" id="piq_home_town" value="${esc(piq.home_town)}" /></div>
             <div><label class="field-label">10th %</label><input class="input" id="piq_education_10th_pct" value="${esc(piq.education_10th_pct)}" /></div>
             <div><label class="field-label">12th %</label><input class="input" id="piq_education_12th_pct" value="${esc(piq.education_12th_pct)}" /></div>
-            <div><label class="field-label">Engineering Stream</label><input class="input" id="piq_grad_stream" value="${esc(piq.grad_stream)}" /></div>
+            <div><label class="field-label">Degree / Stream</label><input class="input" id="piq_grad_stream" placeholder="e.g. B.Tech CSE / B.Sc / B.Com" value="${esc(piq.grad_stream)}" /></div>
             <div><label class="field-label">Cumulative % / CGPA</label><input class="input" id="piq_grad_pct" value="${esc(piq.grad_pct)}" /></div>
           </div>
           <div><label class="field-label">Hobbies &amp; Sports</label><input class="input" id="piq_hobbies" value="${esc(piq.hobbies)}" /></div>
           <div><label class="field-label">Positions of Responsibility</label><input class="input" id="piq_positions_of_responsibility" value="${esc(piq.positions_of_responsibility)}" /></div>
-          <div><label class="field-label">Why Indian Army (SSC Tech)?</label><textarea class="input" rows="2" id="piq_why_armed_forces">${esc(piq.why_armed_forces)}</textarea></div>
+          <div><label class="field-label">Why Armed Forces?</label><textarea class="input" rows="2" id="piq_why_armed_forces">${esc(piq.why_armed_forces)}</textarea></div>
           <div class="grid-2">
             <div><label class="field-label">Strengths</label><input class="input" id="piq_strengths" value="${esc(piq.strengths)}" /></div>
             <div><label class="field-label">Workable Weaknesses</label><input class="input" id="piq_weaknesses" value="${esc(piq.weaknesses)}" /></div>
@@ -1297,7 +1300,7 @@ function renderPIQ(el) {
         </div>
       </div>
       <div class="card">
-        <div class="card-header"><h3 class="card-title">IO Rapid-Fire &amp; SSC(Tech)-68 Bank</h3><span class="badge warn">PIQ-Aware</span></div>
+        <div class="card-header"><h3 class="card-title">IO Rapid-Fire Question Bank</h3><span class="badge warn">PIQ-Aware</span></div>
         ${renderCoverageBanner({
           title: "IO Question Coverage",
           unseen: unseenPI.length,
@@ -1345,29 +1348,261 @@ function openPISubmit(idx, question) {
 
 // ---------- 10. RESEARCH & 11. CALLUP ----------
 function renderResearch(el) {
-  const doc = state.materials?.doctrine || {}, lessons = state.materials?.lesson_plan || [];
+  const doc = state.materials?.doctrine || {};
   el.innerHTML = `
     <div class="stack">
       <div class="card"><div class="card-header"><h3 class="card-title">5-Day SSB Assessment Architecture</h3><span class="badge info">Manasa • Vacha • Karmana</span></div><div class="grid-3">${(doc.schedule_5_days || []).map((d) => `<div class="card" style="background:var(--bg-elev);"><div class="badge warn" style="margin-bottom:6px;">${esc(d.day)}</div><div style="font-weight:700;margin-bottom:8px;">${esc(d.title)}</div><ul style="margin:0;padding-left:18px;font-size:12.5px;color:#cbd5e1;">${d.events.map((ev) => `<li style="margin-bottom:5px;">${esc(ev)}</li>`).join("")}</ul></div>`).join("")}</div></div>
       <div class="card"><div class="card-header"><h3 class="card-title">15 Officer-Like Qualities</h3></div><div class="grid-3">${(doc.olqs || []).map((o) => `<div class="oir-q-card" style="margin:0;"><div class="flex-row" style="justify-content:space-between;"><strong>${esc(o.code)} — ${esc(o.name)}</strong><span class="badge">${esc(o.factor.split(":")[0])}</span></div><p class="muted small" style="margin:6px 0 0;">${esc(o.desc)}</p></div>`).join("")}</div></div>
-      <div class="card"><div class="card-header"><h3 class="card-title">Coaching Lesson Plans</h3></div><div class="flex-row" style="margin-bottom:12px;">${lessons.map((l, idx) => `<button class="btn btn-ghost btn-sm" onclick="showLesson(${idx})">${esc(l.title)}</button>`).join("")}</div><pre class="lesson-pre" id="lessonViewer">${esc(lessons[0]?.content || "")}</pre></div>
     </div>`;
 }
-function showLesson(idx) { const v = document.getElementById("lessonViewer"); if (v && state.materials?.lesson_plan?.[idx]) v.textContent = state.materials.lesson_plan[idx].content; }
+
+const GENERIC_SSB_CHECKLIST = [
+  { id: "gen_callup", category: "Call Letter", item: "Printed SSB Call-Up Letter & Admit Card (2 copies)" },
+  { id: "gen_id", category: "Identity", item: "Original Aadhaar Card / Passport / Driving Licence + 2 photocopies" },
+  { id: "gen_edu", category: "Education", item: "Original 10th, 12th, Graduation Marksheets & Degree/Bonafide + 2 self-attested sets" },
+  { id: "gen_photos", category: "Photos", item: "25+ recent passport-size colour photos (light background)" },
+  { id: "gen_forms", category: "Certificates", item: "Risk Certificate, Self-Declaration & TA/Indemnity Forms from call letter" },
+  { id: "gen_kit", category: "Kit & Attire", item: "Formal dress (shirt, trousers, tie/blazer, black shoes) + 2 sets White PT dress & white sports shoes" },
+];
 
 function renderCallup(el) {
-  const cu = state.materials?.doctrine?.ssc_tech_68_callup || {}, items = cu.checklist || [];
+  const cu = state.callup;
+  const hasKey = Boolean((state.config?.gemini_api_key || "").trim());
+  if (!cu) {
+    const doneGen = GENERIC_SSB_CHECKLIST.filter((i) => state.checklist[i.id]?.checked).length;
+    el.innerHTML = `
+      <div class="stack">
+        <div class="card" style="background:linear-gradient(180deg, rgba(22,31,43,0.92), rgba(14,20,28,0.95));border-color:rgba(212,166,74,0.35);">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Personal Call-Up Letter Dossier</h3>
+              <p class="muted small" style="margin:4px 0 0;">Works for any SSB entry (CDS, AFCAT, NDA, SSC Tech, TES, TGC, JAG, NCC). Upload your call-up PDF or photos and AI extracts your Board, Reporting Time, Orders, Cut-offs &amp; Personal Checklist.</p>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-primary" onclick="openCallupModal()">📄 Upload Call-Up Letter (AI)</button>
+              ${!hasKey ? `<button class="btn btn-ghost btn-sm" onclick="openSettingsModal()">⚙ Add Gemini Key</button>` : ""}
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="oir-q-card" style="margin:0;"><strong>1. Upload PDF / Photos</strong><p class="muted small" style="margin:6px 0 0;">Upload your official Call-Up Letter PDF, screenshots, or paste text inside the AI extractor modal.</p></div>
+            <div class="oir-q-card" style="margin:0;"><strong>2. Auto-Extract Details</strong><p class="muted small" style="margin:6px 0 0;">Extracts Selection Board, reporting schedule, DigiLocker/document rules, and optionally updates Candidate Settings.</p></div>
+            <div class="oir-q-card" style="margin:0;"><strong>3. Interactive Checklist</strong><p class="muted small" style="margin:6px 0 0;">Builds a tailored document &amp; kit checklist saved privately inside your browser.</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div><h3 class="card-title">Standard Universal SSB Checklist</h3><p class="muted small" style="margin:2px 0 0;">General baseline items across all SSB centres until you import your specific call-up letter.</p></div>
+            <span class="badge ${doneGen === GENERIC_SSB_CHECKLIST.length ? "good" : "warn"}">${doneGen} / ${GENERIC_SSB_CHECKLIST.length} Ready</span>
+          </div>
+          <div class="grid-2">${GENERIC_SSB_CHECKLIST.map((it) => { const c = !!state.checklist[it.id]?.checked; return `<label class="chk-item ${c ? "done" : ""}"><input type="checkbox" ${c ? "checked" : ""} onchange="toggleChecklist('${esc(it.id)}', this.checked)" /><div><div class="badge" style="margin-bottom:4px;">${esc(it.category)}</div><div style="font-size:13px;">${esc(it.item)}</div></div></label>`; }).join("")}</div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const items = Array.isArray(cu.checklist) && cu.checklist.length ? cu.checklist : GENERIC_SSB_CHECKLIST;
   const doneCount = items.filter((i) => state.checklist[i.id]?.checked).length;
+  const orders = Array.isArray(cu.key_orders) ? cu.key_orders : [];
+  const cutoffs = Array.isArray(cu.cutoffs) ? cu.cutoffs : [];
+
   el.innerHTML = `
     <div class="stack">
-      <div class="grid-2">
-        <div class="card"><div class="card-header"><h3 class="card-title">SCN Jalandhar — Key Orders</h3><span class="badge warn">${esc(cu.entry)}</span></div><ul style="margin:0;padding-left:18px;line-height:1.8;color:#d6e0eb;"><li><strong>Venue:</strong> ${esc(cu.centre)}</li><li><strong>Reporting:</strong> ${esc(cu.reporting_time)}</li><li><strong>DigiLocker Rule:</strong> Original hard-copy certificates required unless university does not issue hard copies.</li><li><strong>Tattoo Policy:</strong> Only inner forearm / dorsal hand allowed with Exhibit I/II/III.</li></ul></div>
-        <div class="card"><div class="card-header"><h3 class="card-title">Stream-Wise Cut-Off %</h3><span class="badge info">No Rounding Off</span></div><table class="tbl"><thead><tr><th>Stream</th><th>Cut Off %</th></tr></thead><tbody>${Object.entries(cu.cutoffs || {}).map(([k, v]) => `<tr><td>${esc(k)}</td><td><strong>${esc(v)}</strong></td></tr>`).join("")}</tbody></table></div>
+      <div class="card" style="padding:14px 16px;">
+        <div class="flex-row" style="justify-content:space-between;">
+          <div class="flex-row">
+            <span class="badge good">IMPORTED CALL LETTER</span>
+            <strong>${esc(cu.entry || "SSB Entry")}</strong>
+            ${cu.centre ? `<span class="muted small">• ${esc(cu.centre)}</span>` : ""}
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-primary btn-sm" onclick="openCallupModal()">↻ Re-upload / Update</button>
+            <button class="btn btn-ghost btn-sm" onclick="clearImportedCallup()">🗑 Clear Call Letter</button>
+          </div>
+        </div>
       </div>
-      <div class="card"><div class="card-header"><h3 class="card-title">Document &amp; Kit Checklist</h3><span class="badge ${doneCount === items.length ? "good" : "warn"}">${doneCount} / ${items.length} Ready</span></div><div class="grid-2">${items.map((it) => { const c = !!state.checklist[it.id]?.checked; return `<label class="chk-item ${c ? "done" : ""}"><input type="checkbox" ${c ? "checked" : ""} onchange="toggleChecklist('${esc(it.id)}', this.checked)" /><div><div class="badge" style="margin-bottom:4px;">${esc(it.category)}</div><div style="font-size:13px;">${esc(it.item)}</div></div></label>`; }).join("")}</div></div>
+      <div class="${cutoffs.length ? "grid-2" : "stack"}">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">${esc(cu.centre || "Selection Board")} — Reporting &amp; Orders</h3>${cu.entry ? `<span class="badge warn">${esc(cu.entry)}</span>` : ""}</div>
+          <ul style="margin:0;padding-left:18px;line-height:1.8;color:#d6e0eb;">
+            ${cu.centre ? `<li><strong>Venue / Board:</strong> ${esc(cu.centre)}</li>` : ""}
+            ${cu.reporting_time ? `<li><strong>Reporting:</strong> ${esc(cu.reporting_time)}</li>` : ""}
+            ${cu.batch_or_roll ? `<li><strong>Batch / Roll / Course:</strong> ${esc(cu.batch_or_roll)}</li>` : ""}
+            ${orders.map((o) => `<li>${esc(o)}</li>`).join("")}
+          </ul>
+        </div>
+        ${cutoffs.length ? `
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Extracted Cut-Offs / Eligibility</h3><span class="badge info">From Letter</span></div>
+            <table class="tbl"><thead><tr><th>Stream / Branch</th><th>Cut Off / Criteria</th></tr></thead><tbody>${cutoffs.map((c) => `<tr><td>${esc(c.stream)}</td><td><strong>${esc(c.cutoff)}</strong></td></tr>`).join("")}</tbody></table>
+          </div>` : ""}
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Document &amp; Kit Checklist</h3><span class="badge ${doneCount === items.length ? "good" : "warn"}">${doneCount} / ${items.length} Ready</span></div>
+        <div class="grid-2">${items.map((it) => { const c = !!state.checklist[it.id]?.checked; return `<label class="chk-item ${c ? "done" : ""}"><input type="checkbox" ${c ? "checked" : ""} onchange="toggleChecklist('${esc(it.id)}', this.checked)" /><div><div class="badge" style="margin-bottom:4px;">${esc(it.category || "Document")}</div><div style="font-size:13px;">${esc(it.item)}</div></div></label>`; }).join("")}</div>
+      </div>
     </div>`;
 }
 function toggleChecklist(id, checked) { state.checklist = SSBStorage.setChecklistItem(id, checked); renderCurrentView(); }
+
+function clearImportedCallup() {
+  if (!confirm("Clear your imported call-up letter dossier from this browser?")) return;
+  SSBStorage.clearCallup();
+  state.callup = null;
+  renderCurrentView();
+}
+
+let activeCallupAbortCtrl = null;
+function cancelActiveCallupParse() {
+  if (activeCallupAbortCtrl) {
+    const t = document.getElementById("callupLoadingText");
+    if (t) t.textContent = "Stopping Gemini AI...";
+    activeCallupAbortCtrl.abort();
+  }
+}
+
+function setupCallupDropzone() {
+  const dz = document.getElementById("callupDropzone"), inp = document.getElementById("callupFileInput");
+  if (!dz || !inp) return;
+  dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer.files?.length) handleCallupFiles(e.dataTransfer.files); });
+  inp.addEventListener("change", (e) => { if (e.target.files?.length) handleCallupFiles(e.target.files); inp.value = ""; });
+}
+
+async function handleCallupFiles(fileList) {
+  if (state.busy.callup) return;
+  for (const file of fileList) {
+    const dataUrl = await new Promise((resolve) => {
+      const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file);
+    });
+    const [hdr, b64] = String(dataUrl).split(",");
+    const mime = (hdr.match(/data:(.*?);/) || [])[1] || file.type || "application/pdf";
+    state.callupFiles.push({ name: file.name, mime_type: mime, base64: b64, sizeKb: Math.max(1, Math.round(file.size / 1024)) });
+  }
+  renderCallupFileList();
+}
+
+function removeCallupFile(idx) {
+  if (state.busy.callup) return;
+  state.callupFiles.splice(idx, 1);
+  renderCallupFileList();
+}
+
+function renderCallupFileList() {
+  const list = document.getElementById("callupFileList");
+  if (!list) return;
+  list.innerHTML = state.callupFiles.map((f, idx) => `
+    <div class="oir-q-card flex-row" style="margin:0;justify-content:space-between;padding:8px 10px;">
+      <span class="small"><strong>${esc(f.name)}</strong> <span class="muted">(${esc(f.mime_type)} • ${f.sizeKb} KB)</span></span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="removeCallupFile(${idx})">✕</button>
+    </div>`).join("");
+}
+
+function openCallupModal() {
+  state.callupFiles = [];
+  renderCallupFileList();
+  const txt = document.getElementById("callupTextInput");
+  const errBar = document.getElementById("callupErrorBar");
+  const loadBar = document.getElementById("callupLoadingBar");
+  if (txt) txt.value = "";
+  if (errBar) { errBar.classList.add("hidden"); errBar.innerHTML = ""; }
+  if (loadBar) loadBar.classList.add("hidden");
+  document.getElementById("callupModal").classList.remove("hidden");
+}
+
+function closeCallupModal() {
+  if (state.busy.callup) return;
+  document.getElementById("callupModal").classList.add("hidden");
+}
+
+async function parseCallupLetterWithAI() {
+  if (state.busy.callup) return;
+  const errBar = document.getElementById("callupErrorBar");
+  const loadBar = document.getElementById("callupLoadingBar");
+  const btn = document.getElementById("btnParseCallup");
+  if (errBar) { errBar.classList.add("hidden"); errBar.innerHTML = ""; }
+
+  const hasKey = Boolean((state.config?.gemini_api_key || "").trim());
+  const pasted = (document.getElementById("callupTextInput")?.value || "").trim();
+  if (!hasKey) {
+    if (errBar) {
+      errBar.classList.remove("hidden");
+      errBar.innerHTML = `Add your Gemini API key first so AI can read your call-up letter PDF/photos.
+        <div class="flex-row" style="margin-top:8px;"><button class="btn btn-primary btn-sm" onclick="openSettingsModal()">⚙ Add Gemini Key</button></div>`;
+    }
+    return;
+  }
+  if (!state.callupFiles.length && !pasted) {
+    if (errBar) {
+      errBar.classList.remove("hidden");
+      errBar.textContent = "Please upload your Call-Up Letter PDF/image or paste text first.";
+    }
+    return;
+  }
+
+  state.busy.callup = true;
+  setModalBusy("callupModal", true);
+  activeCallupAbortCtrl = new AbortController();
+  if (btn) btn.textContent = "⏳ Extracting Call-Up Letter...";
+  if (loadBar) loadBar.classList.remove("hidden");
+  const ticker = createEvalTicker("callupLoading", {
+    title: "Parsing Call-Up Letter with Gemini AI",
+    detail: "Reading entry, reporting schedule, orders & document checklist",
+    maxSec: state.callupFiles.length ? 75 : 45,
+  }, true);
+
+  try {
+    const res = await SSBEvaluator.extractCallupWithGemini({
+      files: state.callupFiles,
+      pasted_text: pasted,
+      signal: activeCallupAbortCtrl.signal,
+      onStatus: (msg) => ticker.setMessage(msg),
+    });
+    if (res.userAborted) {
+      if (errBar) {
+        errBar.classList.remove("hidden");
+        errBar.textContent = "Call-up letter extraction stopped.";
+      }
+      return;
+    }
+    if (!res.parsed) {
+      throw new Error(res.error || "Failed to parse call-up letter.");
+    }
+    const cleanChecklist = (res.parsed.checklist || []).map((it, idx) => ({
+      id: it.id || `cu_${Date.now()}_${idx}`,
+      category: it.category || "Document",
+      item: it.item || String(it),
+    }));
+    const saved = SSBStorage.saveCallup({ ...res.parsed, checklist: cleanChecklist });
+    state.callup = saved;
+
+    const syncProfile = document.getElementById("callupSyncProfile")?.checked;
+    if (syncProfile && (saved.entry || saved.centre)) {
+      const cfgPatch = {};
+      if (saved.entry) cfgPatch.entry = saved.entry;
+      if (saved.centre) cfgPatch.board = saved.centre;
+      state.config = SSBStorage.saveConfig(cfgPatch);
+      updateHeaderStats();
+    }
+
+    state.busy.callup = false;
+    setModalBusy("callupModal", false);
+    closeCallupModal();
+    renderCurrentView();
+  } catch (err) {
+    if (errBar) {
+      errBar.classList.remove("hidden");
+      errBar.innerHTML = `⚠ ${esc(err.message)} <div class="flex-row" style="margin-top:8px;"><button class="btn btn-ghost btn-sm" onclick="openSettingsModal()">⚙ Change Model / API Key</button></div>`;
+    }
+  } finally {
+    ticker.stop();
+    activeCallupAbortCtrl = null;
+    state.busy.callup = false;
+    setModalBusy("callupModal", false);
+    if (loadBar) loadBar.classList.add("hidden");
+    if (btn) btn.textContent = "✦ Extract Dossier & Checklist with Gemini AI";
+  }
+}
 
 // ---------- Paper Submission + Browser OCR / Gemini Multimodal ----------
 function setupDropzone() {
@@ -1940,8 +2175,8 @@ async function downloadMarkdownReport(attemptId) {
 function openSettingsModal() {
   const c = state.config || {};
   document.getElementById("cfgName").value = c.candidate_name || "";
-  document.getElementById("cfgEntry").value = c.entry || "SSC (Tech)-68 (Apr 2027)";
-  document.getElementById("cfgBoard").value = c.board || "Selection Centre North, Jalandhar";
+  document.getElementById("cfgEntry").value = c.entry || "";
+  document.getElementById("cfgBoard").value = c.board || "";
   document.getElementById("cfgGeminiKey").value = c.gemini_api_key || "";
   const mdl = c.gemini_model || "gemini-3.8-flash";
   const sel = document.getElementById("cfgGeminiModel");
@@ -2045,6 +2280,8 @@ async function restoreBackupJSON(inp) {
     await SSBStorage.importAllBackup(txt);
     state.piq = SSBStorage.getPIQ();
     state.checklist = SSBStorage.getChecklist();
+    state.callup = SSBStorage.getCallup();
+    state.config = SSBStorage.loadConfig();
     await refreshProgress();
     const initialTab = (window.location.hash || "").replace(/^#/, "");
     if (initialTab && TAB_META[initialTab]) {

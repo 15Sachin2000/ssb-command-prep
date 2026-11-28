@@ -9,6 +9,7 @@ const SSBStorage = (() => {
   const LS_CONFIG = "ssb_prep_config_v1";
   const LS_PIQ = "ssb_prep_piq_v1";
   const LS_CHECKLIST = "ssb_prep_checklist_v1";
+  const LS_CALLUP = "ssb_prep_callup_v1";
 
   const OLQ_CODES = [
     "EI", "RA", "OA", "PE",
@@ -52,20 +53,30 @@ const SSBStorage = (() => {
         if (!cfg.gemini_model || /^gemini-(1|2)\./i.test(cfg.gemini_model)) {
           cfg.gemini_model = cfg.gemini_model === "gemini-2.5-pro" ? "gemini-3.1-pro-preview" : "gemini-3.8-flash";
         }
+        // Clean legacy hardcoded defaults from earlier versions unless user explicitly customized them
+        if (!cfg.custom_profile_saved) {
+          if (cfg.entry === "SSC (Tech)-68 (Apr 2027)") cfg.entry = "";
+          if (cfg.board === "Selection Centre North, Jalandhar") cfg.board = "";
+        }
         return cfg;
       }
     } catch (_) {}
     return {
       candidate_name: "Candidate",
-      entry: "SSC (Tech)-68 (Apr 2027)",
-      board: "Selection Centre North, Jalandhar",
+      entry: "",
+      board: "",
       gemini_api_key: "",
       gemini_model: "gemini-3.8-flash",
     };
   }
 
   function saveConfig(cfg) {
-    const merged = { ...loadConfig(), ...cfg };
+    const hasProfileEdit = "entry" in (cfg || {}) || "board" in (cfg || {});
+    const merged = {
+      ...loadConfig(),
+      ...cfg,
+      ...(hasProfileEdit ? { custom_profile_saved: true } : {}),
+    };
     localStorage.setItem(LS_CONFIG, JSON.stringify(merged));
     return merged;
   }
@@ -77,7 +88,7 @@ const SSBStorage = (() => {
     } catch (_) {}
     return {
       full_name: "", father_name: "", mother_name: "", dob: "", home_town: "",
-      education_10th_pct: "", education_12th_pct: "", grad_stream: "Computer Science / Engineering",
+      education_10th_pct: "", education_12th_pct: "", grad_stream: "",
       grad_pct: "", hobbies: "", sports: "", extracurricular: "",
       positions_of_responsibility: "", ncc_experience: "No", previous_attempts: "0",
       why_armed_forces: "", strengths: "", weaknesses: "",
@@ -95,6 +106,25 @@ const SSBStorage = (() => {
       if (raw) return JSON.parse(raw);
     } catch (_) {}
     return {};
+  }
+
+  function getCallup() {
+    try {
+      const raw = localStorage.getItem(LS_CALLUP);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return null;
+  }
+
+  function saveCallup(data) {
+    const record = { ...data, updated_at: new Date().toISOString() };
+    localStorage.setItem(LS_CALLUP, JSON.stringify(record));
+    return record;
+  }
+
+  function clearCallup() {
+    localStorage.removeItem(LS_CALLUP);
+    return null;
   }
 
   function setChecklistItem(itemId, checked, notes = "") {
@@ -349,17 +379,19 @@ const SSBStorage = (() => {
     if (piq.grad_stream || piq.hobbies) {
       lines.push("", "## PIQ Snapshot", `- Stream: ${piq.grad_stream} (${piq.grad_pct}) | Hobbies: ${piq.hobbies} | Weaknesses: ${piq.weaknesses}`);
     }
-    lines.push("", "---", "Based on this progress report, analyze my weakest OLQs, spot Manasa-Vacha-Karmana gaps, and give me a targeted training plan for my upcoming SSC (Tech)-68 SSB.");
+    const targetDesc = cfg.entry ? `upcoming ${cfg.entry} SSB` : "upcoming SSB";
+    lines.push("", "---", `Based on this progress report, analyze my weakest OLQs, spot Manasa-Vacha-Karmana gaps, and give me a targeted training plan for my ${targetDesc}.`);
     return lines.join("\n");
   }
 
   async function exportAllBackup() {
-    const attempts = await listAttempts(1000);
+    const attempts = await listAttempts(0);
     return JSON.stringify({
       exported_at: new Date().toISOString(),
       config: { ...loadConfig(), gemini_api_key: "" }, // do not leak secret key in shared JSON backups
       piq: getPIQ(),
       checklist: getChecklist(),
+      callup: getCallup(),
       attempts,
     }, null, 2);
   }
@@ -368,6 +400,7 @@ const SSBStorage = (() => {
     const parsed = JSON.parse(jsonStr);
     if (parsed.piq) savePIQ(parsed.piq);
     if (parsed.checklist) localStorage.setItem(LS_CHECKLIST, JSON.stringify(parsed.checklist));
+    if (parsed.callup) saveCallup(parsed.callup);
     if (parsed.config) {
       const cur = loadConfig();
       saveConfig({ ...parsed.config, gemini_api_key: cur.gemini_api_key });
@@ -596,6 +629,9 @@ const SSBStorage = (() => {
     savePIQ,
     getChecklist,
     setChecklistItem,
+    getCallup,
+    saveCallup,
+    clearCallup,
     saveAttempt,
     updateAttempt,
     getAttempt,

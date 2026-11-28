@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSB Command Prep — Real-Time Simulator &amp; AI Assessor</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d4a64a'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%230c1014'>★</text></svg>" />
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 </head>
 <body>
@@ -15,7 +15,7 @@
         <div class="brand-crest">★</div>
         <div>
           <div class="brand-title">SSB COMMAND PREP</div>
-          <div class="brand-sub">SSC (Tech)-68 • Private Cloud Edition</div>
+          <div class="brand-sub">Private Cloud Edition • All SSB Entries</div>
         </div>
       </div>
 
@@ -33,8 +33,8 @@
         <button class="nav-item" data-tab="gto"><span class="nav-icon">▲</span><span>GPE, GD &amp; Lecturette</span></button>
         <button class="nav-item" data-tab="piq"><span class="nav-icon">✦</span><span>PIQ &amp; Personal Interview</span></button>
         <div class="nav-group-label">DOCTRINE &amp; CALL-UP</div>
-        <button class="nav-item" data-tab="research"><span class="nav-icon">▤</span><span>SSB Research &amp; Lesson Plans</span></button>
-        <button class="nav-item" data-tab="callup"><span class="nav-icon">✓</span><span>SSC(T)-68 Jalandhar Dossier</span></button>
+        <button class="nav-item" data-tab="research"><span class="nav-icon">▤</span><span>SSB Research &amp; Doctrine</span></button>
+        <button class="nav-item" data-tab="callup"><span class="nav-icon">✓</span><span>Call-Up Letter Dossier</span></button>
       </nav>
 
       <div class="sidebar-footer">
@@ -206,8 +206,8 @@
             <input class="input" id="cfgName" placeholder="Your Name" />
           </div>
           <div class="grid-2">
-            <div><label class="field-label">Entry / Course</label><input class="input" id="cfgEntry" /></div>
-            <div><label class="field-label">Selection Board</label><input class="input" id="cfgBoard" /></div>
+            <div><label class="field-label">Entry / Course</label><input class="input" id="cfgEntry" placeholder="e.g. CDS / AFCAT / NDA / SSC (Tech)" /></div>
+            <div><label class="field-label">Selection Board</label><input class="input" id="cfgBoard" placeholder="e.g. 17 SSB Bangalore / SCN / SCE" /></div>
           </div>
           <hr class="sep" />
           <div>
@@ -247,8 +247,72 @@
     </div>
   </div>
 
-  <script src="/storage.js?v=10"></script>
-  <script src="/evaluator_local.js?v=10"></script>
-  <script src="/app.js?v=10"></script>
+  <!-- Call-Up Letter AI Upload & Extractor Modal -->
+  <div class="modal-backdrop hidden" id="callupModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2>Import SSB Call-Up Letter with AI</h2>
+          <p class="muted">Upload your PDF, screenshot/photos, or paste call-up instructions. Parsed directly in-browser via your Gemini API key.</p>
+        </div>
+        <button class="btn-icon" onclick="closeCallupModal()" title="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div>
+            <label class="field-label">1. Upload Call-Up Letter PDF or Photos</label>
+            <div class="dropzone" id="callupDropzone">
+              <input type="file" id="callupFileInput" multiple accept="application/pdf,image/*" hidden />
+              <div class="dropzone-inner" onclick="document.getElementById('callupFileInput').click()">
+                <div class="dz-icon">📄</div>
+                <div><strong>Click to upload PDF or screenshots</strong> or drag &amp; drop</div>
+                <div class="muted small">Supports multi-page PDF call letters or JPG/PNG screenshots</div>
+              </div>
+            </div>
+            <div id="callupFileList" class="stack" style="gap:6px;margin-top:10px;"></div>
+            <label class="flex-row small" style="margin-top:12px;">
+              <input type="checkbox" id="callupSyncProfile" checked />
+              <span>Auto-update Entry / Course &amp; Selection Board in Settings</span>
+            </label>
+          </div>
+          <div>
+            <label class="field-label">2. Or Paste Call-Up Letter Text (Optional)</label>
+            <textarea id="callupTextInput" class="textarea tall" placeholder="Paste relevant reporting orders, documents list, cutoff percentages, or joining instructions from your call letter (optional if PDF/photos uploaded)..."></textarea>
+            <div id="callupLoadingBar" class="loading-banner loading-panel hidden" style="margin-top:12px;">
+              <div class="loading-top-row">
+                <div class="loading-title-wrap">
+                  <div class="spinner"></div>
+                  <div class="loading-text-col">
+                    <div class="loading-headline" id="callupLoadingText">Parsing Call-Up Letter...</div>
+                    <div class="loading-subtext" id="callupLoadingSub">Auto-failover &amp; request timeout enabled</div>
+                  </div>
+                </div>
+                <div class="loading-actions-wrap">
+                  <span class="loading-timer-pill" id="callupLoadingTimer">00:00</span>
+                  <button type="button" class="btn btn-stop-ai btn-sm" id="btnCancelCallupParse" data-keep-enabled="true" onclick="cancelActiveCallupParse()">✕ Stop AI</button>
+                </div>
+              </div>
+              <div class="loading-progress-track">
+                <div class="loading-progress-fill" id="callupLoadingProgress"></div>
+              </div>
+            </div>
+            <div id="callupErrorBar" class="badge bad hidden" style="margin-top:10px;padding:10px 12px;border-radius:9px;display:block;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer-split">
+        <div class="modal-footer-group">
+          <button class="btn btn-ghost" onclick="closeCallupModal()">Cancel</button>
+        </div>
+        <div class="modal-footer-group">
+          <button class="btn btn-primary" id="btnParseCallup" onclick="parseCallupLetterWithAI()">✦ Extract Dossier &amp; Checklist with Gemini AI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/storage.js?v=11"></script>
+  <script src="/evaluator_local.js?v=11"></script>
+  <script src="/app.js?v=11"></script>
 </body>
 </html>

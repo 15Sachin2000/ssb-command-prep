@@ -172,8 +172,7 @@ const SSBEvaluator = (() => {
     return { mime_type: mime, data: b64 };
   }
 
-  async function callGeminiMultimodal({ test_type, prompt_payload, submitted_text, uploaded_images, planned_sec, actual_sec, api_key, model, onStatus = null, signal = null }) {
-    const hasImages = Boolean((uploaded_images || []).length || prompt_payload.slide_images?.length || prompt_payload.image_path);
+  async function runGeminiJsonWithFailover({ parts, api_key, model, hasImages = false, taskLabel = "Evaluating with Gemini AI", onStatus = null, signal = null }) {
     const PER_MODEL_TIMEOUT_MS = hasImages ? 75000 : 45000;
     const DISCOVER_TIMEOUT_MS = 8000;
     const TOTAL_BUDGET_MS = 120000;
@@ -185,78 +184,13 @@ const SSBEvaluator = (() => {
       } catch (_) {}
     };
 
-    const parts = [];
-    const stimPaths = prompt_payload.slide_images?.length
-      ? prompt_payload.slide_images.slice(0, 11)
-      : prompt_payload.image_path
-      ? [prompt_payload.image_path]
-      : [];
-
-    for (let i = 0; i < stimPaths.length; i++) {
-      if (signal?.aborted) return { parsed: null, error: "Evaluation stopped by user.", userAborted: true };
-      const rel = String(stimPaths[i] || "").replace(/^\/+/, "");
-      if (!rel) continue;
-      const url = rel.startsWith("materials/") ? `/${rel}` : `/materials/${rel}`;
-      try {
-        const img = await fetchAssetBase64(url, signal);
-        if (img && img.data) {
-          parts.push({ text: `STIMULUS PICTURE #${i + 1} SHOWN TO CANDIDATE:` });
-          parts.push({ inline_data: img });
-        }
-      } catch (err) {
-        if (err?.userAborted) return { parsed: null, error: err.message, userAborted: true };
-      }
-    }
-
-    for (const img of (uploaded_images || []).slice(0, 6)) {
-      if (!img?.base64) continue;
-      parts.push({ text: `CANDIDATE HANDWRITTEN PAPER SHEET (${img.name || "sheet"}):` });
-      parts.push({ inline_data: { mime_type: img.mime_type || "image/jpeg", data: img.base64 } });
-    }
-
-    const piq = SSBStorage.getPIQ();
-    const systemPrompt = `You are a Senior DIPR-trained Indian Armed Forces SSB Psychologist / GTO / Interviewing Officer evaluating a candidate for SSC (Tech)-68 (Selection Centre North, Jalandhar).
-Test Type: ${test_type}
-Planned Time: ${planned_sec}s | Actual Time Used: ${actual_sec}s
-Candidate PIQ Context (check Manasa-Vacha-Karmana consistency against this): ${JSON.stringify(piq).slice(0, 1500)}
-Test Prompt Payload: ${JSON.stringify(prompt_payload).slice(0, 7000)}
-Candidate Typed / OCR-Extracted Answer Text:
-"""
-${(submitted_text || "").slice(0, 15000)}
-"""
-
-Evaluate strictly on the 15 Officer-Like Qualities (OLQs):
-Factor I: EI, RA, OA, PE
-Factor II: SA, CO, SR
-Factor III: IN, SC, SD, IG, LI
-Factor IV: DE, CU, ST
-
-Verify:
-- For TAT/PPDT: Does the story genuinely fit the attached stimulus picture(s)? Is there a realistic Hero, Past-Present-Future structure, and non-cliché action?
-- For WAT/SRT: Check every item for blanks, negative/preachy tone, unrealistic reactions, and provide crisp officer-like rewrites.
-- For PI/SDT/GD/GPE: Check honesty, PIQ consistency, structured reasoning, and practical prioritization.
-
-Return ONLY valid JSON matching this schema:
-{
-  "overall_score": <float 1.0 to 10.0>,
-  "verdict": "<short judgment>",
-  "attempted_items": <int>,
-  "olq_scores": {"EI":0,"RA":0,"OA":0,"PE":0,"SA":0,"CO":0,"SR":0,"IN":0,"SC":0,"SD":0,"IG":0,"LI":0,"DE":0,"CU":0,"ST":0},
-  "metrics": {"completion_pct": <float>, "positivity_and_maturity": "<Low/Moderate/High>", "psychological_consistency": "<notes>"},
-  "strengths": ["<point 1>", "<point 2>"],
-  "areas_to_improve": ["<gap 1>", "<gap 2>"],
-  "item_feedback": [{"item":"", "user_response":"", "expected":"", "status":"strong|needs_work|skipped", "note":""}],
-  "next_drill": "<recommendation>"
-}`;
-    parts.push({ text: systemPrompt });
-
     let lastSwitchReason = "";
     async function invokeModel(targetModel, attemptIdx) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(api_key)}`;
       const detail = lastSwitchReason
         ? `Model: ${targetModel} • ${lastSwitchReason}`
         : `Model: ${targetModel} • Auto-failover enabled`;
-      notify(`Evaluating with Gemini AI (Attempt ${attemptIdx}/${MAX_MODEL_ATTEMPTS})`, detail, perModelLimitSec);
+      notify(`${taskLabel} (Attempt ${attemptIdx}/${MAX_MODEL_ATTEMPTS})`, detail, perModelLimitSec);
       try {
         const resp = await fetchWithTimeout(endpoint, {
           method: "POST",
@@ -317,10 +251,10 @@ Return ONLY valid JSON matching this schema:
 
       for (let step = 0; step < candidates.length; step++) {
         if (signal?.aborted) {
-          return { parsed: null, error: "Evaluation stopped by user.", userAborted: true };
+          return { parsed: null, error: "Request stopped by user.", userAborted: true };
         }
         if (attemptCount >= MAX_MODEL_ATTEMPTS || (Date.now() - startedAt) >= TOTAL_BUDGET_MS) {
-          lastErr = lastErr || `Gemini AI failover budget (${Math.round(TOTAL_BUDGET_MS / 1000)}s / ${MAX_MODEL_ATTEMPTS} models) exhausted — falling back to Local SSB Rubric.`;
+          lastErr = lastErr || `Gemini AI failover budget (${Math.round(TOTAL_BUDGET_MS / 1000)}s / ${MAX_MODEL_ATTEMPTS} models) exhausted.`;
           break;
         }
         const m = candidates[step];
@@ -330,24 +264,21 @@ Return ONLY valid JSON matching this schema:
 
         const res = await invokeModel(m, attemptCount);
         if (res.userAborted) {
-          return { parsed: null, error: "Evaluation stopped by user.", userAborted: true };
+          return { parsed: null, error: "Request stopped by user.", userAborted: true };
         }
         if (res.ok) {
-          // Only permanently update saved model if original model had a 404 deprecation
           if (m !== model && lastErr.includes("HTTP 404")) {
             SSBStorage.saveConfig({ gemini_model: m });
           }
           return { parsed: res.parsed, error: null };
         }
         lastErr = res.timedOut
-          ? `Gemini timeout after ${Math.round(PER_MODEL_TIMEOUT_MS / 1000)}s (${m})`
+          ? `Gemini timeout after ${perModelLimitSec}s (${m})`
           : `Gemini HTTP ${res.status || "ERR"} (${m}): ${String(res.errTxt || "").slice(0, 220)}`;
 
         if (res.status === 404) {
           const hint = String(res.errTxt || "").match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
-          if (hint && hint[1] && !tried.has(hint[1])) {
-            candidates.splice(step + 1, 0, hint[1]);
-          }
+          if (hint && hint[1] && !tried.has(hint[1])) candidates.splice(step + 1, 0, hint[1]);
           lastSwitchReason = `${m} returned 404`;
           notify("Switching Gemini model...", `${m} unavailable (404)`, perModelLimitSec);
           continue;
@@ -367,14 +298,137 @@ Return ONLY valid JSON matching this schema:
           } else if (attemptCount < MAX_MODEL_ATTEMPTS) {
             notify("Failing over Gemini model...", `${m} returned ${reason} — trying backup`, perModelLimitSec);
           }
-          continue; // Immediately fail over to distinct model instead of stalling on the overloaded one
+          continue;
         }
-        break; // Auth / bad request error (400/401/403) -> stop immediately
+        break;
       }
       return { parsed: null, error: lastErr || "Gemini AI unavailable." };
     } catch (err) {
       return { parsed: null, error: `Gemini request error: ${err.message}` };
     }
+  }
+
+  async function callGeminiMultimodal({ test_type, prompt_payload, submitted_text, uploaded_images, planned_sec, actual_sec, api_key, model, onStatus = null, signal = null }) {
+    const hasImages = Boolean((uploaded_images || []).length || prompt_payload.slide_images?.length || prompt_payload.image_path);
+    const parts = [];
+    const stimPaths = prompt_payload.slide_images?.length
+      ? prompt_payload.slide_images.slice(0, 11)
+      : prompt_payload.image_path
+      ? [prompt_payload.image_path]
+      : [];
+
+    for (let i = 0; i < stimPaths.length; i++) {
+      if (signal?.aborted) return { parsed: null, error: "Evaluation stopped by user.", userAborted: true };
+      const rel = String(stimPaths[i] || "").replace(/^\/+/, "");
+      if (!rel) continue;
+      const url = rel.startsWith("materials/") ? `/${rel}` : `/materials/${rel}`;
+      try {
+        const img = await fetchAssetBase64(url, signal);
+        if (img && img.data) {
+          parts.push({ text: `STIMULUS PICTURE #${i + 1} SHOWN TO CANDIDATE:` });
+          parts.push({ inline_data: img });
+        }
+      } catch (err) {
+        if (err?.userAborted) return { parsed: null, error: err.message, userAborted: true };
+      }
+    }
+
+    for (const img of (uploaded_images || []).slice(0, 6)) {
+      if (!img?.base64) continue;
+      parts.push({ text: `CANDIDATE HANDWRITTEN PAPER SHEET (${img.name || "sheet"}):` });
+      parts.push({ inline_data: { mime_type: img.mime_type || "image/jpeg", data: img.base64 } });
+    }
+
+    const piq = SSBStorage.getPIQ();
+    const cfg = SSBStorage.loadConfig();
+    const entryLabel = cfg.entry ? `${cfg.entry}${cfg.board ? ` (${cfg.board})` : ""}` : "Indian Armed Forces SSB";
+    const systemPrompt = `You are a Senior DIPR-trained Indian Armed Forces SSB Psychologist / GTO / Interviewing Officer evaluating a candidate for ${entryLabel}.
+Test Type: ${test_type}
+Planned Time: ${planned_sec}s | Actual Time Used: ${actual_sec}s
+Candidate PIQ Context (check Manasa-Vacha-Karmana consistency against this): ${JSON.stringify(piq).slice(0, 1500)}
+Test Prompt Payload: ${JSON.stringify(prompt_payload).slice(0, 7000)}
+Candidate Typed / OCR-Extracted Answer Text:
+"""
+${(submitted_text || "").slice(0, 15000)}
+"""
+
+Evaluate strictly on the 15 Officer-Like Qualities (OLQs):
+Factor I: EI, RA, OA, PE
+Factor II: SA, CO, SR
+Factor III: IN, SC, SD, IG, LI
+Factor IV: DE, CU, ST
+
+Verify:
+- For TAT/PPDT: Does the story genuinely fit the attached stimulus picture(s)? Is there a realistic Hero, Past-Present-Future structure, and non-cliché action?
+- For WAT/SRT: Check every item for blanks, negative/preachy tone, unrealistic reactions, and provide crisp officer-like rewrites.
+- For PI/SDT/GD/GPE: Check honesty, PIQ consistency, structured reasoning, and practical prioritization.
+
+Return ONLY valid JSON matching this schema:
+{
+  "overall_score": <float 1.0 to 10.0>,
+  "verdict": "<short judgment>",
+  "attempted_items": <int>,
+  "olq_scores": {"EI":0,"RA":0,"OA":0,"PE":0,"SA":0,"CO":0,"SR":0,"IN":0,"SC":0,"SD":0,"IG":0,"LI":0,"DE":0,"CU":0,"ST":0},
+  "metrics": {"completion_pct": <float>, "positivity_and_maturity": "<Low/Moderate/High>", "psychological_consistency": "<notes>"},
+  "strengths": ["<point 1>", "<point 2>"],
+  "areas_to_improve": ["<gap 1>", "<gap 2>"],
+  "item_feedback": [{"item":"", "user_response":"", "expected":"", "status":"strong|needs_work|skipped", "note":""}],
+  "next_drill": "<recommendation>"
+}`;
+    parts.push({ text: systemPrompt });
+
+    return runGeminiJsonWithFailover({
+      parts, api_key, model, hasImages, taskLabel: "Evaluating with Gemini AI", onStatus, signal,
+    });
+  }
+
+  /** Extracts structured SSB Call-Up Letter details & document checklist using the user's Gemini API key. */
+  async function extractCallupWithGemini({ files = [], pasted_text = "", onStatus = null, signal = null }) {
+    const cfg = SSBStorage.loadConfig();
+    const apiKey = (cfg.gemini_api_key || "").trim();
+    const model = cfg.gemini_model || "gemini-3.8-flash";
+    if (!apiKey) {
+      return { parsed: null, error: "Add your personal Gemini API key in Settings first to extract call-up letters." };
+    }
+    const parts = [];
+    for (const f of (files || []).slice(0, 8)) {
+      if (!f?.base64) continue;
+      parts.push({ text: `SSB CALL-UP LETTER DOCUMENT FILE (${f.name || "call_letter"}):` });
+      parts.push({ inline_data: { mime_type: f.mime_type || "application/pdf", data: f.base64 } });
+    }
+    if ((pasted_text || "").trim()) {
+      parts.push({ text: `PASTED CALL-UP LETTER TEXT:\n"""\n${pasted_text.trim().slice(0, 25000)}\n"""` });
+    }
+    if (!parts.length) {
+      return { parsed: null, error: "Please upload a PDF/image or paste your call-up letter text first." };
+    }
+
+    parts.push({
+      text: `Extract structured joining details, official orders, cut-offs (if listed), and a practical document/kit checklist from this Services Selection Board (SSB) Call-Up Letter.
+If any detail is not mentioned in the letter, set it to "" or [] rather than guessing.
+Return ONLY valid JSON matching this schema:
+{
+  "entry": "<Entry / Course name & batch, e.g. CDS (IMA) / AFCAT / SSC (Tech)-68 / NDA>",
+  "centre": "<Selection Centre & Board Name + City>",
+  "reporting_time": "<Reporting date, time, railway station / MCO reporting point>",
+  "batch_or_roll": "<Chest/Roll/Batch/Course number if present, else ''>",
+  "key_orders": ["<Important instruction 1 (e.g. DigiLocker / original documents rule)>", "<Important instruction 2 (e.g. tattoo/bond/dress/travel rule)>"],
+  "cutoffs": [{"stream": "<Branch/Wing/Stream if mentioned>", "cutoff": "<Percentage or cutoff>"}],
+  "checklist": [
+    {"id": "cu_1", "category": "Identity|Education|Certificates|Attestation|Kit|Travel", "item": "<Exact required document, certificate, form, or kit item>"}
+  ]
+}`
+    });
+
+    return runGeminiJsonWithFailover({
+      parts,
+      api_key: apiKey,
+      model,
+      hasImages: (files || []).length > 0,
+      taskLabel: "Parsing Call-Up Letter with Gemini AI",
+      onStatus,
+      signal,
+    });
   }
 
   function evaluateOIR(prompt_payload, answersMap, actual_sec) {
@@ -852,5 +906,5 @@ Return ONLY valid JSON matching this schema:
     return out;
   }
 
-  return { runTesseractOCR, evaluateSubmission };
+  return { runTesseractOCR, evaluateSubmission, extractCallupWithGemini };
 })();
