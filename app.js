@@ -13,6 +13,7 @@ const state = {
   activeTimer: null,
   audioCtx: null,
   pendingSubmission: null,
+  pendingDraft: null,
   currentInspectAttemptId: null,
   busy: { oir: false, ocr: false, submitting: false, reEval: false, models: false, restoring: false },
   revealPPDTPreviews: false,
@@ -131,7 +132,42 @@ async function init() {
 async function refreshProgress() {
   state.progress = await SSBStorage.getProgressSummary();
   state.attempts = await SSBStorage.listAttempts(30);
+  try {
+    state.pendingDraft = await SSBStorage.getDraft();
+  } catch (_) {
+    state.pendingDraft = null;
+  }
+  renderDraftBanner();
   updateHeaderStats();
+}
+
+function renderDraftBanner() {
+  const el = document.getElementById("draftBanner");
+  if (!el) return;
+  const d = state.pendingDraft;
+  if (!d) {
+    el.classList.add("hidden");
+    el.innerHTML = "";
+    return;
+  }
+  const imgCount = (d.uploaded_images || []).length;
+  const wc = (d.submitted_text || "").trim() ? d.submitted_text.trim().split(/\s+/).length : 0;
+  const when = d.updated_at ? d.updated_at.slice(11, 16) + " UTC" : "recently";
+  el.classList.remove("hidden");
+  el.innerHTML = `
+    <div class="card" style="background:var(--accent-soft);border-color:rgba(212,166,74,0.45);padding:12px 16px;">
+      <div class="flex-row" style="justify-content:space-between;">
+        <div>
+          <span class="badge warn">SAVED / INTERRUPTED DRAFT</span>
+          <strong style="margin-left:8px;">${esc(d.test_type)} — ${esc(d.deck_name || d.deck_id)}</strong>
+          <span class="muted small" style="margin-left:8px;">${imgCount} sheet photo(s) • ${wc} words • saved ${esc(when)}</span>
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-primary btn-sm" onclick="resumePendingDraft()">▶ Resume &amp; Submit Draft</button>
+          <button class="btn btn-ghost btn-sm" onclick="discardPendingDraft()">✕ Discard</button>
+        </div>
+      </div>
+    </div>`;
 }
 
 function updateHeaderStats() {
@@ -306,6 +342,20 @@ function renderDashboard(el) {
 
       <div class="card">
         <div class="card-header"><h3 class="card-title">Recent Evaluated Submissions (Saved in Your Browser's IndexedDB)</h3></div>
+        ${state.pendingDraft ? `
+          <div class="oir-q-card" style="border-color:rgba(212,166,74,0.45);background:var(--accent-soft);margin-bottom:14px;">
+            <div class="flex-row" style="justify-content:space-between;">
+              <div>
+                <span class="badge warn">PENDING DRAFT</span>
+                <strong style="margin-left:8px;">${esc(state.pendingDraft.test_type)} — ${esc(state.pendingDraft.deck_name || state.pendingDraft.deck_id)}</strong>
+                <div class="muted small" style="margin-top:4px;">${(state.pendingDraft.uploaded_images || []).length} sheet photo(s) staged • ${(state.pendingDraft.submitted_text || "").trim().split(/\s+/).filter(Boolean).length} words • Last saved ${esc((state.pendingDraft.updated_at || "").slice(0, 16).replace("T", " "))}</div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary btn-sm" onclick="resumePendingDraft()">▶ Resume &amp; Evaluate</button>
+                <button class="btn btn-ghost btn-sm" onclick="discardPendingDraft()">Discard</button>
+              </div>
+            </div>
+          </div>` : ""}
         ${state.attempts.length ? `
           <div class="table-wrap"><table class="tbl"><thead><tr><th>#</th><th>Date</th><th>Test</th><th>Deck / Set</th><th>Completion</th><th>Score</th><th>Engine</th><th>Verdict</th><th></th></tr></thead><tbody>
           ${state.attempts.map((a) => `
@@ -878,28 +928,109 @@ function setupDropzone() {
   dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
   dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); if (e.dataTransfer.files?.length) handlePaperFiles(e.dataTransfer.files); });
   inp.addEventListener("change", (e) => { if (e.target.files?.length) handlePaperFiles(e.target.files); });
+  let draftTimer = null;
+  const scheduleDraft = () => { clearTimeout(draftTimer); draftTimer = setTimeout(() => persistCurrentDraft(), 350); };
+  ["submissionTextArea", "ppdtBoxChars", "ppdtBoxAction"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", scheduleDraft);
+  });
 }
 
-function openSubmitModal(cfg) {
-  state.pendingSubmission = { ...cfg, uploaded_images: [], ocr_text: "", ocr_confidence: 0 };
+async function persistCurrentDraft() {
+  const s = state.pendingSubmission;
+  if (!s) return;
+  const textEl = document.getElementById("submissionTextArea");
+  const charsEl = document.getElementById("ppdtBoxChars");
+  const actEl = document.getElementById("ppdtBoxAction");
+  const draft = {
+    test_type: s.test_type,
+    deck_id: s.deck_id,
+    deck_name: s.deck_name,
+    duration_planned_sec: s.duration_planned_sec,
+    duration_actual_sec: s.duration_actual_sec,
+    total_items: s.total_items,
+    prompt_payload: s.prompt_payload,
+    hint: s.hint || "",
+    uploaded_images: (s.uploaded_images || []).map((i) => ({ name: i.name, mime_type: i.mime_type, dataUrl: i.dataUrl, base64: i.base64 })),
+    ocr_text: s.ocr_text || "",
+    ocr_confidence: s.ocr_confidence || 0,
+    submitted_text: textEl ? textEl.value : (s.submitted_text || ""),
+    ppdt_box: {
+      characters: charsEl ? charsEl.value.trim() : (s.prompt_payload?.ppdt_box?.characters || ""),
+      action: actEl ? actEl.value.trim() : (s.prompt_payload?.ppdt_box?.action || ""),
+    },
+  };
+  try {
+    state.pendingDraft = await SSBStorage.saveDraft(draft);
+    renderDraftBanner();
+  } catch (_) {}
+}
+
+function openSubmitModal(cfg, isRestore = false) {
+  state.pendingSubmission = {
+    ...cfg,
+    uploaded_images: cfg.uploaded_images || [],
+    ocr_text: cfg.ocr_text || "",
+    ocr_confidence: cfg.ocr_confidence || 0,
+  };
   document.getElementById("submitModalTitle").textContent = `Submit ${cfg.test_type} Paper for Assessment`;
   document.getElementById("submitModalSub").textContent = `${cfg.deck_name} • Elapsed: ${fmtTime(cfg.duration_actual_sec)}`;
   document.getElementById("submissionFormatHint").textContent = cfg.hint || "";
-  document.getElementById("submissionTextArea").value = "";
-  document.getElementById("uploadedThumbList").innerHTML = "";
-  document.getElementById("ocrStatusBar").classList.add("hidden");
+  document.getElementById("submissionTextArea").value = cfg.submitted_text || "";
+  const imgs = state.pendingSubmission.uploaded_images;
+  document.getElementById("uploadedThumbList").innerHTML = imgs
+    .map((im) => `<div class="thumb-item"><img src="${im.dataUrl}" /></div>`).join("");
+  const statusBar = document.getElementById("ocrStatusBar");
+  if (imgs.length) {
+    statusBar.classList.remove("hidden");
+    statusBar.textContent = `Restored ${imgs.length} handwritten sheet(s) from saved draft. Auto-saving changes.`;
+    document.getElementById("btnManualTesseract").classList.remove("hidden");
+  } else {
+    statusBar.classList.add("hidden");
+    document.getElementById("btnManualTesseract").classList.add("hidden");
+  }
   document.getElementById("submitLoadingBar").classList.add("hidden");
   document.getElementById("submitErrorBar").classList.add("hidden");
-  document.getElementById("btnManualTesseract").classList.add("hidden");
   document.getElementById("ppdtBoxCapture").classList.toggle("hidden", cfg.test_type !== "PPDT");
-  document.getElementById("ppdtBoxChars").value = "";
-  document.getElementById("ppdtBoxAction").value = "";
+  document.getElementById("ppdtBoxChars").value = cfg.ppdt_box?.characters || "";
+  document.getElementById("ppdtBoxAction").value = cfg.ppdt_box?.action || "";
   setModalBusy("submitModal", false);
   document.getElementById("submitModal").classList.remove("hidden");
+  if (!isRestore) persistCurrentDraft();
 }
+
 function closeSubmitModal() {
   if (state.busy.submitting || state.busy.ocr) return;
   document.getElementById("submitModal").classList.add("hidden");
+}
+
+async function saveAndCloseSubmitModal() {
+  if (state.busy.submitting || state.busy.ocr) return;
+  await persistCurrentDraft();
+  document.getElementById("submitModal").classList.add("hidden");
+  renderCurrentView();
+}
+
+async function discardAndCloseSubmitModal() {
+  if (state.busy.submitting || state.busy.ocr) return;
+  await discardPendingDraft();
+  document.getElementById("submitModal").classList.add("hidden");
+}
+
+async function resumePendingDraft() {
+  const d = state.pendingDraft || (await SSBStorage.getDraft());
+  if (!d) return;
+  openSubmitModal(d, true);
+}
+
+async function discardPendingDraft() {
+  try {
+    await SSBStorage.clearDraft();
+  } catch (_) {}
+  state.pendingDraft = null;
+  state.pendingSubmission = null;
+  renderDraftBanner();
+  renderCurrentView();
 }
 
 function setModalBusy(modalId, busy) {
@@ -930,7 +1061,9 @@ async function handlePaperFiles(fileList) {
   const hasGemini = Boolean((state.config?.gemini_api_key || "").trim());
   if (hasGemini) {
     statusBar.textContent = `${s.uploaded_images.length} handwritten sheet(s) staged for direct Gemini Multimodal Vision. Click "Run Browser OCR" if you also want text preview.`;
+    await persistCurrentDraft();
   } else {
+    await persistCurrentDraft();
     await runManualTesseract();
   }
 }
@@ -967,6 +1100,7 @@ async function runManualTesseract() {
   } finally {
     state.busy.ocr = false;
     setModalBusy("submitModal", false);
+    await persistCurrentDraft();
   }
 }
 
@@ -996,6 +1130,7 @@ function toggleVoiceDictation() {
         if (line) box.value = box.value.trim() ? `${box.value.trim()}\n${line}` : line;
       }
     }
+    persistCurrentDraft();
   };
   rec.onerror = () => {
     activeSpeechRec = null;
@@ -1060,6 +1195,7 @@ async function confirmSubmitForEvaluation(forceLocal = false) {
       action: document.getElementById("ppdtBoxAction").value.trim(),
     };
   }
+  await persistCurrentDraft();
 
   try {
     const ev = await SSBEvaluator.evaluateSubmission({
@@ -1084,6 +1220,9 @@ async function confirmSubmitForEvaluation(forceLocal = false) {
       evaluator_engine: ev.evaluator_engine, overall_score: Number(ev.overall_score || 0),
       verdict: ev.verdict || "", olq_scores: ev.olq_scores || {}, evaluation: ev,
     });
+    await SSBStorage.clearDraft();
+    state.pendingDraft = null;
+    state.pendingSubmission = null;
     state.busy.submitting = false;
     setModalBusy("submitModal", false);
     closeSubmitModal();

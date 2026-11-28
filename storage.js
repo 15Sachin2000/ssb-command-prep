@@ -2,8 +2,9 @@
 
 const SSBStorage = (() => {
   const DB_NAME = "ssb_command_prep_v1";
-  const DB_VER = 1;
+  const DB_VER = 2;
   const STORE_ATTEMPTS = "attempts";
+  const STORE_DRAFTS = "drafts";
 
   const LS_CONFIG = "ssb_prep_config_v1";
   const LS_PIQ = "ssb_prep_piq_v1";
@@ -32,6 +33,9 @@ const SSBStorage = (() => {
         const db = req.result;
         if (!db.objectStoreNames.contains(STORE_ATTEMPTS)) {
           db.createObjectStore(STORE_ATTEMPTS, { keyPath: "id", autoIncrement: true });
+        }
+        if (!db.objectStoreNames.contains(STORE_DRAFTS)) {
+          db.createObjectStore(STORE_DRAFTS, { keyPath: "key" });
         }
       };
       req.onsuccess = () => resolve(req.result);
@@ -381,6 +385,37 @@ const SSBStorage = (() => {
     }
   }
 
+  async function saveDraft(draft) {
+    const db = await openDB();
+    const record = { ...draft, key: "pending_submission", updated_at: new Date().toISOString() };
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_DRAFTS, "readwrite");
+      const req = tx.objectStore(STORE_DRAFTS).put(record);
+      req.onsuccess = () => resolve(record);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function getDraft() {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_DRAFTS, "readonly");
+      const req = tx.objectStore(STORE_DRAFTS).get("pending_submission");
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function clearDraft() {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_DRAFTS, "readwrite");
+      const req = tx.objectStore(STORE_DRAFTS).delete("pending_submission");
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
   return {
     OLQ_CODES,
     loadConfig,
@@ -393,6 +428,9 @@ const SSBStorage = (() => {
     updateAttempt,
     getAttempt,
     listAttempts,
+    saveDraft,
+    getDraft,
+    clearDraft,
     getProgressSummary,
     exportProgressMarkdown,
     exportAllBackup,
