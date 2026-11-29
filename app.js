@@ -98,7 +98,7 @@ function mediaUrl(p) {
   return `/materials/${p.replace(/^\/+/, "")}`;
 }
 
-const APP_ASSET_VERSION = "19";
+const APP_ASSET_VERSION = "21";
 
 async function fetchJSON(url) {
   const sep = url.includes("?") ? "&" : "?";
@@ -575,6 +575,7 @@ function renderOIR(el) {
               <div class="flex-row">
                 <button class="btn btn-primary btn-sm" onclick="startOIR('${esc(s.id)}')">Start Timed Test</button>
                 ${unseenInSet > 0 && unseenInSet < s.count ? `<button class="btn btn-ghost btn-sm" onclick="startOIR('${esc(s.id)}', true)">Unseen Only (${unseenInSet})</button>` : ""}
+                <button class="btn btn-ghost btn-sm" onclick="copyOIRSetQuestions('${esc(s.id)}', this)" title="Copy all questions in this set">📋 Copy</button>
               </div>
             </div>`;
           }).join("") : `<div class="muted small">No OIR booklets match this filter.</div>`}
@@ -587,7 +588,7 @@ function renderOIR(el) {
     <div class="arena">
       <div class="arena-hud">
         <div><span class="badge info">OIR TEST</span><strong style="margin-left:8px;font-size:16px;">${esc(sess.set.name)}</strong><div class="muted small">Attempted: <span id="oirAttemptCount">0</span>/${sess.set.questions.length} • No negative marking</div></div>
-        <div class="flex-row"><div class="timer-box" id="oirTimer">${fmtTime(sess.remaining)}</div><button class="btn btn-primary" id="btnSubmitOIR" onclick="submitOIR()">Submit &amp; Grade OIR</button><button class="btn btn-ghost btn-sm" id="btnCancelOIR" onclick="cancelOIR()">Exit</button></div>
+        <div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="copyActiveQuestions('OIR', this)">📋 Copy Questions</button><div class="timer-box" id="oirTimer">${fmtTime(sess.remaining)}</div><button class="btn btn-primary" id="btnSubmitOIR" onclick="submitOIR()">Submit &amp; Grade OIR</button><button class="btn btn-ghost btn-sm" id="btnCancelOIR" onclick="cancelOIR()">Exit</button></div>
       </div>
       <div>
         ${sess.set.questions.map((q) => {
@@ -1076,6 +1077,7 @@ function renderWAT(el) {
                 ? `<button class="btn btn-primary btn-sm" onclick="startDeckWAT('${esc(d.id)}', true)">Unseen (${unseenInDeck.length})</button>
                    <button class="btn btn-ghost btn-sm" onclick="startDeckWAT('${esc(d.id)}', false)">Full</button>`
                 : `<button class="btn btn-primary btn-sm" onclick="startDeckWAT('${esc(d.id)}', false)">Run 15s Projector</button>`}
+              <button class="btn btn-ghost btn-sm" onclick="copyWATDeckWords('${esc(d.id)}', this)" title="Copy word list">📋 Copy</button>
             </div>
           </div>`;
         }).join("") : `<div class="muted small">No WAT decks match this filter.</div>`}</div>
@@ -1086,7 +1088,7 @@ function renderWAT(el) {
   el.innerHTML = `
     <div class="arena">
       <div class="arena-hud"><div><span class="badge warn">WORD ${s.idx + 1} / ${s.words.length}</span><strong style="margin-left:8px;">${esc(s.name)}</strong></div>
-      <div class="flex-row"><div class="timer-box" id="watWordTimer">${s.wordRemaining}s</div><button class="btn btn-ghost btn-sm" onclick="nextWATWord()">Next →</button><button class="btn btn-success" onclick="finishWATAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelWAT()">Exit</button></div></div>
+      <div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="copyActiveQuestions('WAT', this)">📋 Copy Words</button><div class="timer-box" id="watWordTimer">${s.wordRemaining}s</div><button class="btn btn-ghost btn-sm" onclick="nextWATWord()">Next →</button><button class="btn btn-success" onclick="finishWATAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelWAT()">Exit</button></div></div>
       <div class="projector-stage"><div class="muted small" style="margin-bottom:14px;">SLIDE #${s.idx + 1}</div><div class="wat-word-flash">${esc(s.words[s.idx])}</div><div style="width:280px;height:6px;background:#1a222d;border-radius:99px;margin-top:26px;overflow:hidden;"><div id="watProgressBar" style="height:100%;background:var(--accent);width:${(s.wordRemaining / 15) * 100}%;transition:width 0.3s linear;"></div></div></div>
     </div>`;
 }
@@ -1210,6 +1212,7 @@ function renderSRT(el) {
           <div class="flex-row">
             <button class="btn btn-primary btn-sm" onclick="startSRT('${esc(d.id)}', 20, true)">Quick ${quickCount} Unseen</button>
             <button class="btn btn-ghost btn-sm" onclick="startSRT('${esc(d.id)}', ${unseenInDeck.length > 0 ? unseenInDeck.length : 60}, ${unseenInDeck.length > 0})">${unseenInDeck.length > 0 && unseenInDeck.length < d.count ? `All Unseen (${unseenInDeck.length})` : `Full (${Math.min(60, d.count)} Qs)`}</button>
+            <button class="btn btn-ghost btn-sm" onclick="copySRTDeckQuestions('${esc(d.id)}', this)" title="Copy all situations in booklet">📋 Copy</button>
           </div>
         </div>`;
       }).join("") : `<div class="muted small">No SRT booklets match this filter.</div>`}</div>
@@ -1220,7 +1223,7 @@ function renderSRT(el) {
   el.innerHTML = `
     <div class="arena">
       <div class="arena-hud"><div><span class="badge info">SRT BOOKLET</span> <strong style="margin-left:8px;">${esc(s.name)}</strong></div>
-      <div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="toggleSRTView()">${s.bookletView ? "Focus Card" : "Full Booklet"}</button><div class="timer-box" id="srtTimer">${fmtTime(s.remaining)}</div><button class="btn btn-success" onclick="finishSRTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelSRT()">Exit</button></div></div>
+      <div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="copyActiveQuestions('SRT', this)">📋 Copy Questions</button><button class="btn btn-ghost btn-sm" onclick="toggleSRTView()">${s.bookletView ? "Focus Card" : "Full Booklet"}</button><div class="timer-box" id="srtTimer">${fmtTime(s.remaining)}</div><button class="btn btn-success" onclick="finishSRTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelSRT()">Exit</button></div></div>
       ${s.bookletView ? `<div style="max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">${s.situations.map((sit, i) => `<div class="oir-q-card" style="margin:0;"><strong>${i + 1}.</strong> ${esc(sit.text)}</div>`).join("")}</div>`
       : `<div class="projector-stage"><div class="badge warn" style="margin-bottom:14px;">SITUATION ${s.idx + 1} / ${s.situations.length}</div><div class="srt-card">${esc(s.situations[s.idx].text)}</div><div class="flex-row" style="margin-top:26px;"><button class="btn btn-ghost" onclick="stepSRT(-1)" ${s.idx === 0 ? "disabled" : ""}>← Prev</button><button class="btn btn-primary" onclick="stepSRT(1)" ${s.idx + 1 >= s.situations.length ? "disabled" : ""}>Next →</button></div></div>`}
     </div>`;
@@ -1287,6 +1290,7 @@ function renderSDT(el) {
         </div>
         <div class="flex-row">
           <span class="badge ${sdtAtts.length ? "good" : "info"}">${sdtAtts.length ? `${sdtAtts.length} Completed • Best: ${bestSDT}/10` : "Not Yet Attempted"}</span>
+          <button class="btn btn-ghost btn-sm" onclick="copyActiveQuestions('SDT', this)">📋 Copy 5 Prompts</button>
           <button class="btn btn-primary" onclick="startSDT()">▶ Start 15:00 SDT Timer</button>
         </div>
       </div>
@@ -1295,7 +1299,7 @@ function renderSDT(el) {
     return;
   }
   const s = state.sdtSession;
-  el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge info">SDT IN PROGRESS</span></div><div class="flex-row"><div class="timer-box" id="sdtTimer">${fmtTime(s.remaining)}</div><button class="btn btn-success" onclick="finishSDTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelSDT()">Exit</button></div></div><div class="projector-stage" style="align-items:flex-start;text-align:left;"><ol style="font-size:16px;line-height:2;color:#e2e8f0;max-width:760px;margin:0 auto;"><li><strong>Parents' Opinion</strong></li><li><strong>Teachers' / Superiors' Opinion</strong></li><li><strong>Friends' Opinion</strong></li><li><strong>Self Opinion (Strengths &amp; Weaknesses)</strong></li><li><strong>Qualities to Improve</strong></li></ol></div></div>`;
+  el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge info">SDT IN PROGRESS</span></div><div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="copyActiveQuestions('SDT', this)">📋 Copy Prompts</button><div class="timer-box" id="sdtTimer">${fmtTime(s.remaining)}</div><button class="btn btn-success" onclick="finishSDTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelSDT()">Exit</button></div></div><div class="projector-stage" style="align-items:flex-start;text-align:left;"><ol style="font-size:16px;line-height:2;color:#e2e8f0;max-width:760px;margin:0 auto;"><li><strong>Parents' Opinion</strong></li><li><strong>Teachers' / Superiors' Opinion</strong></li><li><strong>Friends' Opinion</strong></li><li><strong>Self Opinion (Strengths &amp; Weaknesses)</strong></li><li><strong>Qualities to Improve</strong></li></ol></div></div>`;
 }
 function startSDT() {
   clearRunningTimer(); state.sdtSession = { remaining: 900, planned: 900, startedAt: Date.now() };
@@ -1348,13 +1352,13 @@ function renderGTO(el) {
       <div class="grid-2">
         <div class="card"><div class="card-header"><h3 class="card-title">Group Planning Exercise (GPE — Visual Maps)</h3><span class="badge info">5m Read + 10m Write</span></div><div class="stack">${gpes.map((g) => {
           const done = isGPEDone(g);
-          return `<div class="card" style="background:var(--bg-elev);"><div class="flex-row" style="justify-content:space-between;margin-bottom:6px;"><strong>${esc(g.title)}</strong><span class="badge ${done ? "good" : "info"}">${done ? "Practiced" : "Unseen"}</span></div>${g.map_svg ? `<div style="margin-bottom:8px;">${g.map_svg}</div>` : ""}<p class="muted small" style="margin:0 0 10px;">${esc(g.brief.slice(0, 150))}...</p><button class="btn btn-primary btn-sm" onclick="startGPE('${esc(g.id)}')">Start GPE Simulation</button></div>`;
+          return `<div class="card" style="background:var(--bg-elev);"><div class="flex-row" style="justify-content:space-between;margin-bottom:6px;"><strong>${esc(g.title)}</strong><span class="badge ${done ? "good" : "info"}">${done ? "Practiced" : "Unseen"}</span></div>${g.map_svg ? `<div style="margin-bottom:8px;">${g.map_svg}</div>` : ""}<p class="muted small" style="margin:0 0 10px;">${esc(g.brief.slice(0, 150))}...</p><div class="flex-row"><button class="btn btn-primary btn-sm" onclick="startGPE('${esc(g.id)}')">Start GPE Simulation</button><button class="btn btn-ghost btn-sm" onclick="copyGPEBrief('${esc(g.id)}', this)">📋 Copy Brief</button></div></div>`;
         }).join("")}</div></div>
         <div class="stack">
           <div class="card"><div class="card-header"><h3 class="card-title">Lecturette Card Draw</h3><span class="badge warn">${unseenLectCount}/${allLectTopics.length} Unseen • 3m+3m</span></div><p class="muted small">Draws unseen topics first across all 4 difficulty categories (prep 3 min, speak 3 min).</p><button class="btn btn-primary" onclick="drawLecturetteCard()">🎲 Draw 4-Topic Unseen Card</button></div>
           <div class="card"><div class="card-header"><h3 class="card-title">Group Discussion (GD)</h3><span class="badge good">${unseenGDCount}/${gdTopics.length} Unseen • 15m</span></div><div class="stack">${gdTopics.map((g, idx) => {
             const done = isGDDone(g);
-            return `<div class="oir-q-card" style="margin:0;"><div class="flex-row" style="justify-content:space-between;margin-bottom:4px;"><span class="badge info">${esc(g.category)}</span><span class="badge ${done ? "good" : "warn"}">${done ? "Practiced" : "Unseen"}</span></div><div class="small" style="font-weight:600;margin-bottom:6px;">${esc(g.topic)}</div><button class="btn btn-ghost btn-sm" onclick="startGD(${idx})">Start 15m GD →</button></div>`;
+            return `<div class="oir-q-card" style="margin:0;"><div class="flex-row" style="justify-content:space-between;margin-bottom:4px;"><span class="badge info">${esc(g.category)}</span><span class="badge ${done ? "good" : "warn"}">${done ? "Practiced" : "Unseen"}</span></div><div class="small" style="font-weight:600;margin-bottom:6px;">${esc(g.topic)}</div><div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="startGD(${idx})">Start 15m GD →</button><button class="btn btn-ghost btn-sm" onclick="copyGDTopic(${idx}, this)">📋 Copy Topic</button></div></div>`;
           }).join("")}</div></div>
         </div>
       </div>`;
@@ -1362,11 +1366,11 @@ function renderGTO(el) {
   }
   const s = state.gtoSession;
   if (s.kind === "GPE") {
-    el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge info">GPE</span> <strong>${esc(s.item.title)} (${s.phase.toUpperCase()})</strong></div><div class="flex-row"><div class="timer-box" id="gtoTimer">${fmtTime(s.remaining)}</div>${s.phase === "read" ? `<button class="btn btn-ghost btn-sm" onclick="sGPEWrite()">Skip to Write →</button>` : ""}<button class="btn btn-success" onclick="finishGTOAndSubmit()">Submit Plan →</button><button class="btn btn-ghost btn-sm" onclick="cancelGTO()">Exit</button></div></div>${s.item.map_svg ? `<div style="display:flex;justify-content:center;">${s.item.map_svg}</div>` : ""}<div class="card" style="background:#0d131a;"><p style="margin:0;line-height:1.65;">${esc(s.item.brief)}</p></div></div>`;
+    el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge info">GPE</span> <strong>${esc(s.item.title)} (${s.phase.toUpperCase()})</strong></div><div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="copyActiveQuestions('GTO', this)">📋 Copy Brief</button><div class="timer-box" id="gtoTimer">${fmtTime(s.remaining)}</div>${s.phase === "read" ? `<button class="btn btn-ghost btn-sm" onclick="sGPEWrite()">Skip to Write →</button>` : ""}<button class="btn btn-success" onclick="finishGTOAndSubmit()">Submit Plan →</button><button class="btn btn-ghost btn-sm" onclick="cancelGTO()">Exit</button></div></div>${s.item.map_svg ? `<div style="display:flex;justify-content:center;">${s.item.map_svg}</div>` : ""}<div class="card" style="background:#0d131a;"><p style="margin:0;line-height:1.65;">${esc(s.item.brief)}</p></div></div>`;
   } else if (s.kind === "GD") {
-    el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge good">GD</span> <strong>${esc(s.item.category)}</strong></div><div class="flex-row"><div class="timer-box" id="gtoTimer">${fmtTime(s.remaining)}</div><button class="btn btn-success" onclick="finishGTOAndSubmit()">Submit GD Points →</button><button class="btn btn-ghost btn-sm" onclick="cancelGTO()">Exit</button></div></div><div class="projector-stage" style="text-align:left;align-items:flex-start;"><h2>${esc(s.item.topic)}</h2><ul>${(s.item.angles || []).map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div></div>`;
+    el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge good">GD</span> <strong>${esc(s.item.category)}</strong></div><div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="copyActiveQuestions('GTO', this)">📋 Copy Topic</button><div class="timer-box" id="gtoTimer">${fmtTime(s.remaining)}</div><button class="btn btn-success" onclick="finishGTOAndSubmit()">Submit GD Points →</button><button class="btn btn-ghost btn-sm" onclick="cancelGTO()">Exit</button></div></div><div class="projector-stage" style="text-align:left;align-items:flex-start;"><h2>${esc(s.item.topic)}</h2><ul>${(s.item.angles || []).map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div></div>`;
   } else {
-    el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge warn">LECTURETTE</span> <strong>${s.phase.toUpperCase()}</strong></div><div class="flex-row"><div class="timer-box" id="gtoTimer">${fmtTime(s.remaining)}</div>${s.phase === "prep" ? `<button class="btn btn-primary btn-sm" onclick="startLecturetteSpeech()">Start 3:00 Speech →</button>` : ""}<button class="btn btn-success" onclick="finishGTOAndSubmit()">Submit Notes →</button><button class="btn btn-ghost btn-sm" onclick="cancelGTO()">Exit</button></div></div>${s.phase === "pick" ? `<div class="grid-2">${s.card.map((t) => `<div class="card" style="background:var(--bg-elev);"><div class="badge info" style="margin-bottom:8px;">${esc(t.category)}</div><div style="font-size:17px;font-weight:700;margin-bottom:12px;">${esc(t.topic)}</div><button class="btn btn-primary btn-sm" onclick="pickLecturetteTopic('${esc(t.topic).replace(/'/g, "\\'")}')">Select &amp; Start 3:00 Prep</button></div>`).join("")}</div>` : `<div class="projector-stage"><div class="badge info" style="margin-bottom:10px;">${s.phase === "prep" ? "PREPARE POINTS (3m)" : "SPEAK EXTEMPORE (3m • BELL AT 2:30)"}</div><h1>${esc(s.chosenTopic)}</h1></div>`}</div>`;
+    el.innerHTML = `<div class="arena"><div class="arena-hud"><div><span class="badge warn">LECTURETTE</span> <strong>${s.phase.toUpperCase()}</strong></div><div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="copyActiveQuestions('GTO', this)">📋 Copy ${s.chosenTopic ? "Topic" : "Card"}</button><div class="timer-box" id="gtoTimer">${fmtTime(s.remaining)}</div>${s.phase === "prep" ? `<button class="btn btn-primary btn-sm" onclick="startLecturetteSpeech()">Start 3:00 Speech →</button>` : ""}<button class="btn btn-success" onclick="finishGTOAndSubmit()">Submit Notes →</button><button class="btn btn-ghost btn-sm" onclick="cancelGTO()">Exit</button></div></div>${s.phase === "pick" ? `<div class="grid-2">${s.card.map((t) => `<div class="card" style="background:var(--bg-elev);"><div class="badge info" style="margin-bottom:8px;">${esc(t.category)}</div><div style="font-size:17px;font-weight:700;margin-bottom:12px;">${esc(t.topic)}</div><button class="btn btn-primary btn-sm" onclick="pickLecturetteTopic('${esc(t.topic).replace(/'/g, "\\'")}')">Select &amp; Start 3:00 Prep</button></div>`).join("")}</div>` : `<div class="projector-stage"><div class="badge info" style="margin-bottom:10px;">${s.phase === "prep" ? "PREPARE POINTS (3m)" : "SPEAK EXTEMPORE (3m • BELL AT 2:30)"}</div><h1>${esc(s.chosenTopic)}</h1></div>`}</div>`;
   }
 }
 function startGPE(id) { const g = (state.materials?.doctrine?.gpe_scenarios || []).find((x) => x.id === id); if (!g) return; clearRunningTimer(); state.gtoSession = { kind: "GPE", item: g, phase: "read", remaining: 300, planned: 900, startedAt: Date.now() }; playCue(880, 180); renderCurrentView(); startGTOTimer(); }
@@ -1464,7 +1468,7 @@ function renderPIQ(el) {
         </div>
       </div>
       <div class="card">
-        <div class="card-header"><h3 class="card-title">IO Rapid-Fire Question Bank</h3><span class="badge warn">PIQ-Aware</span></div>
+        <div class="card-header"><h3 class="card-title">IO Rapid-Fire Question Bank</h3><div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="copyAllPIQuestions(this)">📋 Copy All Qs</button><span class="badge warn">PIQ-Aware</span></div></div>
         ${renderCoverageBanner({
           title: "IO Question Coverage",
           unseen: unseenPI.length,
@@ -1484,7 +1488,7 @@ function renderPIQ(el) {
               return { q, qIdx, idx, done };
             }).filter((x) => filterVal === "all" || (filterVal === "unseen" ? !x.done : x.done));
             if (!items.length) return "";
-            return `<div><div class="badge info" style="margin-bottom:8px;">${esc(pack.category)}</div><div class="stack" style="gap:8px;">${items.map(({ q, qIdx, idx, done }) => `<div class="oir-q-card" style="margin:0;"><div class="flex-row" style="justify-content:space-between;margin-bottom:6px;"><span class="small" style="font-weight:600;flex:1;">Q${qIdx + 1}. ${esc(q)}</span><span class="badge ${done ? "good" : "info"}" style="flex-shrink:0;">${done ? "Answered" : "Unseen"}</span></div><button class="btn btn-ghost btn-sm" onclick="openPISubmit(${idx}, '${esc(q).replace(/'/g, "\\'")}')">Write &amp; Evaluate →</button></div>`).join("")}</div></div>`;
+            return `<div><div class="badge info" style="margin-bottom:8px;">${esc(pack.category)}</div><div class="stack" style="gap:8px;">${items.map(({ q, qIdx, idx, done }) => `<div class="oir-q-card" style="margin:0;"><div class="flex-row" style="justify-content:space-between;margin-bottom:6px;"><span class="small" style="font-weight:600;flex:1;">Q${qIdx + 1}. ${esc(q)}</span><span class="badge ${done ? "good" : "info"}" style="flex-shrink:0;">${done ? "Answered" : "Unseen"}</span></div><div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="openPISubmit(${idx}, '${esc(q).replace(/'/g, "\\'")}')">Write &amp; Evaluate →</button><button class="btn btn-ghost btn-sm" onclick="copyPIQuestion(${pIdx}, ${qIdx}, this)">📋 Copy</button></div></div>`).join("")}</div></div>`;
           }).join("") || `<div class="muted small">No IO questions match this filter.</div>`}
         </div>
       </div>
@@ -1822,6 +1826,8 @@ function openSubmitModal(cfg, isRestore = false) {
   };
   document.getElementById("submitModalTitle").textContent = `Submit ${cfg.test_type} Paper for Assessment`;
   document.getElementById("submitModalSub").textContent = `${cfg.deck_name} • Elapsed: ${fmtTime(cfg.duration_actual_sec)}`;
+  const copyPendingBtn = document.getElementById("btnCopyPendingQuestions");
+  if (copyPendingBtn) copyPendingBtn.classList.toggle("hidden", SSBStorage.extractPromptLines(state.pendingSubmission).length === 0);
   document.getElementById("submissionFormatHint").textContent = cfg.hint || "";
   document.getElementById("submissionTextArea").value = cfg.submitted_text || "";
   const imgs = state.pendingSubmission.uploaded_images;
@@ -2244,8 +2250,9 @@ function openEvalModal(att) {
       ${(promptLines.length || photoThumbs) ? `
         <details class="card" style="background:var(--bg-elev);" open>
           <summary style="cursor:pointer;font-weight:700;font-size:13.5px;">Questions / Prompts Asked (${promptLines.length})${photoThumbs ? " &amp; Submitted Sheet Photo(s)" : ""}</summary>
+          ${promptLines.length ? `<div class="flex-row" style="justify-content:space-between;margin-top:8px;"><span class="muted small">Saved prompts from this attempt:</span><button type="button" class="btn btn-ghost btn-sm" onclick="copyEvalQuestions(state.currentInspectAttemptId, this)">📋 Copy Questions</button></div>` : ""}
           ${photoThumbs ? `<div class="flex-row" style="margin-top:10px;">${photoThumbs}</div>` : ""}
-          ${promptLines.length ? `<div style="max-height:220px;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:4px;">${promptLines.map((ln) => `<div class="small" style="padding:4px 8px;border-radius:6px;background:#0c1117;border:1px solid #1e2835;">${esc(ln)}</div>`).join("")}</div>` : ""}
+          ${promptLines.length ? `<div style="max-height:220px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:4px;">${promptLines.map((ln) => `<div class="small" style="padding:4px 8px;border-radius:6px;background:#0c1117;border:1px solid #1e2835;">${esc(ln)}</div>`).join("")}</div>` : ""}
         </details>` : ""}
       ${itemRows ? `<div class="card"><div class="card-header"><h4 class="card-title">Item-by-Item Feedback &amp; Officer Model Corrections</h4></div><div class="table-wrap" style="max-height:360px;overflow-y:auto;"><table class="tbl"><thead><tr><th>Prompt</th><th>Your Response</th><th>Officer Model</th><th>Judgment</th></tr></thead><tbody>${itemRows}</tbody></table></div></div>` : ""}
     </div>`;
@@ -2323,17 +2330,129 @@ async function reEvaluateCurrentAttempt(forceLocal = false) {
   }
 }
 
-async function copyReportForChat(attemptId, btnEl) {
+async function copyTextWithFeedback(text, btnEl, successLabel = "✓ Copied!", fallbackTitle = "Copy Text:") {
   const orig = btnEl ? btnEl.textContent : "";
   try {
-    const md = await SSBStorage.exportProgressMarkdown(attemptId);
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(md);
-      if (btnEl) { btnEl.textContent = "✓ Copied for Chat!"; setTimeout(() => { btnEl.textContent = orig; }, 2200); }
+      await navigator.clipboard.writeText(text);
+      if (btnEl) {
+        btnEl.textContent = successLabel;
+        setTimeout(() => { btnEl.textContent = orig; }, 2200);
+      }
     } else {
-      prompt("Copy your SSB Progress Brief:", md);
+      prompt(fallbackTitle, text);
     }
+  } catch (err) {
+    alert("Copy failed: " + err.message);
+  }
+}
+
+async function copyReportForChat(attemptId, btnEl) {
+  try {
+    const md = await SSBStorage.exportProgressMarkdown(attemptId);
+    await copyTextWithFeedback(md, btnEl, "✓ Copied for Chat!", "Copy your SSB Progress Brief:");
   } catch (err) { alert("Copy failed: " + err.message); }
+}
+
+function formatOIRCopyText(questions, title = "OIR Questions") {
+  const lines = (questions || []).map((q) => {
+    const opts = Object.entries(q.options || {});
+    const optLine = opts.length
+      ? "\n   " + opts.map(([k, v]) => `${k.toUpperCase()}. ${v}`).join(" | ")
+      : " [Blank Input]";
+    const visualTag = (q.image || q.svg) ? " [Visual diagram in app]" : "";
+    return `Q${q.num}. ${q.prompt || ""}${visualTag}${optLine}`;
+  });
+  return `# ${title} (${lines.length} Questions)\n\n${lines.join("\n\n")}`;
+}
+
+const formatGPEText = (g) => `# GPE — ${g.title}\n\n${g.brief}`;
+const formatGDText = (g) => {
+  const angles = (g.angles || []).map((a) => `- ${a}`).join("\n");
+  return `# GD (${g.category}) — ${g.topic}${angles ? `\n\nKey Angles:\n${angles}` : ""}`;
+};
+const formatPromptRecord = (rec) => {
+  if (!rec) return "";
+  if (rec.test_type === "OIR" && rec.prompt_payload?.questions?.length) {
+    return formatOIRCopyText(rec.prompt_payload.questions, rec.deck_name || "OIR Test");
+  }
+  const lines = SSBStorage.extractPromptLines(rec);
+  return lines.length ? `# ${rec.test_type} — ${rec.deck_name || ""}\n\n${lines.join("\n")}` : "";
+};
+
+function formatSessionQuestions(kind) {
+  if (kind === "OIR" && state.oirSession?.set) {
+    return formatOIRCopyText(state.oirSession.set.questions, state.oirSession.set.name || "OIR Test");
+  }
+  if (kind === "WAT" && state.watSession) {
+    return `# WAT — ${state.watSession.name}\n\n` + state.watSession.words.map((w, i) => `${i + 1}. ${w}`).join("\n");
+  }
+  if (kind === "SRT" && state.srtSession) {
+    return `# SRT — ${state.srtSession.name}\n\n` + state.srtSession.situations.map((sit, i) => `${i + 1}. ${sit.text}`).join("\n");
+  }
+  if (kind === "SDT") {
+    return "# Self-Description Test (SDT) — 5 Perspectives\n1. Parents' Opinion (expectations & family role)\n2. Teachers' / Superiors' Opinion (work ethic & teamwork)\n3. Friends' Opinion (reliability & social traits)\n4. Self Opinion (strengths & workable weaknesses)\n5. Qualities to Improve (active self-development)";
+  }
+  if (kind === "GTO" && state.gtoSession) {
+    const s = state.gtoSession;
+    if (s.kind === "GPE") return formatGPEText(s.item);
+    if (s.kind === "GD") return formatGDText(s.item);
+    if (s.chosenTopic) return `# Lecturette Topic\n\n${s.chosenTopic}`;
+    return `# Lecturette Card (4 Topics)\n\n` + (s.card || []).map((t, i) => `${i + 1}. [${t.category}] ${t.topic}`).join("\n");
+  }
+  return "";
+}
+
+async function copyActiveQuestions(kind, btnEl) {
+  const text = formatSessionQuestions(kind);
+  if (text) await copyTextWithFeedback(text, btnEl, "✓ Copied!", "Copy Questions:");
+}
+
+async function copyPendingSubmissionQuestions(btnEl) {
+  const text = formatPromptRecord(state.pendingSubmission);
+  if (text) await copyTextWithFeedback(text, btnEl, "✓ Copied!", "Copy Questions:");
+}
+
+async function copyEvalQuestions(attemptId, btnEl) {
+  const text = formatPromptRecord(await SSBStorage.getAttempt(attemptId));
+  if (text) await copyTextWithFeedback(text, btnEl, "✓ Copied!", "Copy Questions:");
+}
+
+async function copyOIRSetQuestions(setId, btnEl) {
+  const s = (state.materials?.oir || []).find((x) => x.id === setId);
+  if (s) await copyTextWithFeedback(formatOIRCopyText(s.questions, s.name), btnEl, "✓ Copied!", "Copy OIR Questions:");
+}
+
+async function copyWATDeckWords(deckId, btnEl) {
+  const d = (state.materials?.wat?.decks || []).find((x) => x.id === deckId);
+  if (d) await copyTextWithFeedback(`# WAT — ${d.name}\n\n${(d.words || []).map((w, i) => `${i + 1}. ${w}`).join("\n")}`, btnEl, "✓ Copied!", "Copy WAT Words:");
+}
+
+async function copySRTDeckQuestions(deckId, btnEl) {
+  const d = (state.materials?.srt || []).find((x) => x.id === deckId);
+  if (d) await copyTextWithFeedback(`# SRT — ${d.name}\n\n${(d.situations || []).map((sit, i) => `${i + 1}. ${sit.text}`).join("\n")}`, btnEl, "✓ Copied!", "Copy SRT Situations:");
+}
+
+async function copyGPEBrief(id, btnEl) {
+  const g = (state.materials?.doctrine?.gpe_scenarios || []).find((x) => x.id === id);
+  if (g) await copyTextWithFeedback(formatGPEText(g), btnEl, "✓ Copied!", "Copy GPE Scenario:");
+}
+
+async function copyGDTopic(idx, btnEl) {
+  const g = (state.materials?.doctrine?.gd_topics || [])[idx];
+  if (g) await copyTextWithFeedback(formatGDText(g), btnEl, "✓ Copied!", "Copy GD Topic:");
+}
+
+async function copyPIQuestion(pIdx, qIdx, btnEl) {
+  const pack = (state.materials?.doctrine?.pi_question_bank || [])[pIdx];
+  const q = pack?.questions?.[qIdx];
+  if (q) await copyTextWithFeedback(`[${pack.category}] ${q}`, btnEl, "✓ Copied!", "Copy Interview Question:");
+}
+
+async function copyAllPIQuestions(btnEl) {
+  const packs = state.materials?.doctrine?.pi_question_bank || [];
+  const lines = packs.map((p) => `## ${p.category}\n${(p.questions || []).map((q, i) => `${i + 1}. ${q}`).join("\n")}`);
+  if (lines.length) await copyTextWithFeedback(`# SSB Personal Interview Question Bank\n\n${lines.join("\n\n")}`, btnEl, "✓ Copied!", "Copy IO Questions:");
 }
 
 async function downloadMarkdownReport(attemptId) {

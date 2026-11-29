@@ -287,10 +287,10 @@ table.tbl tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .modal-lg { max-width: 960px; }
 .modal-xl { max-width: 1080px; }
 .modal-header {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   padding: 16px 20px; border-bottom: 1px solid var(--border);
 }
-.modal-header > div:first-child { min-width: 0; flex: 1; }
+.modal-header > div:first-child { min-width: 240px; flex: 1; }
 .modal-header-right {
   display: flex; align-items: center; gap: 8px; flex-shrink: 0;
 }
