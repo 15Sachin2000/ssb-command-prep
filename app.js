@@ -98,7 +98,7 @@ function mediaUrl(p) {
   return `/materials/${p.replace(/^\/+/, "")}`;
 }
 
-const APP_ASSET_VERSION = "16";
+const APP_ASSET_VERSION = "18";
 
 async function fetchJSON(url) {
   const sep = url.includes("?") ? "&" : "?";
@@ -599,14 +599,15 @@ function renderOIR(el) {
               <div style="font-weight:600;flex:1;">Q${q.num}. ${formatOIRPromptHTML(q)}</div>
               ${q._topic ? `<span class="badge" style="flex-shrink:0;font-size:10.5px;">${esc(q._topic)}</span>` : ""}
             </div>
-            ${q.image ? `<img src="${esc(mediaUrl(q.image))}" style="max-width:100%;max-height:240px;border-radius:8px;background:#fff;margin:8px 0;display:block;" />` : ""}
+            ${q.image ? `<img src="${esc(mediaUrl(q.image))}" style="max-width:100%;max-height:360px;border-radius:8px;background:#fff;padding:6px;margin:8px 0;display:block;" />` : ""}
             ${q.svg ? `<div>${q.svg}</div>` : ""}
             ${optsEntries.length ? `
               <div class="oir-opts">${optsEntries.map(([k, v]) => `<button class="oir-opt ${sess.answers[q.num] === k ? "selected" : ""}" onclick="pickOIROption(${q.num}, '${k}', this)"><strong>${k.toUpperCase()}.</strong> ${esc(v)}</button>`).join("")}</div>
             ` : `
               <div class="oir-blank-wrap">
-                <label class="muted small" for="oirBlank_${q.num}">${isNumeric ? "Write digit:" : "Write single letter:"}</label>
-                <input type="text" id="oirBlank_${q.num}" class="input oir-blank-input" maxlength="8" autocomplete="off"
+                <label class="muted small" for="oirBlank_${q.num}">${isNumeric ? "Type single digit (0–9):" : "Type single letter (a–z):"}</label>
+                <input type="text" id="oirBlank_${q.num}" class="input oir-blank-input" maxlength="8"
+                  inputmode="${isNumeric ? "numeric" : "text"}" autocapitalize="none" autocomplete="off" spellcheck="false"
                   placeholder="${isNumeric ? "e.g. 4" : "e.g. a"}"
                   value="${esc(sess.answers[q.num] || "")}"
                   oninput="pickOIRBlank(${q.num}, this.value)" />

@@ -15,7 +15,7 @@
           "d": "One should not stop."
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Someone who constantly moves/changes jobs rarely builds steady prosperity."
       },
       {
         "num": 2,
@@ -27,7 +27,7 @@
           "d": "Only just"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "By the narrowest margin possible; only just."
       },
       {
         "num": 3,
@@ -39,7 +39,7 @@
           "d": "To maintain grit and enthusiasm until the end"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Old boxing idiom meaning to concede defeat or surrender."
       },
       {
         "num": 4,
@@ -51,7 +51,7 @@
           "d": "To do a hazardous thing without any idea of the result"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To take a risky step without knowing its outcome."
       },
       {
         "num": 5,
@@ -63,7 +63,7 @@
           "d": "360°"
         },
         "answer": "d",
-        "solution": "In 12 hour an hour-hand rotates by 360° i.e. one complete revolution. Hence in one hour it does Therefore in 12 hours it will cover, 30°× 12=360°"
+        "solution": "In 12 hours, the hour-hand completes 1 full circle = 360° (30° per hour × 12 = 360°)."
       },
       {
         "num": 6,
@@ -75,7 +75,7 @@
           "d": "40"
         },
         "answer": "c",
-        "solution": "Let x be the original number of birds Birds left after the hunter killed half of them = x/2 Bird left after killing one-third of the remaining = Now x/3 = 10 Hence, x = 30"
+        "solution": "After killing half, x/2 birds remain. Killing 1/3 of remaining leaves (2/3)(x/2) = x/3 = 10 ⇒ x = 30 birds."
       },
       {
         "num": 7,
@@ -87,7 +87,7 @@
           "d": "2500"
         },
         "answer": "d",
-        "solution": "35% = 7/20 and 3/5 = 12/20 ie 19/20 in total Ramesh’s share of Rs 125 must therefore be 1/20 Total sum of money, therefore, is Rs 125 × 20 = 2,500"
+        "solution": "Ram = 35% (7/20) and Ramesh = 3/5 (12/20), totaling 19/20. Rakesh's remaining Rs 125 = 1/20 ⇒ Total = 125 × 20 = Rs 2,500."
       },
       {
         "num": 8,
@@ -99,7 +99,7 @@
           "d": "None of these"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Profit ratio matches investment ratio = 85,000 : 15,000 = 17 : 3 (not in options a–c, so None of these)."
       },
       {
         "num": 9,
@@ -111,7 +111,7 @@
           "d": "They don’t like Indian climate"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Skilled/educated migration is primarily driven by better employment and career opportunities."
       },
       {
         "num": 10,
@@ -123,7 +123,7 @@
           "d": "Fossil fuel will be finished in near future"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Renewable energy (solar, wind, hydro) minimizes pollution and greenhouse emissions compared to fossil fuels."
       },
       {
         "num": 11,
@@ -159,7 +159,7 @@
           "d": "13"
         },
         "answer": "b",
-        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added; in the second, 2 is subtracted."
+        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added; in the second, 2 is subtracted."
       },
       {
         "num": 14,
@@ -183,7 +183,7 @@
           "d": "FPHZZKAB"
         },
         "answer": "a",
-        "solution": "The letters at odd positions are each moved one step backward, while the letters at even positions are respectively moved six, five, four, three, two, ?? steps backward to obtain the corresponding letters of the code."
+        "solution": "Letters at odd positions move 1 step backward, while letters at even positions move 6, 5, 4, 3 steps backward respectively."
       },
       {
         "num": 16,
@@ -207,7 +207,7 @@
           "d": "Gram"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Grey' last among the four words."
       },
       {
         "num": 18,
@@ -219,7 +219,7 @@
           "d": "Quote"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Quote' last among the four words."
       },
       {
         "num": 19,
@@ -230,7 +230,7 @@
         },
         "answer": "a",
         "solution": "Yes — Top face A stays on top while the cube rotates 90° leftward (C moves from right to front, revealing D).",
-        "svg": "<svg viewBox=\"0 0 360 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:360px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28.0 124.4,45.0 95,62 65.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"65.6,45.0 95,62 95,96.0 65.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95,62 124.4,45.0 124.4,79.0 95,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"95\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">A</text><text x=\"80.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">B</text><text x=\"109.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">C</text><text x=\"155\" y=\"66\" font-size=\"16\" fill=\"#64748b\">→</text><polygon points=\"220,28.0 249.4,45.0 220,62 190.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"190.6,45.0 220,62 220,96.0 190.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"220,62 249.4,45.0 249.4,79.0 220,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"220\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">A</text><text x=\"205.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">C</text><text x=\"234.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">D</text><text x=\"160\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Compare both views (rotated horizontally)</text></svg>"
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28.0 124.4,45.0 95,62 65.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"65.6,45.0 95,62 95,96.0 65.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95,62 124.4,45.0 124.4,79.0 95,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"95\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">A</text><text x=\"80.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">B</text><text x=\"109.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">C</text><text x=\"155\" y=\"66\" font-size=\"16\" fill=\"#64748b\">→</text><polygon points=\"220,28.0 249.4,45.0 220,62 190.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"190.6,45.0 220,62 220,96.0 190.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"220,62 249.4,45.0 249.4,79.0 220,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"220\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">A</text><text x=\"205.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">C</text><text x=\"234.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">D</text><text x=\"165\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Compare both views</text></svg>"
       },
       {
         "num": 20,
@@ -241,7 +241,7 @@
         },
         "answer": "a",
         "solution": "Yes — Top face △ stays on top while rotated 90° leftward (○ moves to front face, revealing ★ on right).",
-        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28.0 124.4,45.0 95,62 65.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"65.6,45.0 95,62 95,96.0 65.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95,62 124.4,45.0 124.4,79.0 95,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"95\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">△</text><text x=\"80.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">□</text><text x=\"109.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">○</text><text x=\"155\" y=\"66\" font-size=\"16\" fill=\"#64748b\">→</text><polygon points=\"220,28.0 249.4,45.0 220,62 190.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"190.6,45.0 220,62 220,96.0 190.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"220,62 249.4,45.0 249.4,79.0 220,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"220\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">△</text><text x=\"205.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">○</text><text x=\"234.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">★</text><text x=\"165\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Compare both views (90° rotation around vertical axis)</text></svg>"
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28.0 124.4,45.0 95,62 65.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"65.6,45.0 95,62 95,96.0 65.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95,62 124.4,45.0 124.4,79.0 95,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"95\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">△</text><text x=\"80.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">□</text><text x=\"109.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">○</text><text x=\"155\" y=\"66\" font-size=\"16\" fill=\"#64748b\">→</text><polygon points=\"220,28.0 249.4,45.0 220,62 190.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"190.6,45.0 220,62 220,96.0 190.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"220,62 249.4,45.0 249.4,79.0 220,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"220\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">△</text><text x=\"205.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">○</text><text x=\"234.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">★</text><text x=\"165\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Compare both views</text></svg>"
       }
     ]
   },
@@ -261,7 +261,7 @@
           "d": "To good bargain"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Resembling one's parents/ancestors in character or traits."
       },
       {
         "num": 2,
@@ -273,7 +273,7 @@
           "d": "To see hidden meaning"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "To suspect deceit, foul play, or something wrong."
       },
       {
         "num": 3,
@@ -285,7 +285,7 @@
           "d": "To bring out something sensational attracting"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To win rapid, overwhelming enthusiasm or captivate unexpectedly."
       },
       {
         "num": 4,
@@ -297,7 +297,7 @@
           "d": "To maintain grit and enthusiasm until the end"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Old boxing idiom meaning to concede defeat or surrender."
       },
       {
         "num": 5,
@@ -309,7 +309,7 @@
           "d": "To keep on insulting"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "To talk persistently and tediously about the same topic."
       },
       {
         "num": 6,
@@ -321,7 +321,7 @@
           "d": "To catch somebody suddenly"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To catch someone unprepared or off guard."
       },
       {
         "num": 7,
@@ -333,7 +333,7 @@
           "d": "To talk irrelevant"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "To disclose secret or confidential information."
       },
       {
         "num": 8,
@@ -345,7 +345,7 @@
           "d": "To fail in one’s plans because one goes to the wrong people for help"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To seek support from people who cannot appreciate or help your plan."
       },
       {
         "num": 9,
@@ -357,7 +357,7 @@
           "d": "To hit the correct mark"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To act or strike unfairly beyond accepted rules."
       },
       {
         "num": 10,
@@ -369,7 +369,7 @@
           "d": "To become discourteous"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To lose courage or become afraid at the last moment."
       },
       {
         "num": 11,
@@ -381,7 +381,7 @@
           "d": "To do a hazardous thing without any idea of the result"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To take a risky step without knowing its outcome."
       },
       {
         "num": 12,
@@ -393,7 +393,7 @@
           "d": "To get the impossible"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "To dismiss/booing away or be sent away in disapproval."
       },
       {
         "num": 13,
@@ -405,7 +405,7 @@
           "d": "To be bitter enemy"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To be on extremely hostile, bitter terms."
       },
       {
         "num": 14,
@@ -417,7 +417,7 @@
           "d": "To start to grapple with it"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "To reject or treat something with scornful dislike."
       },
       {
         "num": 15,
@@ -429,7 +429,7 @@
           "d": "To say plainly"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "To avoid public humiliation or preserve dignity."
       },
       {
         "num": 16,
@@ -441,7 +441,7 @@
           "d": "to end up partnership"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "To initiate friendly conversation and ease social tension."
       },
       {
         "num": 17,
@@ -453,7 +453,7 @@
           "d": "To discuss dirty and scandalous matters of personal nature in the presence of strangers"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To air private/scandalous disputes openly before outsiders."
       },
       {
         "num": 18,
@@ -465,7 +465,7 @@
           "d": "to be rich and poor frequently"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "To keep changing one's attitude or support inconsistently."
       },
       {
         "num": 19,
@@ -477,7 +477,7 @@
           "d": "To deceive"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To mislead or deceive someone."
       },
       {
         "num": 20,
@@ -489,7 +489,7 @@
           "d": "Spending more than his income"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To be extremely wealthy."
       }
     ]
   },
@@ -509,7 +509,7 @@
           "d": "One should not stop."
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Someone who constantly moves/changes jobs rarely builds steady prosperity."
       },
       {
         "num": 2,
@@ -521,7 +521,7 @@
           "d": "hope for the best"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "After every dark phase, change/improvement inevitably follows."
       },
       {
         "num": 3,
@@ -533,7 +533,7 @@
           "d": "To take seriously"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "To accept a claim cautiously with skepticism/reservation."
       },
       {
         "num": 4,
@@ -545,7 +545,7 @@
           "d": "None of these"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To remain calm and composed in a crisis."
       },
       {
         "num": 5,
@@ -557,7 +557,7 @@
           "d": "To rob"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "To argue, duel, or fight with someone."
       },
       {
         "num": 6,
@@ -569,7 +569,7 @@
           "d": "To become rational"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Euphemism meaning to die or stop functioning."
       },
       {
         "num": 7,
@@ -581,7 +581,7 @@
           "d": "To change the old habits and adopt new ones"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To reform and adopt better habits or behavior."
       },
       {
         "num": 8,
@@ -593,7 +593,7 @@
           "d": "To tax one's mind and body"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To be in strong disagreement, strife, or conflict."
       },
       {
         "num": 9,
@@ -605,7 +605,7 @@
           "d": "To speak at random"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To speak foolishly or without real knowledge."
       },
       {
         "num": 10,
@@ -617,7 +617,7 @@
           "d": "To become contemptuous of"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To show contempt or disregard."
       },
       {
         "num": 11,
@@ -629,7 +629,7 @@
           "d": "A foolish idea"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "An unrealistic, impractical wish or scheme."
       },
       {
         "num": 12,
@@ -641,7 +641,7 @@
           "d": "To leave useless pursuits"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Euphemism meaning to die or stop functioning."
       },
       {
         "num": 13,
@@ -653,7 +653,7 @@
           "d": "To live in quiet and comfort"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To live comfortably without hardship or worry."
       },
       {
         "num": 14,
@@ -665,7 +665,7 @@
           "d": "To maintain one’s position"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To hold firm and persevere under pressure (stand one's ground)."
       },
       {
         "num": 15,
@@ -677,7 +677,7 @@
           "d": "To bypass the legal process and take action according to one’s own whims"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "To confront a difficult problem directly with courage."
       },
       {
         "num": 16,
@@ -689,7 +689,7 @@
           "d": "To lose the balance"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "To panic, become over-excited, and lose self-control."
       },
       {
         "num": 17,
@@ -701,7 +701,7 @@
           "d": "Only just"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "By the narrowest margin possible; only just."
       },
       {
         "num": 18,
@@ -713,7 +713,7 @@
           "d": "To reject the prize"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Chivalric gesture issuing a challenge to fight/compete."
       },
       {
         "num": 19,
@@ -725,7 +725,7 @@
           "d": "In suspense"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Temporarily suspended, paused, or in suspense."
       },
       {
         "num": 20,
@@ -737,7 +737,7 @@
           "d": "To offer to a person a thing which he cannot appreciate"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "To offer valuable things to someone incapable of appreciating them."
       }
     ]
   },
@@ -812,7 +812,7 @@
       },
       {
         "num": 10,
-        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A konm is a person who practices religious asceticism, living either alone or with any number of wild animals.",
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A konm is a person who practices religious asceticism, living either alone or in a monastic community.",
         "options": {},
         "answer": "k",
         "solution": "monk"
@@ -826,7 +826,7 @@
       },
       {
         "num": 12,
-        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A opyl is cunning plan or action designed to turn a situation to one's own advantage.",
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. A opyl is a cunning plan or action designed to turn a situation to one's own advantage.",
         "options": {},
         "answer": "y",
         "solution": "ploy"
@@ -862,7 +862,7 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. aprkn is a kind of magic word.",
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. aprkn is a practical joke or mischievous trick.",
         "options": {},
         "answer": "k",
         "solution": "Prank"
@@ -904,7 +904,7 @@
       },
       {
         "num": 7,
-        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. nntiiife is limitless or endless in space, extent, or size; impossible to measure or calculate.",
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. nntiiife is limitless or endless in space, extent, or size; impossible to measure or calculate.",
         "options": {},
         "answer": "e",
         "solution": "infinite"
@@ -967,7 +967,7 @@
       },
       {
         "num": 16,
-        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. grrpaahpa a distinct section of a piece of writing, usually dealing with a single theme and indicated by a new line, indentation, or numbering",
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. grrpaahpa is a distinct section of a piece of writing, usually dealing with a single theme and indicated by a new line, indentation, or numbering.",
         "options": {},
         "answer": "h",
         "solution": "paragraph"
@@ -1018,7 +1018,7 @@
           "d": "27"
         },
         "answer": "b",
-        "solution": "This is a multiplication series; each number is 3 times the previous number."
+        "solution": "This is a multiplication series; each number is 3 times the previous number."
       },
       {
         "num": 2,
@@ -1030,7 +1030,7 @@
           "d": "Z26"
         },
         "answer": "a",
-        "solution": "In this series, the letters progress by 1; the numbers decrease by 3."
+        "solution": "In this series, the letters progress by 1; the numbers decrease by 3."
       },
       {
         "num": 3,
@@ -1054,7 +1054,7 @@
           "d": "E3"
         },
         "answer": "c",
-        "solution": "The letters decrease by 1; the numbers are multiplied by 2."
+        "solution": "The letters decrease by 1; the numbers are multiplied by 2."
       },
       {
         "num": 5,
@@ -1066,7 +1066,7 @@
           "d": "XVII"
         },
         "answer": "d",
-        "solution": "This is a simple addition series; each number is 3 more than the previous number."
+        "solution": "This is a simple addition series; each number is 3 more than the previous number."
       },
       {
         "num": 6,
@@ -1078,7 +1078,7 @@
           "d": "IV"
         },
         "answer": "c",
-        "solution": "This is a simple subtraction series; each number is 4 less than the previous number."
+        "solution": "This is a simple subtraction series; each number is 4 less than the previous number."
       },
       {
         "num": 7,
@@ -1146,7 +1146,7 @@
           "d": "13"
         },
         "answer": "b",
-        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added; in the second, 2 is subtracted."
+        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added; in the second, 2 is subtracted."
       },
       {
         "num": 2,
@@ -1194,7 +1194,7 @@
           "d": "1/16"
         },
         "answer": "b",
-        "solution": "This is a simple division series; each number is one-half of the previous number."
+        "solution": "This is a simple division series; each number is one-half of the previous number."
       },
       {
         "num": 6,
@@ -1206,7 +1206,7 @@
           "d": "44"
         },
         "answer": "b",
-        "solution": "This is a simple alternating addition and subtraction series. The first series begins with 8 and adds 3; the second begins with 43 and subtracts 2."
+        "solution": "This is a simple alternating addition and subtraction series. The first series begins with 8 and adds 3; the second begins with 43 and subtracts 2."
       },
       {
         "num": 7,
@@ -1322,7 +1322,7 @@
           "d": "211"
         },
         "answer": "d",
-        "solution": "In this addition series, 1 is added to the first number; 2 is added to the second number; 3 is added to the third number; and so forth."
+        "solution": "In this addition series, 1 is added to the first number; 2 is added to the second number; 3 is added to the third number; and so forth."
       },
       {
         "num": 6,
@@ -1370,7 +1370,7 @@
           "d": "26"
         },
         "answer": "c",
-        "solution": "In this simple alternating subtraction and addition series; 1 is subtracted, then 2 is added, and so on."
+        "solution": "In this simple alternating subtraction and addition series; 1 is subtracted, then 2 is added, and so on."
       },
       {
         "num": 10,
@@ -1382,7 +1382,7 @@
           "d": "15"
         },
         "answer": "d",
-        "solution": "This alternating addition series begins with 3; then 1 is added to give 4; then 3 is added to give 7; then 1 is added, and so on."
+        "solution": "This alternating addition series begins with 3; then 1 is added to give 4; then 3 is added to give 7; then 1 is added, and so on."
       },
       {
         "num": 11,
@@ -1642,7 +1642,7 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "If in a certain language, MACHINE is coded as LBB1HOD, which word would be coded as SLTMFNB?",
+        "prompt": "If in a certain language, MACHINE is coded as LBBIHOD, which word would be coded as SLTMFNB?",
         "options": {
           "a": "TMUNGOC",
           "b": "TMUNGMC",
@@ -1845,7 +1845,7 @@
         "prompt": "In a certain code, SUBSTITUTION is written as ITSBUSNOITUT. How is DISTRIBUTION written in that code?",
         "options": {
           "a": "IRTDISNOIUTB",
-          "b": "1RTSIDNOIBUT",
+          "b": "IRTSIDNOIBUT",
           "c": "IRTDISNOITUB",
           "d": "IRTSIDNOITUB"
         },
@@ -1874,7 +1874,7 @@
           "d": "FPHZZKAB"
         },
         "answer": "a",
-        "solution": "The letters at odd positions are each moved one step backward, while the letters at even positions are respectively moved six, five, four, three, two, ?? steps backward to obtain the corresponding letters of the code."
+        "solution": "Letters at odd positions move 1 step backward, while letters at even positions move 6, 5, 4, 3 steps backward respectively."
       },
       {
         "num": 10,
@@ -1966,7 +1966,7 @@
           "d": "ROKANAM"
         },
         "answer": "a",
-        "solution": "The word is first written twice and the letters at the even positions in the word so obtained from the code."
+        "solution": "The word is first written twice and the letters at the even positions in the word so obtained form the code."
       },
       {
         "num": 2,
@@ -2014,7 +2014,7 @@
           "d": "NORTECDII"
         },
         "answer": "b",
-        "solution": "The word in divided into groups of three letters each and then the letters in each group are written in a reverse order to obtain the code."
+        "solution": "The word is divided into groups of three letters each and then the letters in each group are written in a reverse order to obtain the code."
       },
       {
         "num": 6,
@@ -2050,7 +2050,7 @@
           "d": "NQPTJOHJ"
         },
         "answer": "d",
-        "solution": "Each letter in the word is moved one step forward and the first letter of the group. So obtained is put at the end, to obtain the code."
+        "solution": "Each letter in the word is moved one step forward and the first letter of the group so obtained is put at the end, to obtain the code."
       },
       {
         "num": 9,
@@ -2086,7 +2086,7 @@
           "d": "QDFHS"
         },
         "answer": "d",
-        "solution": "The letters of the word are written in a reverse order and then each latter is moved one step backward to obtain the code."
+        "solution": "The letters of the word are written in a reverse order and then each letter is moved one step backward to obtain the code."
       },
       {
         "num": 12,
@@ -2202,14 +2202,14 @@
       },
       {
         "num": 9,
-        "prompt": "Write the last alphabet of the word which comes last in dictionary. Echo, Edge, Eerie, Effort",
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Echo, Edge, Eerie, Effort",
         "options": {},
         "answer": "t",
         "solution": "Last word alphabetically is 'Effort'; last letter = 't'."
       },
       {
         "num": 10,
-        "prompt": "Write the last alphabet of the word which comes last in dictionary. Grade, Glint, Glare, Gig",
+        "prompt": "Write the last alphabet of the word which comes last in the dictionary. Grade, Glint, Glare, Gig",
         "options": {},
         "answer": "e",
         "solution": "Last word alphabetically is 'Grade'; last letter = 'e'."
@@ -2388,7 +2388,7 @@
           "d": "Quote"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Quote' last among the four words."
       },
       {
         "num": 2,
@@ -2400,7 +2400,7 @@
           "d": "Remedy"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Remote' last among the four words."
       },
       {
         "num": 3,
@@ -2412,7 +2412,7 @@
           "d": "Shot"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Show' last among the four words."
       },
       {
         "num": 4,
@@ -2424,7 +2424,7 @@
           "d": "Tank"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Team' last among the four words."
       },
       {
         "num": 5,
@@ -2436,7 +2436,7 @@
           "d": "Union"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Update' last among the four words."
       },
       {
         "num": 6,
@@ -2448,7 +2448,7 @@
           "d": "Veer"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Veer' last among the four words."
       },
       {
         "num": 7,
@@ -2460,7 +2460,7 @@
           "d": "Wear"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Wear' last among the four words."
       },
       {
         "num": 8,
@@ -2472,7 +2472,7 @@
           "d": "Yen"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Yes' last among the four words."
       },
       {
         "num": 9,
@@ -2484,7 +2484,7 @@
           "d": "Zoology"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Zoology' last among the four words."
       },
       {
         "num": 10,
@@ -2496,7 +2496,7 @@
           "d": "Act"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Ad' last among the four words."
       }
     ]
   },
@@ -2508,7 +2508,7 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "Which word will comes last in the dictionary?",
+        "prompt": "Which word will come last in the dictionary?",
         "options": {
           "a": "Adore",
           "b": "Alike",
@@ -2516,7 +2516,7 @@
           "d": "Agent"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Alike' last among the four words."
       },
       {
         "num": 2,
@@ -2528,7 +2528,7 @@
           "d": "Box"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Brick' last among the four words."
       },
       {
         "num": 3,
@@ -2540,7 +2540,7 @@
           "d": "Clear"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Clear' last among the four words."
       },
       {
         "num": 4,
@@ -2552,7 +2552,7 @@
           "d": "Domain"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Downfall' last among the four words."
       },
       {
         "num": 5,
@@ -2560,11 +2560,11 @@
         "options": {
           "a": "Entry",
           "b": "Envy",
-          "c": "envisage",
-          "d": "Envy"
+          "c": "Envisage",
+          "d": "Envoy"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Envy' last among the four words."
       },
       {
         "num": 6,
@@ -2576,7 +2576,7 @@
           "d": "Fault"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Feed' last among the four words."
       },
       {
         "num": 7,
@@ -2588,7 +2588,7 @@
           "d": "Gram"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Grey' last among the four words."
       },
       {
         "num": 8,
@@ -2600,7 +2600,7 @@
           "d": "Hike"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Hiss' last among the four words."
       },
       {
         "num": 9,
@@ -2612,7 +2612,7 @@
           "d": "Improve"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Incense' last among the four words."
       },
       {
         "num": 10,
@@ -2624,7 +2624,7 @@
           "d": "jog"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Alphabetical order puts 'jog' last among the four words."
       },
       {
         "num": 11,
@@ -2636,7 +2636,7 @@
           "d": "Learn"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Left' last among the four words."
       },
       {
         "num": 12,
@@ -2648,7 +2648,7 @@
           "d": "Miss"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Mist' last among the four words."
       },
       {
         "num": 13,
@@ -2660,7 +2660,7 @@
           "d": "Number"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Numerous' last among the four words."
       },
       {
         "num": 14,
@@ -2672,7 +2672,7 @@
           "d": "Object"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Offend' last among the four words."
       },
       {
         "num": 15,
@@ -2684,7 +2684,7 @@
           "d": "Phone"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Alphabetical order puts 'Phone' last among the four words."
       }
     ]
   },
@@ -2727,8 +2727,9 @@
           "c": "C"
         },
         "answer": "c",
-        "solution": "Upper side of the cube C has stripes matching those of Set A",
-        "image": "/media/oir_cubes/cube_sets_q3.png"
+        "solution": "Set A cubes each carry a striped face; Set B cubes carry only solid/open shapes; Cube C has horizontal stripes on its top face matching Set A.",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 460 198\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:460px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><text x=\"14\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET A:</text><text x=\"236\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET B:</text><polygon points=\"46,32 63.3,42.0 46,52 28.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"28.7,42.0 46,52 46,72 28.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"46,52 63.3,42.0 63.3,62.0 46,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><circle cx=\"46\" cy=\"42.0\" r=\"4.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><path d=\"M33.3,54.7 H41.3 M33.3,57.0 H41.3 M33.3,59.3 H41.3\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"54.7,51.2 60.5,61.3 48.9,61.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"100,32 117.3,42.0 100,52 82.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"82.7,42.0 100,52 100,72 82.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"100,52 117.3,42.0 117.3,62.0 100,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"95.3\" y=\"37.3\" width=\"9.4\" height=\"9.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"91.3,51.6 96.7,57.0 91.3,62.4 85.9,57.0\" fill=\"#0f172a\"/><path d=\"M104.7,54.7 H112.7 M104.7,57.0 H112.7 M104.7,59.3 H112.7\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"154,32 171.3,42.0 154,52 136.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"136.7,42.0 154,52 154,72 136.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"154,52 171.3,42.0 171.3,62.0 154,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><path d=\"M150.0,39.7 H158.0 M150.0,42.0 H158.0 M150.0,44.3 H158.0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><path d=\"M140.6,52.3 L150.0,61.7 M150.0,52.3 L140.6,61.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"162.7\" cy=\"57.0\" r=\"4.3\" fill=\"#0f172a\"/><polygon points=\"268,32 285.3,42.0 268,52 250.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"250.7,42.0 268,52 268,72 250.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"268,52 285.3,42.0 285.3,62.0 268,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><circle cx=\"265.5\" cy=\"39.5\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"268\" cy=\"42.0\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"270.5\" cy=\"44.5\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"259.3\" cy=\"57.0\" r=\"4.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"276.7,51.2 282.5,61.3 270.9,61.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"322,32 339.3,42.0 322,52 304.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"304.7,42.0 322,52 322,72 304.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"322,52 339.3,42.0 339.3,62.0 322,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><path d=\"M317.3,37.3 L326.7,46.7 M326.7,37.3 L317.3,46.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"310.8\" cy=\"54.5\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"313.3\" cy=\"57.0\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"315.8\" cy=\"59.5\" r=\"1.5\" fill=\"#0f172a\"/><rect x=\"326.0\" y=\"52.3\" width=\"9.4\" height=\"9.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"376,32 393.3,42.0 376,52 358.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"358.7,42.0 376,52 376,72 358.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"376,52 393.3,42.0 393.3,62.0 376,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><path d=\"M376,37.3 V46.7 M371.3,42.0 H380.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"367.3\" cy=\"57.0\" r=\"4.3\" fill=\"#0f172a\"/><circle cx=\"382.2\" cy=\"54.5\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"384.7\" cy=\"57.0\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"387.2\" cy=\"59.5\" r=\"1.5\" fill=\"#0f172a\"/><line x1=\"12\" y1=\"88\" x2=\"448\" y2=\"88\" stroke=\"#cbd5e1\"/><text x=\"14\" y=\"108\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">CANDIDATES:</text><polygon points=\"135,114 154.1,125.0 135,136 115.9,125.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"115.9,125.0 135,136 135,158 115.9,147.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"135,136 154.1,125.0 154.1,147.0 135,158\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><circle cx=\"132.2\" cy=\"122.2\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"135\" cy=\"125.0\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"137.8\" cy=\"127.8\" r=\"1.5\" fill=\"#0f172a\"/><rect x=\"120.3\" y=\"136.3\" width=\"10.4\" height=\"10.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"144.5\" cy=\"141.5\" r=\"4.8\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"135\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Cube A</text><polygon points=\"233,114 252.1,125.0 233,136 213.9,125.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"213.9,125.0 233,136 233,158 213.9,147.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"233,136 252.1,125.0 252.1,147.0 233,158\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><path d=\"M227.8,119.8 L238.2,130.2 M238.2,119.8 L227.8,130.2\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M223.5,136.3 V146.7 M218.3,141.5 H228.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"242.5\" cy=\"141.5\" r=\"4.8\" fill=\"#0f172a\"/><text x=\"233\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Cube B</text><polygon points=\"331,114 350.1,125.0 331,136 311.9,125.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"311.9,125.0 331,136 331,158 311.9,147.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"331,136 350.1,125.0 350.1,147.0 331,158\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><path d=\"M326.6,122.4 H335.4 M326.6,125.0 H335.4 M326.6,127.6 H335.4\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"316.3\" y=\"136.3\" width=\"10.4\" height=\"10.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"340.5\" cy=\"141.5\" r=\"4.8\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"331\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Cube C</text></svg>"
       },
       {
         "num": 4,
@@ -2787,8 +2788,9 @@
           "c": "C"
         },
         "answer": "a",
-        "solution": "In set A there is at least 1 circle inside the figure In set B there is at least 1 circle outside the figure. In cube A upper side there is one figure with one circle inside.",
-        "image": "/media/oir_cubes/cube_sets_q8.png"
+        "solution": "In Set A, each cube shows a small circle INSIDE another figure; in Set B, the circle sits OUTSIDE the figure; Cube A has a circle inside a triangle on top.",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 460 198\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:460px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><text x=\"14\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET A:</text><text x=\"236\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET B:</text><polygon points=\"46,32 63.3,42.0 46,52 28.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"28.7,42.0 46,52 46,72 28.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"46,52 63.3,42.0 63.3,62.0 46,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"41.3\" y=\"37.3\" width=\"9.4\" height=\"9.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"46\" cy=\"42.0\" r=\"1.7\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><path d=\"M32.6,52.3 L42.0,61.7 M42.0,52.3 L32.6,61.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"54.7,51.2 60.5,61.3 48.9,61.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"100,32 117.3,42.0 100,52 82.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"82.7,42.0 100,52 100,72 82.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"100,52 117.3,42.0 117.3,62.0 100,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><path d=\"M100,37.3 V46.7 M95.3,42.0 H104.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"91.3,51.6 96.7,61.3 85.9,61.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"91.3\" cy=\"58.3\" r=\"1.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><circle cx=\"106.2\" cy=\"54.5\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"108.7\" cy=\"57.0\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"111.2\" cy=\"59.5\" r=\"1.5\" fill=\"#0f172a\"/><polygon points=\"154,32 171.3,42.0 154,52 136.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"136.7,42.0 154,52 154,72 136.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"154,52 171.3,42.0 171.3,62.0 154,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"154,36.2 159.8,46.3 148.2,46.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><path d=\"M145.3,52.3 V61.7 M140.6,57.0 H150.0\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"162.7,51.6 168.1,57.0 162.7,62.4 157.3,57.0\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"162.7\" cy=\"57.0\" r=\"1.7\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><polygon points=\"268,32 285.3,42.0 268,52 250.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"250.7,42.0 268,52 268,72 250.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"268,52 285.3,42.0 285.3,62.0 268,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"262.8\" y=\"38.8\" width=\"6.4\" height=\"6.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"272.0\" cy=\"39.8\" r=\"2\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><path d=\"M254.6,52.3 L264.0,61.7 M264.0,52.3 L254.6,61.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M276.7,52.3 V61.7 M272.0,57.0 H281.4\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"322,32 339.3,42.0 322,52 304.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"304.7,42.0 322,52 322,72 304.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"322,52 339.3,42.0 339.3,62.0 322,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"322,36.6 327.4,42.0 322,47.4 316.6,42.0\" fill=\"#0f172a\"/><polygon points=\"311.9,52.7 315.8,60.6 308.3,60.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"317.3\" cy=\"55.6\" r=\"2\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><circle cx=\"328.2\" cy=\"54.5\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"330.7\" cy=\"57.0\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"333.2\" cy=\"59.5\" r=\"1.5\" fill=\"#0f172a\"/><polygon points=\"376,32 393.3,42.0 376,52 358.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"358.7,42.0 376,52 376,72 358.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"376,52 393.3,42.0 393.3,62.0 376,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"370.8\" y=\"38.8\" width=\"6.4\" height=\"6.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"380.0\" cy=\"39.8\" r=\"2\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><polygon points=\"367.3,51.2 373.1,61.3 361.5,61.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><path d=\"M380.0,52.3 L389.4,61.7 M389.4,52.3 L380.0,61.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"12\" y1=\"88\" x2=\"448\" y2=\"88\" stroke=\"#cbd5e1\"/><text x=\"14\" y=\"108\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">CANDIDATES:</text><polygon points=\"135,114 154.1,125.0 135,136 115.9,125.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"115.9,125.0 135,136 135,158 115.9,147.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"135,136 154.1,125.0 154.1,147.0 135,158\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"135,119.0 141.0,129.8 129.0,129.8\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"126.4\" r=\"1.8\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><path d=\"M125.5,136.3 V146.7 M120.3,141.5 H130.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"141.7\" cy=\"138.7\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"144.5\" cy=\"141.5\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"147.3\" cy=\"144.3\" r=\"1.5\" fill=\"#0f172a\"/><text x=\"135\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Cube A</text><polygon points=\"233,114 252.1,125.0 233,136 213.9,125.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"213.9,125.0 233,136 233,158 213.9,147.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"233,136 252.1,125.0 252.1,147.0 233,158\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"227.4\" y=\"121.4\" width=\"7.2\" height=\"7.2\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle cx=\"237.4\" cy=\"122.6\" r=\"2\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><path d=\"M218.3,136.3 L228.7,146.7 M228.7,136.3 L218.3,146.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"242.5,135.1 248.9,146.3 236.1,146.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"233\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Cube B</text><polygon points=\"331,114 350.1,125.0 331,136 311.9,125.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"311.9,125.0 331,136 331,158 311.9,147.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"331,136 350.1,125.0 350.1,147.0 331,158\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"331,119.0 337.0,125.0 331,131.0 325.0,125.0\" fill=\"#0f172a\"/><path d=\"M321.5,136.3 V146.7 M316.3,141.5 H326.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M335.3,136.3 L345.7,146.7 M345.7,136.3 L335.3,146.7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"331\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Cube C</text></svg>"
       },
       {
         "num": 9,
@@ -2811,8 +2813,9 @@
           "c": "C"
         },
         "answer": "b",
-        "solution": "Set A: Two arms are facing towards the edges and away from the center. Set B: Two arms are facing away from the edges and towards the center. Cube B: right side has two figures in which the two arms are facing towards the edges and away from center.",
-        "image": "/media/oir_cubes/cube_sets_q10.png"
+        "solution": "Set A shows brackets whose arms open OUTWARD toward the face edges; Set B shows brackets opening INWARD; Cube B's right face has outward arms matching Set A.",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 460 198\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:460px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><text x=\"14\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET A:</text><text x=\"236\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET B:</text><polygon points=\"46,32 63.3,42.0 46,52 28.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"28.7,42.0 46,52 46,72 28.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"46,52 63.3,42.0 63.3,62.0 46,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><g transform=\"translate(46,42.0) scale(0.72)\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"><path d=\"M-2.5,-7 V-4 H2.5 V-7\"/><path d=\"M-2.5,7 V4 H2.5 V7\"/><path d=\"M-7,-2 H-4 V2 H-7\"/><path d=\"M7,-2 H4 V2 H7\"/></g><circle cx=\"37.3\" cy=\"57.0\" r=\"4.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"54.7,51.2 60.5,61.3 48.9,61.3\" fill=\"#0f172a\"/><polygon points=\"100,32 117.3,42.0 100,52 82.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"82.7,42.0 100,52 100,72 82.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"100,52 117.3,42.0 117.3,62.0 100,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"95.3\" y=\"37.3\" width=\"9.4\" height=\"9.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><g transform=\"translate(91.3,57.0) scale(0.72)\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"><path d=\"M-2.5,-7 V-4 H2.5 V-7\"/><path d=\"M-2.5,7 V4 H2.5 V7\"/><path d=\"M-7,-2 H-4 V2 H-7\"/><path d=\"M7,-2 H4 V2 H7\"/></g><path d=\"M108.7,52.3 V61.7 M104.0,57.0 H113.4\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"154,32 171.3,42.0 154,52 136.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"136.7,42.0 154,52 154,72 136.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"154,52 171.3,42.0 171.3,62.0 154,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"154.0,35.9 155.6,39.8 159.8,40.1 156.6,42.8 157.6,47.0 154.0,44.7 150.4,47.0 151.4,42.8 148.2,40.1 152.4,39.8\" fill=\"#0f172a\"/><polygon points=\"145.3,51.2 151.1,61.3 139.5,61.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><g transform=\"translate(162.7,57.0) scale(0.72)\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"><path d=\"M-2.5,-7 V-4 H2.5 V-7\"/><path d=\"M-2.5,7 V4 H2.5 V7\"/><path d=\"M-7,-2 H-4 V2 H-7\"/><path d=\"M7,-2 H4 V2 H7\"/></g><polygon points=\"268,32 285.3,42.0 268,52 250.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"250.7,42.0 268,52 268,72 250.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"268,52 285.3,42.0 285.3,62.0 268,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><g transform=\"translate(268,42.0) scale(0.72)\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"><path d=\"M-2.5,-4 V-7 H2.5 V-4\"/><path d=\"M-2.5,4 V7 H2.5 V4\"/><path d=\"M-4,-2 H-7 V2 H-4\"/><path d=\"M4,-2 H7 V2 H4\"/></g><circle cx=\"259.3\" cy=\"57.0\" r=\"4.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"276.7,51.2 282.5,61.3 270.9,61.3\" fill=\"#0f172a\"/><polygon points=\"322,32 339.3,42.0 322,52 304.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"304.7,42.0 322,52 322,72 304.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"322,52 339.3,42.0 339.3,62.0 322,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"317.3\" y=\"37.3\" width=\"9.4\" height=\"9.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><g transform=\"translate(313.3,57.0) scale(0.72)\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"><path d=\"M-2.5,-4 V-7 H2.5 V-4\"/><path d=\"M-2.5,4 V7 H2.5 V4\"/><path d=\"M-4,-2 H-7 V2 H-4\"/><path d=\"M4,-2 H7 V2 H4\"/></g><path d=\"M330.7,52.3 V61.7 M326.0,57.0 H335.4\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"376,32 393.3,42.0 376,52 358.7,42.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"358.7,42.0 376,52 376,72 358.7,62.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"376,52 393.3,42.0 393.3,62.0 376,72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"376.0,35.9 377.6,39.8 381.8,40.1 378.6,42.8 379.6,47.0 376.0,44.7 372.4,47.0 373.4,42.8 370.2,40.1 374.4,39.8\" fill=\"#0f172a\"/><polygon points=\"367.3,51.2 373.1,61.3 361.5,61.3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><g transform=\"translate(384.7,57.0) scale(0.72)\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"><path d=\"M-2.5,-4 V-7 H2.5 V-4\"/><path d=\"M-2.5,4 V7 H2.5 V4\"/><path d=\"M-4,-2 H-7 V2 H-4\"/><path d=\"M4,-2 H7 V2 H4\"/></g><line x1=\"12\" y1=\"88\" x2=\"448\" y2=\"88\" stroke=\"#cbd5e1\"/><text x=\"14\" y=\"108\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">CANDIDATES:</text><polygon points=\"135,114 154.1,125.0 135,136 115.9,125.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"115.9,125.0 135,136 135,158 115.9,147.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"135,136 154.1,125.0 154.1,147.0 135,158\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><g transform=\"translate(135,125.0) scale(0.8)\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"><path d=\"M-2.5,-4 V-7 H2.5 V-4\"/><path d=\"M-2.5,4 V7 H2.5 V4\"/><path d=\"M-4,-2 H-7 V2 H-4\"/><path d=\"M4,-2 H7 V2 H4\"/></g><circle cx=\"125.5\" cy=\"141.5\" r=\"4.8\" fill=\"#0f172a\"/><polygon points=\"144.5,135.1 150.9,146.3 138.1,146.3\" fill=\"#0f172a\"/><text x=\"135\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Cube A</text><polygon points=\"233,114 252.1,125.0 233,136 213.9,125.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"213.9,125.0 233,136 233,158 213.9,147.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"233,136 252.1,125.0 252.1,147.0 233,158\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"233,118.6 239.4,129.8 226.6,129.8\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"218.3\" y=\"136.3\" width=\"10.4\" height=\"10.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><g transform=\"translate(242.5,141.5) scale(0.8)\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"><path d=\"M-2.5,-7 V-4 H2.5 V-7\"/><path d=\"M-2.5,7 V4 H2.5 V7\"/><path d=\"M-7,-2 H-4 V2 H-7\"/><path d=\"M7,-2 H4 V2 H7\"/></g><text x=\"233\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Cube B</text><polygon points=\"331,114 350.1,125.0 331,136 311.9,125.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"311.9,125.0 331,136 331,158 311.9,147.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"331,136 350.1,125.0 350.1,147.0 331,158\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><path d=\"M331,119.8 V130.2 M325.8,125.0 H336.2\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"318.7\" cy=\"138.7\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"321.5\" cy=\"141.5\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"324.3\" cy=\"144.3\" r=\"1.5\" fill=\"#0f172a\"/><circle cx=\"340.5\" cy=\"141.5\" r=\"4.8\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"331\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Cube C</text></svg>"
       }
     ]
   },
@@ -2863,8 +2866,9 @@
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
-        "solution": "No: Two different symbols",
-        "image": "/media/oir_cubes/similar_cubes_3_q4.png"
+        "solution": "No — Cube II shows two different symbols (◆ and ✕) while Top ▲ stays unchanged, so they are incompatible.",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28 122.7,44.0 95,60 67.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"67.3,44.0 95,60 95,92 67.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"95,60 122.7,44.0 122.7,76.0 95,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"95,35.2 103.8,50.6 86.2,50.6\" fill=\"#0f172a\"/><circle cx=\"81.1\" cy=\"68.0\" r=\"6.6\" fill=\"#0f172a\"/><polygon points=\"108.9,58.6 111.4,64.6 117.8,65.1 112.9,69.3 114.4,75.6 108.9,72.2 103.4,75.6 104.9,69.3 100.0,65.1 106.4,64.6\" fill=\"#0f172a\"/><text x=\"95\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube I</text><polygon points=\"225,28 252.7,44.0 225,60 197.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"197.3,44.0 225,60 225,92 197.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,60 252.7,44.0 252.7,76.0 225,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,35.2 233.8,50.6 216.2,50.6\" fill=\"#0f172a\"/><polygon points=\"211.1,59.8 219.3,68.0 211.1,76.2 202.9,68.0\" fill=\"#0f172a\"/><path d=\"M231.7,60.8 L246.1,75.2 M246.1,60.8 L231.7,75.2\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"225\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube II</text><text x=\"160\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#64748b\">→</text><text x=\"170\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Compare both views</text></svg>"
       },
       {
         "num": 5,
@@ -2907,8 +2911,9 @@
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "Yes: the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
-        "image": "/media/oir_cubes/similar_cubes_3_q8.png"
+        "solution": "Yes — rotating Cube I 90° toward the east moves Front ■ to Right, reveals Left ◆ on Front, and turns Top ↑ 90° CCW to ←.",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28 122.7,44.0 95,60 67.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"67.3,44.0 95,60 95,92 67.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"95,60 122.7,44.0 122.7,76.0 95,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><g transform=\"translate(95,44.0) rotate(0) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><rect x=\"73.9\" y=\"60.8\" width=\"14.4\" height=\"14.4\" fill=\"#0f172a\"/><polygon points=\"108.9,58.6 111.4,64.6 117.8,65.1 112.9,69.3 114.4,75.6 108.9,72.2 103.4,75.6 104.9,69.3 100.0,65.1 106.4,64.6\" fill=\"#0f172a\"/><text x=\"95\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube I</text><polygon points=\"225,28 252.7,44.0 225,60 197.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"197.3,44.0 225,60 225,92 197.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,60 252.7,44.0 252.7,76.0 225,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><g transform=\"translate(225,44.0) rotate(-90) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><polygon points=\"211.1,59.8 219.3,68.0 211.1,76.2 202.9,68.0\" fill=\"#0f172a\"/><rect x=\"231.7\" y=\"60.8\" width=\"14.4\" height=\"14.4\" fill=\"#0f172a\"/><text x=\"225\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube II</text><text x=\"160\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#64748b\">→</text><text x=\"170\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Compare both views</text></svg>"
       },
       {
         "num": 9,
@@ -2981,8 +2986,9 @@
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes -the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one.",
-        "image": "/media/oir_cubes/similar_cubes_2_q4.png"
+        "solution": "Yes — tilting Cube I 90° toward the south brings Top □ to Front, reveals Back ★ on Top, and turns Right ↑ 90° CW to →.",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28 122.7,44.0 95,60 67.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"67.3,44.0 95,60 95,92 67.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"95,60 122.7,44.0 122.7,76.0 95,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"87.8\" y=\"36.8\" width=\"14.4\" height=\"14.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"81.1\" cy=\"68.0\" r=\"6.6\" fill=\"#0f172a\"/><g transform=\"translate(108.9,68.0) rotate(0) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"95\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube I</text><polygon points=\"225,28 252.7,44.0 225,60 197.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"197.3,44.0 225,60 225,92 197.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,60 252.7,44.0 252.7,76.0 225,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225.0,34.6 227.5,40.6 233.9,41.1 229.0,45.3 230.5,51.6 225.0,48.2 219.5,51.6 221.0,45.3 216.1,41.1 222.5,40.6\" fill=\"#0f172a\"/><rect x=\"203.9\" y=\"60.8\" width=\"14.4\" height=\"14.4\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><g transform=\"translate(238.9,68.0) rotate(90) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"225\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube II</text><text x=\"160\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#64748b\">→</text><text x=\"170\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Compare both views</text></svg>"
       },
       {
         "num": 5,
@@ -3025,8 +3031,9 @@
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "Yes: the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one.",
-        "image": "/media/oir_cubes/similar_cubes_2_q8.png"
+        "solution": "Yes — rotating Cube I 90° toward the west brings Right ● to Front, reveals Back ▲ on Right, and turns Top ↑ 90° CW to →.",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28 122.7,44.0 95,60 67.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"67.3,44.0 95,60 95,92 67.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"95,60 122.7,44.0 122.7,76.0 95,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><g transform=\"translate(95,44.0) rotate(0) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><polygon points=\"81.1,58.6 83.6,64.6 90.0,65.1 85.1,69.3 86.6,75.6 81.1,72.2 75.6,75.6 77.1,69.3 72.2,65.1 78.6,64.6\" fill=\"#0f172a\"/><circle cx=\"108.9\" cy=\"68.0\" r=\"6.6\" fill=\"#0f172a\"/><text x=\"95\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube I</text><polygon points=\"225,28 252.7,44.0 225,60 197.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"197.3,44.0 225,60 225,92 197.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,60 252.7,44.0 252.7,76.0 225,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><g transform=\"translate(225,44.0) rotate(90) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><circle cx=\"211.1\" cy=\"68.0\" r=\"6.6\" fill=\"#0f172a\"/><polygon points=\"238.9,59.2 247.7,74.6 230.1,74.6\" fill=\"#0f172a\"/><text x=\"225\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube II</text><text x=\"160\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#64748b\">→</text><text x=\"170\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Compare both views</text></svg>"
       },
       {
         "num": 9,
@@ -3099,8 +3106,9 @@
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
-        "solution": "No-Clearly two of the symbols are different and as a result we cannot say conclusively if the two symbols are similar.",
-        "image": "/media/oir_cubes/similar_cubes_1_q4.png"
+        "solution": "No — Cube I has ▲, ●, ★ whereas Cube II introduces ■ while Top ▲ stays unchanged (incompatible orientation/faces).",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28 122.7,44.0 95,60 67.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"67.3,44.0 95,60 95,92 67.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"95,60 122.7,44.0 122.7,76.0 95,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"95,35.2 103.8,50.6 86.2,50.6\" fill=\"#0f172a\"/><circle cx=\"81.1\" cy=\"68.0\" r=\"6.6\" fill=\"#0f172a\"/><polygon points=\"108.9,58.6 111.4,64.6 117.8,65.1 112.9,69.3 114.4,75.6 108.9,72.2 103.4,75.6 104.9,69.3 100.0,65.1 106.4,64.6\" fill=\"#0f172a\"/><text x=\"95\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube I</text><polygon points=\"225,28 252.7,44.0 225,60 197.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"197.3,44.0 225,60 225,92 197.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,60 252.7,44.0 252.7,76.0 225,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,35.2 233.8,50.6 216.2,50.6\" fill=\"#0f172a\"/><rect x=\"203.9\" y=\"60.8\" width=\"14.4\" height=\"14.4\" fill=\"#0f172a\"/><circle cx=\"238.9\" cy=\"68.0\" r=\"6.6\" fill=\"#0f172a\"/><text x=\"225\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube II</text><text x=\"160\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#64748b\">→</text><text x=\"170\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Compare both views</text></svg>"
       },
       {
         "num": 5,
@@ -3143,8 +3151,9 @@
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "Yes: the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
-        "image": "/media/oir_cubes/similar_cubes_1_q8.png"
+        "solution": "Yes — rotating Cube I 90° toward the east moves Front ● to Right, brings hidden Left ▲ to Front, and rotates Top ↑ 90° CCW to ←.",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28 122.7,44.0 95,60 67.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"67.3,44.0 95,60 95,92 67.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"95,60 122.7,44.0 122.7,76.0 95,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><g transform=\"translate(95,44.0) rotate(0) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><circle cx=\"81.1\" cy=\"68.0\" r=\"6.6\" fill=\"#0f172a\"/><polygon points=\"108.9,58.6 111.4,64.6 117.8,65.1 112.9,69.3 114.4,75.6 108.9,72.2 103.4,75.6 104.9,69.3 100.0,65.1 106.4,64.6\" fill=\"#0f172a\"/><text x=\"95\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube I</text><polygon points=\"225,28 252.7,44.0 225,60 197.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"197.3,44.0 225,60 225,92 197.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,60 252.7,44.0 252.7,76.0 225,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><g transform=\"translate(225,44.0) rotate(-90) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><polygon points=\"211.1,59.2 219.9,74.6 202.3,74.6\" fill=\"#0f172a\"/><circle cx=\"238.9\" cy=\"68.0\" r=\"6.6\" fill=\"#0f172a\"/><text x=\"225\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube II</text><text x=\"160\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#64748b\">→</text><text x=\"170\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Compare both views</text></svg>"
       },
       {
         "num": 9,
@@ -3187,8 +3196,9 @@
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes -cube is rotated by 90 degree towards the north side. hiding one of the visible sides while showing a new one",
-        "image": "/media/oir_cubes/similar_cubes_1_q12.png"
+        "solution": "Yes — tilting Cube I 90° toward the north rolls Front △ onto Top, brings Bottom ■ onto Front, and turns Right ↑ 90° CCW to ←.",
+        "image": null,
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28 122.7,44.0 95,60 67.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"67.3,44.0 95,60 95,92 67.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"95,60 122.7,44.0 122.7,76.0 95,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><circle cx=\"95\" cy=\"44.0\" r=\"6.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"81.1,59.2 89.9,74.6 72.3,74.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><g transform=\"translate(108.9,68.0) rotate(0) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"95\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube I</text><polygon points=\"225,28 252.7,44.0 225,60 197.3,44.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"197.3,44.0 225,60 225,92 197.3,76.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,60 252.7,44.0 252.7,76.0 225,92\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"225,35.2 233.8,50.6 216.2,50.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"203.9\" y=\"60.8\" width=\"14.4\" height=\"14.4\" fill=\"#0f172a\"/><g transform=\"translate(238.9,68.0) rotate(-90) scale(1.05)\"><line x1=\"0\" y1=\"8\" x2=\"0\" y2=\"-7\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"-4,-3 0,-8 4,-3\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"225\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#475569\">Cube II</text><text x=\"160\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#64748b\">→</text><text x=\"170\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">Compare both views</text></svg>"
       },
       {
         "num": 13,
@@ -3241,7 +3251,7 @@
           "d": "absurd"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Absurd — the Milky Way is a barred spiral galaxy of stars, unrelated to dairy milk or rain."
       },
       {
         "num": 2,
@@ -3253,7 +3263,7 @@
           "d": "absurd"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Probable — general social observation that may hold in many contexts without being an absolute law."
       },
       {
         "num": 3,
@@ -3265,7 +3275,7 @@
           "d": "absurd"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Probable — delayed marriage is a plausible contemporary demographic trend, not guaranteed for all."
       },
       {
         "num": 4,
@@ -3277,7 +3287,7 @@
           "d": "absurd"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "True — France is a founding member state of the European Union."
       },
       {
         "num": 5,
@@ -3289,7 +3299,7 @@
           "d": "absurd"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Absurd — a rainbow is an optical refraction/dispersion phenomenon of sunlight in water droplets, not wood."
       },
       {
         "num": 6,
@@ -3301,11 +3311,11 @@
           "d": "absurd"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Probable — future sporting outcomes are uncertain possibilities."
       },
       {
         "num": 7,
-        "prompt": "India is world’s most populated country in the world",
+        "prompt": "Brazil is the world’s most populated country.",
         "options": {
           "a": "true",
           "b": "false",
@@ -3313,7 +3323,7 @@
           "d": "absurd"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "False — China and India are the world's most populated countries, far larger than Brazil."
       },
       {
         "num": 8,
@@ -3325,11 +3335,11 @@
           "d": "absurd"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "True — paper is manufactured from plant cellulose, an organic material."
       },
       {
         "num": 9,
-        "prompt": "Summer season starts in India starts in the month of November.",
+        "prompt": "Summer season starts in India in the month of November.",
         "options": {
           "a": "true",
           "b": "false",
@@ -3337,7 +3347,7 @@
           "d": "absurd"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "False — November marks late autumn / early winter onset in India, not summer."
       },
       {
         "num": 10,
@@ -3349,7 +3359,7 @@
           "d": "absurd"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Absurd — an automobile is a motor vehicle for transport, not a telephone."
       },
       {
         "num": 11,
@@ -3361,7 +3371,7 @@
           "d": "absurd"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "False — sweeping claims branding an entire generation as universally more corrupt fail factual verification."
       },
       {
         "num": 12,
@@ -3373,7 +3383,7 @@
           "d": "absurd"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Absurd — coal is nicknamed 'black gold' for its economic/energy value, not because it is made of gold."
       },
       {
         "num": 13,
@@ -3385,7 +3395,7 @@
           "d": "Cause it is a democratic country"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "True — Secularism is enshrined in the Preamble and Articles 25–28 of the Indian Constitution."
       },
       {
         "num": 14,
@@ -3397,7 +3407,7 @@
           "d": "Fish have gills which helps them in breathing in water."
         },
         "answer": "d",
-        "solution": ""
+        "solution": "True — fish extract dissolved oxygen from water through vascularized gills."
       },
       {
         "num": 15,
@@ -3409,11 +3419,11 @@
           "d": "They don't like Indian climate"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "True — better career and employment prospects are the leading driver of skilled migration."
       },
       {
         "num": 16,
-        "prompt": "Statement: plastic is a non-biodegradable material because",
+        "prompt": "Statement: Plastic is a non-biodegradable material because",
         "options": {
           "a": "plastic is not an organic material",
           "b": "microbes don't like its taste",
@@ -3421,7 +3431,7 @@
           "d": "It grows naturally"
         },
         "answer": "a",
-        "solution": ""
+        "solution": "True — conventional synthetic plastics resist natural microbial enzymatic breakdown."
       },
       {
         "num": 17,
@@ -3433,7 +3443,7 @@
           "d": "people were not ready to live in a single state"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "True — India operates a federal union of 28 states and 8 Union Territories under the Constitution."
       },
       {
         "num": 18,
@@ -3445,7 +3455,7 @@
           "d": "National parks have rivers."
         },
         "answer": "c",
-        "solution": ""
+        "solution": "True — National Parks are protected areas designated specifically for wildlife and habitat conservation."
       },
       {
         "num": 19,
@@ -3457,7 +3467,7 @@
           "d": "Fossil fuel will be finished in near future"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "True — renewable energy is environmentally friendly with minimal carbon/pollutant emissions."
       },
       {
         "num": 20,
@@ -3469,7 +3479,7 @@
           "d": "Telegram department was causing huge financial loses for telecommunication ministry."
         },
         "answer": "d",
-        "solution": ""
+        "solution": "True — declining usage and mounting financial losses led to discontinuing the telegraph service in 2013."
       }
     ]
   },
@@ -3489,7 +3499,7 @@
           "d": "270°"
         },
         "answer": "d",
-        "solution": "Minute-hand covers 360° in 1 hour that is one complete rotation. or Hence in 45 minutes it will rotate by 45× 6= 270°"
+        "solution": "Minute-hand covers 360° in 60 min (6°/min). In 45 minutes: 45 × 6° = 270°."
       },
       {
         "num": 2,
@@ -3501,7 +3511,7 @@
           "d": "360°"
         },
         "answer": "d",
-        "solution": "In 12 hour an hour-hand rotates by 360° i.e. one complete revolution. Hence in one hour it does Therefore in 12 hours it will cover, 30°× 12=360°"
+        "solution": "In 12 hours, the hour-hand completes 1 full circle = 360° (30° per hour × 12 = 360°)."
       },
       {
         "num": 3,
@@ -3513,7 +3523,7 @@
           "d": "360"
         },
         "answer": "c",
-        "solution": "In one hour, hour-hand covers 30° , hence in 9 hours it will cover 30° × 9 = 270°"
+        "solution": "From 8 a.m. to 5 p.m. is 9 hours. At 30°/hour: 9 × 30° = 270°."
       },
       {
         "num": 4,
@@ -3525,7 +3535,7 @@
           "d": "150"
         },
         "answer": "a",
-        "solution": "From 1 : 40 pm to 5 p.m the time covered is 3 hours and 20 minutes. In 60 minutes, hours-hand covers 30° hence in 20 minute it will cover, In 3 hours, hour-hand will cover 3 × 30 = 90 degree Hence in total, hour-hand will cover 90 + 10 = 100° degrees"
+        "solution": "From 1:40 p.m. to 5:00 p.m. is 3 hours 20 minutes (3⅓ hours). Angle = 3 × 30° + 20 × 0.5° = 90° + 10° = 100°."
       },
       {
         "num": 5,
@@ -3537,7 +3547,7 @@
           "d": "47.5°"
         },
         "answer": "d",
-        "solution": "At 3 hour and 25 minute If we take 12 o’clock as point of reference Minute-hand has covered Hour-hand has covered Hence difference in angle"
+        "solution": "At 3:25, Minute-hand = 25 × 6° = 150°. Hour-hand = 3 × 30° + 25 × 0.5° = 102.5°. Difference = |150° − 102.5°| = 47.5°."
       },
       {
         "num": 6,
@@ -3549,7 +3559,7 @@
           "d": "20°"
         },
         "answer": "c",
-        "solution": "Angled covered by hour hand in Angle covered by minute hand in 20 min Therefore the angles between the hands is 130° -120° = 10°"
+        "solution": "At 4:20, Hour-hand = 4 × 30° + 20 × 0.5° = 130°; Minute-hand = 20 × 6° = 120°. Difference = 130° − 120° = 10°."
       },
       {
         "num": 7,
@@ -3561,11 +3571,11 @@
           "d": "40"
         },
         "answer": "c",
-        "solution": "Let x be the original number of birds Birds left after the hunter killed half of them = x/2 Bird left after killing one-third of the remaining = Now x/3 = 10 Hence, x = 30"
+        "solution": "After killing half, x/2 birds remain. Killing 1/3 of remaining leaves (2/3)(x/2) = x/3 = 10 ⇒ x = 30 birds."
       },
       {
         "num": 8,
-        "prompt": "A hunter kills half and one birds of the total which were sitting on a particular tree after some time he comes back and again kills half and one birds of the remaining birds. If 3 birds are left on the tree then what was the original number of birds on the tree.",
+        "prompt": "A hunter kills half the birds plus one more bird on a tree, and later returns to kill half of the remaining birds plus one more bird. If 3 birds remain, what was the original number of birds on the tree?",
         "options": {
           "a": "9",
           "b": "14",
@@ -3573,7 +3583,7 @@
           "d": "20"
         },
         "answer": "c",
-        "solution": "Let x be the original number of birds on the tree Birds left after the hunter kills half and one of the total birds Birds left after the hunter again kills half and one of the remaining Birds left at the end = 3 Hence Hence the initial numbers of birds on the tree were 18."
+        "solution": "Let x = initial birds. After round 1: (x/2 − 1) remain. After round 2: (x/2 − 1)/2 − 1 = x/4 − 1.5 = 3 ⇒ x/4 = 4.5 ⇒ x = 18."
       },
       {
         "num": 9,
@@ -3585,11 +3595,11 @@
           "d": "720"
         },
         "answer": "c",
-        "solution": "Let total number of children be x. Then ∴number of notebooks"
+        "solution": "Let x = children. Total notebooks = x × (x/8) = x²/8. With x/2 children, each gets (x²/8)/(x/2) = x/4 = 16 ⇒ x = 64 ⇒ total = 64 × 8 = 512."
       },
       {
         "num": 10,
-        "prompt": "A bag contains 9 sand bags and these 9 sand bags contain 3 smaller bags each. What is the total number smaller bags.",
+        "prompt": "A bag contains 9 sand bags and these 9 sand bags contain 3 smaller bags each. What is the total number of smaller bags?",
         "options": {
           "a": "3",
           "b": "9",
@@ -3597,7 +3607,7 @@
           "d": "81"
         },
         "answer": "c",
-        "solution": "9 × 3 =27"
+        "solution": "Each of the 9 sand bags contains 3 smaller bags: 9 × 3 = 27 smaller bags."
       },
       {
         "num": 11,
@@ -3609,7 +3619,7 @@
           "d": "2500"
         },
         "answer": "d",
-        "solution": "35% = 7/20 and 3/5 = 12/20 ie 19/20 in total Ramesh’s share of Rs 125 must therefore be 1/20 Total sum of money, therefore, is Rs 125 × 20 = 2,500"
+        "solution": "Ram = 35% (7/20) and Ramesh = 3/5 (12/20), totaling 19/20. Rakesh's remaining Rs 125 = 1/20 ⇒ Total = 125 × 20 = Rs 2,500."
       },
       {
         "num": 12,
@@ -3621,7 +3631,7 @@
           "d": "300"
         },
         "answer": "c",
-        "solution": ""
+        "solution": "Let C = 12k ⇒ B = 3k, A = 2k. Sum = 17k = 1360 ⇒ k = 80 ⇒ B = 3 × 80 = Rs 240."
       },
       {
         "num": 13,
@@ -3633,7 +3643,7 @@
           "d": "70000"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "(1/3) NSC = (1/2) PPF ⇒ NSC = 1.5 PPF. Total = 2.5 PPF = 1,50,000 ⇒ PPF = Rs 60,000."
       },
       {
         "num": 14,
@@ -3645,7 +3655,7 @@
           "d": "Rs 220"
         },
         "answer": "b",
-        "solution": ""
+        "solution": "Total hours = 7 + 8 + 11 = 26. B's share = (8/26) × 520 = 8 × 20 = Rs 160."
       },
       {
         "num": 15,
@@ -3657,7 +3667,7 @@
           "d": "None of these"
         },
         "answer": "d",
-        "solution": ""
+        "solution": "Profit ratio matches investment ratio = 85,000 : 15,000 = 17 : 3 (not in options a–c, so None of these)."
       }
     ]
   },
@@ -3950,7 +3960,7 @@
       {
         "num": 1,
         "prompt": "Find the MIRROR IMAGE (vertical mirror on the right) of the figure:",
-        "svg": "<svg viewBox=\"0 0 390 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:390px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"24\" y=\"16\" width=\"88\" height=\"88\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"38,88 38,32 88,60\" fill=\"#1e293b\"/><circle cx=\"88\" cy=\"32\" r=\"8\" fill=\"#d97706\"/><line x1=\"138\" y1=\"10\" x2=\"138\" y2=\"114\" stroke=\"#ef4444\" stroke-dasharray=\"5 3\" stroke-width=\"2.5\"/><text x=\"128\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"end\">M</text><text x=\"128\" y=\"114\" font-size=\"11\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"end\">N</text><text x=\"158\" y=\"64\" font-size=\"13\" font-weight=\"600\" fill=\"#334155\">Vertical Mirror MN → Choose reflection</text></svg>",
+        "svg": "<svg viewBox=\"0 0 390 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:390px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"24\" y=\"16\" width=\"88\" height=\"88\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"38,88 38,32 88,60\" fill=\"#1e293b\"/><circle cx=\"88\" cy=\"32\" r=\"8\" fill=\"#d97706\"/><line x1=\"138\" y1=\"10\" x2=\"138\" y2=\"114\" stroke=\"#ef4444\" stroke-dasharray=\"5 3\" stroke-width=\"2.5\"/><text x=\"128\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"end\">M</text><text x=\"128\" y=\"114\" font-size=\"11\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"end\">N</text><text x=\"162\" y=\"54\" font-size=\"13\" font-weight=\"600\" fill=\"#1e293b\">Vertical Mirror MN</text><text x=\"162\" y=\"74\" font-size=\"12\" fill=\"#475569\">Find reflection on right →</text></svg>",
         "options": {
           "a": "Triangle points LEFT, orange dot on TOP-LEFT",
           "b": "Triangle points LEFT, orange dot on BOTTOM-LEFT",
@@ -3976,7 +3986,7 @@
       {
         "num": 3,
         "prompt": "A 4×4×4 solid cube painted red on all outer faces is cut into 64 unit cubes. How many small cubes have EXACTLY TWO faces painted?",
-        "svg": "<svg viewBox=\"0 0 360 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:360px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"85,24 117.9,43.0 85,62 52.1,43.0\" fill=\"#fecaca\" stroke=\"#991b1b\" stroke-width=\"2\"/><polygon points=\"52.1,43.0 85,62 85,100 52.1,81.0\" fill=\"#fca5a5\" stroke=\"#991b1b\" stroke-width=\"2\"/><polygon points=\"85,62 117.9,43.0 117.9,81.0 85,100\" fill=\"#f87171\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"60.3\" y1=\"38.2\" x2=\"93.2\" y2=\"57.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"76.8\" y1=\"28.8\" x2=\"109.7\" y2=\"47.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"76.8\" y1=\"57.2\" x2=\"76.8\" y2=\"95.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"52.1\" y1=\"52.5\" x2=\"85\" y2=\"71.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"93.2\" y1=\"57.2\" x2=\"93.2\" y2=\"95.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"85\" y1=\"71.5\" x2=\"117.9\" y2=\"52.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"68.5\" y1=\"33.5\" x2=\"101.5\" y2=\"52.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"68.5\" y1=\"33.5\" x2=\"101.5\" y2=\"52.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"68.5\" y1=\"52.5\" x2=\"68.5\" y2=\"90.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"52.1\" y1=\"62.0\" x2=\"85\" y2=\"81.0\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"101.5\" y1=\"52.5\" x2=\"101.5\" y2=\"90.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"85\" y1=\"81.0\" x2=\"117.9\" y2=\"62.0\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"76.8\" y1=\"28.8\" x2=\"109.7\" y2=\"47.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"60.3\" y1=\"38.2\" x2=\"93.2\" y2=\"57.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"60.3\" y1=\"47.8\" x2=\"60.3\" y2=\"85.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"52.1\" y1=\"71.5\" x2=\"85\" y2=\"90.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"109.7\" y1=\"47.8\" x2=\"109.7\" y2=\"85.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"85\" y1=\"90.5\" x2=\"117.9\" y2=\"71.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><text x=\"150\" y=\"56\" font-size=\"13\" font-weight=\"600\" fill=\"#1e293b\">4 × 4 × 4 Red-Painted Cube</text><text x=\"150\" y=\"76\" font-size=\"11.5\" fill=\"#475569\">Cut into 64 unit cubes (n = 4)</text></svg>",
+        "svg": "<svg viewBox=\"0 0 385 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:385px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"85,24 117.9,43.0 85,62 52.1,43.0\" fill=\"#fecaca\" stroke=\"#991b1b\" stroke-width=\"2\"/><polygon points=\"52.1,43.0 85,62 85,100 52.1,81.0\" fill=\"#fca5a5\" stroke=\"#991b1b\" stroke-width=\"2\"/><polygon points=\"85,62 117.9,43.0 117.9,81.0 85,100\" fill=\"#f87171\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"60.3\" y1=\"38.2\" x2=\"93.2\" y2=\"57.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"76.8\" y1=\"28.8\" x2=\"109.7\" y2=\"47.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"76.8\" y1=\"57.2\" x2=\"76.8\" y2=\"95.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"52.1\" y1=\"52.5\" x2=\"85\" y2=\"71.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"93.2\" y1=\"57.2\" x2=\"93.2\" y2=\"95.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"85\" y1=\"71.5\" x2=\"117.9\" y2=\"52.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"68.5\" y1=\"33.5\" x2=\"101.5\" y2=\"52.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"68.5\" y1=\"33.5\" x2=\"101.5\" y2=\"52.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"68.5\" y1=\"52.5\" x2=\"68.5\" y2=\"90.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"52.1\" y1=\"62.0\" x2=\"85\" y2=\"81.0\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"101.5\" y1=\"52.5\" x2=\"101.5\" y2=\"90.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"85\" y1=\"81.0\" x2=\"117.9\" y2=\"62.0\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"76.8\" y1=\"28.8\" x2=\"109.7\" y2=\"47.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"60.3\" y1=\"38.2\" x2=\"93.2\" y2=\"57.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"60.3\" y1=\"47.8\" x2=\"60.3\" y2=\"85.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"52.1\" y1=\"71.5\" x2=\"85\" y2=\"90.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"109.7\" y1=\"47.8\" x2=\"109.7\" y2=\"85.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"85\" y1=\"90.5\" x2=\"117.9\" y2=\"71.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><text x=\"150\" y=\"56\" font-size=\"13\" font-weight=\"600\" fill=\"#1e293b\">4 × 4 × 4 Red-Painted Cube</text><text x=\"150\" y=\"76\" font-size=\"11.5\" fill=\"#475569\">Cut into 64 unit cubes (n = 4)</text></svg>",
         "options": {
           "a": "12",
           "b": "24",
@@ -3989,7 +3999,7 @@
       {
         "num": 4,
         "prompt": "Two positions of a 6-sided dice (faces 1–6) are shown below. Which number is opposite to face 3?",
-        "svg": "<svg viewBox=\"0 0 385 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:385px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"76,28.0 105.4,45.0 76,62 46.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"46.6,45.0 76,62 76,96.0 46.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"76,62 105.4,45.0 105.4,79.0 76,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"76\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">1</text><text x=\"61.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">3</text><text x=\"90.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">2</text><text x=\"76\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">Position I</text><polygon points=\"205,28.0 234.4,45.0 205,62 175.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"175.6,45.0 205,62 205,96.0 175.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"205,62 234.4,45.0 234.4,79.0 205,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"205\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">4</text><text x=\"190.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">3</text><text x=\"219.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">5</text><text x=\"205\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">Position II</text><text x=\"268\" y=\"62\" font-size=\"12\" fill=\"#334155\">Faces numbered 1–6</text></svg>",
+        "svg": "<svg viewBox=\"0 0 385 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:385px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"76,28.0 105.4,45.0 76,62 46.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"46.6,45.0 76,62 76,96.0 46.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"76,62 105.4,45.0 105.4,79.0 76,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"76\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">1</text><text x=\"61.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">3</text><text x=\"90.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">2</text><text x=\"76\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">Position I</text><polygon points=\"205,28.0 234.4,45.0 205,62 175.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"175.6,45.0 205,62 205,96.0 175.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"205,62 234.4,45.0 234.4,79.0 205,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"205\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">4</text><text x=\"190.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">3</text><text x=\"219.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">5</text><text x=\"205\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">Position II</text><text x=\"262\" y=\"54\" font-size=\"12.5\" font-weight=\"600\" fill=\"#1e293b\">Standard dice</text><text x=\"262\" y=\"72\" font-size=\"11.5\" fill=\"#475569\">(Faces 1–6)</text></svg>",
         "options": {
           "a": "6",
           "b": "4",

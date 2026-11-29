@@ -440,9 +440,10 @@ Return ONLY valid JSON matching this schema:
     const topicStats = {};
 
     for (const q of questions) {
-      const userAns = String(answersMap[q.num] || answersMap[String(q.num)] || "").trim().toLowerCase();
-      const gold = String(q.answer || "").trim().toLowerCase();
-      if (userAns) attempted += 1;
+      const gold = String(q.answer ?? "").trim().toLowerCase();
+      const rawAns = String(answersMap[q.num] ?? answersMap[String(q.num)] ?? "").trim().toLowerCase();
+      const userAns = gold.length === 1 ? rawAns.replace(/^[(\["'\s]+|[)\]."'\s]+$/g, "") : rawAns;
+      if (rawAns) attempted += 1;
       const isOk = Boolean(userAns) && userAns === gold;
       if (isOk) correct += 1;
       if (q._topic) {

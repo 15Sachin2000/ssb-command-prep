@@ -457,11 +457,23 @@ const SSBStorage = (() => {
     return String(t || "").trim().replace(/^\d+[.)\-\s]+/, "").replace(/\s+/g, " ").toLowerCase();
   }
 
+  function hashStr(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+
   function oirQuestionKey(q) {
     const base = normTextKey(q?.prompt || "");
     if (!base) return "";
     if (q?.image) return `${base}::img::${String(q.image).trim().toLowerCase()}`;
-    if (q?.svg) return `${base}::svg::${normTextKey(q.svg).slice(0, 120)}`;
+    if (q?.svg) {
+      const s = normTextKey(q.svg);
+      return `${base}::svg::${s.length}:${hashStr(s)}`;
+    }
     return base;
   }
 
@@ -603,7 +615,7 @@ const SSBStorage = (() => {
         try { ansMap = JSON.parse(a.submitted_text || "{}"); } catch (_) {}
         const qs = Array.isArray(pp.questions) ? pp.questions : [];
         qs.forEach((q, idx) => {
-          const answeredInMap = Boolean(String(ansMap[q.num] || ansMap[String(q.num)] || "").trim());
+          const answeredInMap = Boolean(String(ansMap[q.num] ?? ansMap[String(q.num)] ?? "").trim());
           const fb = feedback[idx];
           const answeredInFb = fb ? String(fb.status || "").toLowerCase() !== "skipped" : false;
           if (answeredInMap || answeredInFb || Number(a.attempted_items || 0) >= qs.length) {
