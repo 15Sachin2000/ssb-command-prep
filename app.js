@@ -42,7 +42,7 @@ const OLQ_LABELS = {
 const TAB_META = {
   dashboard: ["Command Dashboard", "Isolated per-browser progress (IndexedDB + localStorage). Your data & API key stay private in your browser."],
   oir: ["Day 1 • OIR Intelligence Test", "Timed Verbal & Non-Verbal Reasoning sets (350 questions including visual cube & matrix sets)."],
-  ppdt: ["Day 1 • Picture Perception & Description Test", "30s picture observation → 4m paper story + Box → 1m narration → 15m GD."],
+  ppdt: ["Day 1 • Picture Perception & Description Test", "30s picture observation → 1m Box & 1-line Action → 4m paper story → 1m narration → 15m GD."],
   tat: ["Day 2 • Thematic Apperception Test (TAT)", "Authentic 12-slide cycle (11 pictures + blank slide) or custom sprint at 30s + 4m/slide."],
   wat: ["Day 2 • Word Association Test (WAT)", "15-second automatic projector flashes from 17 WAT PPT decks & 567-word bank."],
   srt: ["Day 2 • Situation Reaction Test (SRT)", "60 real-life situations in 30 minutes from SRT-1 to SRT-7 decks."],
@@ -98,7 +98,7 @@ function mediaUrl(p) {
   return `/materials/${p.replace(/^\/+/, "")}`;
 }
 
-const APP_ASSET_VERSION = "15";
+const APP_ASSET_VERSION = "16";
 
 async function fetchJSON(url) {
   const sep = url.includes("?") ? "&" : "?";
@@ -780,6 +780,12 @@ async function submitOIR() {
 }
 
 // ---------- 3. PPDT ----------
+const PPDT_PHASES = {
+  view: { duration: 30, next: "box", cue: [920, 220], hudLabel: "Phase 1/3 • OBSERVE (30s)", badgeClass: "warn", badgeText: "PHASE 1 / 3 • OBSERVE PICTURE (30s)", skipLabel: "Skip to Box (1m) →" },
+  box: { duration: 60, next: "write", cue: [820, 220], hudLabel: "Phase 2/3 • BOX &amp; ACTION (1m)", badgeClass: "good", badgeText: "PHASE 2 / 3 • MARK BOX &amp; 1-LINE ACTION (1:00)", skipLabel: "Skip to Story (4m) →" },
+  write: { duration: 240, next: null, cue: [740, 280], hudLabel: "Phase 3/3 • WRITE STORY (4m)", badgeClass: "info", badgeText: "PHASE 3 / 3 • WRITE STORY ON PAPER (4:00)", skipLabel: "" },
+};
+const PPDT_TOTAL_DURATION = Object.values(PPDT_PHASES).reduce((sum, p) => sum + p.duration, 0);
 function renderPPDT(el) {
   const pics = state.materials?.ppdt || [];
   const doneSet = getSeen().ppdtIds;
@@ -793,7 +799,7 @@ function renderPPDT(el) {
     el.innerHTML = `
       <div class="card">
         <div class="card-header">
-          <div><h3 class="card-title">PPDT Real-Time Screening Simulator</h3><p class="muted small" style="margin:2px 0 0;">Pictures stay <strong>sealed until the 30s timer starts</strong> — just like real SSB Day 1.</p></div>
+          <div><h3 class="card-title">PPDT Real-Time Screening Simulator</h3><p class="muted small" style="margin:2px 0 0;">Pictures stay <strong>sealed until the 30s timer starts</strong>, followed by <strong>1m Box &amp; Action</strong> and <strong>4m Story writing</strong> — just like real SSB Day 1.</p></div>
           <div class="flex-row">
             <label class="flex-row small"><input type="checkbox" id="ppdtHazeToggle" checked /> Simulate SSB Haze</label>
             <label class="flex-row small"><input type="checkbox" ${state.revealPPDTPreviews ? "checked" : ""} onchange="state.revealPPDTPreviews = this.checked; renderCurrentView();" /> 👀 Reveal Previews</label>
@@ -823,20 +829,25 @@ function renderPPDT(el) {
               <span class="badge ${isDone ? "good" : "info"}">${isDone ? "Practiced" : "Unseen"}</span>
             </div>
             ${state.revealPPDTPreviews ? `<div class="muted small" style="margin-bottom:8px;">${esc(p.title)}</div>` : ""}
-            <button class="btn btn-primary btn-sm" onclick="startPPDT(${p.id})">Launch 30s + 4m Drill</button>
+            <button class="btn btn-primary btn-sm" onclick="startPPDT(${p.id})">Launch 30s + 1m + 4m Drill</button>
           </div>`;
         }).join("") : `<div class="muted small">No PPDT cards match this filter.</div>`}</div>
       </div>`;
     return;
   }
   const s = state.ppdtSession;
-  const stageHTML = s.phase === "view"
-    ? `<div class="badge warn" style="margin-bottom:12px;">PHASE 1: OBSERVE PICTURE CAREFULLY</div><img src="${mediaUrl(`ppdt/${s.pic.filename}`)}" class="projector-img ${s.hazy ? "hazy" : ""}" />`
-    : `<div class="badge info" style="margin-bottom:12px;">PHASE 2: WRITE ON YOUR A4 PAPER NOW</div><h2>Picture Hidden — Write Box, Action &amp; Story on Paper</h2><p class="muted" style="max-width:560px;">Mark Characters (Age, Sex, Mood +/-/0), circle Hero, 1-line Action, then 11–14 line story (Past → Hero Actions → Outcome).</p>`;
+  const phaseCfg = PPDT_PHASES[s.phase] || PPDT_PHASES.write;
+  const stageBody = s.phase === "view"
+    ? `<img src="${mediaUrl(`ppdt/${s.pic.filename}`)}" class="projector-img ${s.hazy ? "hazy" : ""}" /><p class="muted small" style="margin:10px 0 0;">Observe carefully — do not write yet. Note character count, age, sex, mood &amp; main action.</p>`
+    : s.phase === "box"
+      ? `<h2>Picture Hidden — Fill Top Box &amp; 1-Line Action Only</h2><p class="muted" style="max-width:580px;">Mark every perceived character in the corner box (<strong>Age, Sex M/F, Mood +/0/-</strong>, circle your <strong>Hero</strong>) and write the <strong>1-line Action</strong> below it. Wait for the 4-minute cue to start the story body.</p><div style="margin-top:8px;max-width:520px;text-align:left;background:#0d131a;border:1px solid #263241;border-radius:10px;padding:12px 16px;"><div class="small" style="font-weight:700;color:#9ad195;margin-bottom:4px;">On Your A4 Sheet (1 Minute):</div><div class="muted small">1. Draw Box &rarr; mark Age / Sex (M/F) / Mood (+, 0, &minus;) &amp; circle Hero<br />2. Write crisp 1-line Action (who does what)<br />3. Stop &amp; align before the 4m Story phase begins</div></div>`
+      : `<h2>Write Your Complete Story on A4 Paper</h2><p class="muted" style="max-width:580px;">Write 11–14 lines (~100–120 words) consistent with your Box &amp; 1-line Action: <strong>Past</strong> (situation origin) &rarr; <strong>Present Action</strong> (how the Hero resolves it) &rarr; <strong>Positive Outcome</strong>.</p>`;
+  const stageHTML = `<div class="badge ${phaseCfg.badgeClass}" style="margin-bottom:12px;">${phaseCfg.badgeText}</div>${stageBody}`;
+  const skipBtn = phaseCfg.skipLabel ? `<button class="btn btn-ghost btn-sm" onclick="advancePPDTPhase()">${phaseCfg.skipLabel}</button>` : "";
   el.innerHTML = `
     <div class="arena">
-      <div class="arena-hud"><div><span class="badge warn">PPDT #${s.pic.id}</span> <strong style="margin-left:8px;">Phase: ${s.phase.toUpperCase()}</strong></div>
-      <div class="flex-row"><div class="timer-box" id="ppdtTimer">${fmtTime(s.remaining)}</div>${s.phase === "view" ? `<button class="btn btn-ghost btn-sm" onclick="advancePPDTPhase()">Skip to Write →</button>` : ""}<button class="btn btn-success" onclick="finishPPDTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelPPDT()">Cancel</button></div></div>
+      <div class="arena-hud"><div><span class="badge warn">PPDT #${s.pic.id}</span> <span class="badge ${phaseCfg.badgeClass}" style="margin-left:6px;">${phaseCfg.hudLabel}</span></div>
+      <div class="flex-row"><div class="timer-box" id="ppdtTimer">${fmtTime(s.remaining)}</div>${skipBtn}<button class="btn btn-success" onclick="finishPPDTAndSubmit()">Finish &amp; Submit Paper →</button><button class="btn btn-ghost btn-sm" onclick="cancelPPDT()">Cancel</button></div></div>
       <div class="projector-stage">${stageHTML}</div>
     </div>`;
 }
@@ -852,8 +863,9 @@ function startPPDT(picId) {
   if (!pic) return;
   const hazy = document.getElementById("ppdtHazeToggle")?.checked ?? true;
   clearRunningTimer();
-  state.ppdtSession = { pic, hazy, phase: "view", remaining: 30, planned: 270, startedAt: Date.now() };
-  playCue(920, 220);
+  const initial = PPDT_PHASES.view;
+  state.ppdtSession = { pic, hazy, phase: "view", remaining: initial.duration, planned: PPDT_TOTAL_DURATION, startedAt: Date.now() };
+  playCue(initial.cue[0], initial.cue[1]);
   renderCurrentView();
   state.activeTimer = setInterval(() => {
     const s = state.ppdtSession;
@@ -866,8 +878,17 @@ function startPPDT(picId) {
 }
 function advancePPDTPhase() {
   const s = state.ppdtSession; if (!s) return;
-  if (s.phase === "view") { s.phase = "write"; s.remaining = 240; playCue(740, 280); renderCurrentView(); }
-  else { playCue(580, 420); finishPPDTAndSubmit(); }
+  const nextKey = PPDT_PHASES[s.phase]?.next;
+  if (nextKey) {
+    const cfg = PPDT_PHASES[nextKey];
+    s.phase = nextKey;
+    s.remaining = cfg.duration;
+    playCue(cfg.cue[0], cfg.cue[1]);
+    renderCurrentView();
+  } else {
+    playCue(580, 420);
+    finishPPDTAndSubmit();
+  }
 }
 function cancelPPDT() { clearRunningTimer(); state.ppdtSession = null; renderCurrentView(); }
 function finishPPDTAndSubmit() {
