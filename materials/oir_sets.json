@@ -7,7 +7,7 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "\u201cA rolling stone gathers no moss\u201d means",
+        "prompt": "“A rolling stone gathers no moss” means",
         "options": {
           "a": "Someone who does not settle in one place rarely prospers",
           "b": "Stone rolling down a hill moves faster",
@@ -19,7 +19,7 @@
       },
       {
         "num": 2,
-        "prompt": "By the skin of one\u2019s teeth",
+        "prompt": "By the skin of one’s teeth",
         "options": {
           "a": "Hardly",
           "b": "In time",
@@ -31,7 +31,7 @@
       },
       {
         "num": 3,
-        "prompt": "To through up the sponge",
+        "prompt": "To throw up the sponge",
         "options": {
           "a": "To surrender or give up a contest",
           "b": "To offer a challenge",
@@ -55,19 +55,19 @@
       },
       {
         "num": 5,
-        "prompt": "Degree covered by hour\u00ad hand in 12 hours is",
+        "prompt": "Degree covered by hour-hand in 12 hours is",
         "options": {
-          "a": "45\u00c2\u00b0",
-          "b": "90\u00c2\u00b0",
-          "c": "180\u00c2\u00b0",
-          "d": "360\u00c2\u00b0"
+          "a": "45°",
+          "b": "90°",
+          "c": "180°",
+          "d": "360°"
         },
         "answer": "d",
-        "solution": "In 12 hour an hour\u00adhand rotates by 360\u00b0 i.e. one complete revolution. Hence in one hour it does Therefore in 12 hours it will cover, 30\u00b0\u00d7 12=360\u00b0"
+        "solution": "In 12 hour an hour-hand rotates by 360° i.e. one complete revolution. Hence in one hour it does Therefore in 12 hours it will cover, 30°× 12=360°"
       },
       {
         "num": 6,
-        "prompt": "A hunter kills half of the birds on a particular tree after some time he comes back and kills one\u00adthird of the remaining birds, if 10 birds are left in the end then what was the original number of birds on the tree.",
+        "prompt": "A hunter kills half of the birds on a particular tree after some time he comes back and kills one-third of the remaining birds, if 10 birds are left in the end then what was the original number of birds on the tree.",
         "options": {
           "a": "10",
           "b": "20",
@@ -75,7 +75,7 @@
           "d": "40"
         },
         "answer": "c",
-        "solution": "Let x be the original number of birds Birds left after the hunter killed half of them = x/2 Bird left after killing one\u00adthird of the remaining = Now x/3 = 10 Hence, x = 30"
+        "solution": "Let x be the original number of birds Birds left after the hunter killed half of them = x/2 Bird left after killing one-third of the remaining = Now x/3 = 10 Hence, x = 30"
       },
       {
         "num": 7,
@@ -87,7 +87,7 @@
           "d": "2500"
         },
         "answer": "d",
-        "solution": "35% = 7/20 and 3/5 = 12/20 ie 19/20 in total Ramesh\u2019s share of Rs 125 must therefore be 1/20 Total sum of money, therefore, is Rs 125 \u00d7 20 = 2,500"
+        "solution": "35% = 7/20 and 3/5 = 12/20 ie 19/20 in total Ramesh’s share of Rs 125 must therefore be 1/20 Total sum of money, therefore, is Rs 125 × 20 = 2,500"
       },
       {
         "num": 8,
@@ -105,10 +105,10 @@
         "num": 9,
         "prompt": "Statement: A large number of highly educated youth migrates every year from India to western country because",
         "options": {
-          "a": "They don\u00e2\u20ac\u2122t want to live in India",
+          "a": "They don’t want to live in India",
           "b": "In search of suitable job opportunity",
           "c": "India is highly populated",
-          "d": "They don\u00e2\u20ac\u2122t like Indian climate"
+          "d": "They don’t like Indian climate"
         },
         "answer": "b",
         "solution": ""
@@ -127,25 +127,27 @@
       },
       {
         "num": 11,
-        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "prompt": "Examine Set A (all standard geometric symbols) and Set B below. Which candidate cube (A, B, or C) matches Set A?",
         "options": {
-          "a": "A",
-          "b": "B",
-          "c": "C"
+          "a": "Cube A",
+          "b": "Cube B",
+          "c": "Cube C"
         },
         "answer": "c",
-        "solution": "Cube C has one even number"
+        "solution": "Set A uses geometric shapes (★, ●, ▲, ■); Cube C has only ■, ★, ●.",
+        "svg": "<svg viewBox=\"0 0 380 176\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><text x=\"16\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET A:</text><polygon points=\"55,30.0 74.1,41.0 55,52 35.9,41.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"35.9,41.0 55,52 55,74.0 35.9,63.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"55,52 74.1,41.0 74.1,63.0 55,74.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"55\" y=\"46.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">★</text><text x=\"45.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">●</text><text x=\"64.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">▲</text><polygon points=\"115,30.0 134.1,41.0 115,52 95.9,41.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95.9,41.0 115,52 115,74.0 95.9,63.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"115,52 134.1,41.0 134.1,63.0 115,74.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"115\" y=\"46.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">▲</text><text x=\"105.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">★</text><text x=\"124.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">■</text><text x=\"180\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET B:</text><polygon points=\"220,30.0 239.1,41.0 220,52 200.9,41.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"200.9,41.0 220,52 220,74.0 200.9,63.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"220,52 239.1,41.0 239.1,63.0 220,74.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"220\" y=\"46.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">☀</text><text x=\"210.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">◆</text><text x=\"229.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">✕</text><polygon points=\"280,30.0 299.1,41.0 280,52 260.9,41.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"260.9,41.0 280,52 280,74.0 260.9,63.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"280,52 299.1,41.0 299.1,63.0 280,74.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"280\" y=\"46.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">✕</text><text x=\"270.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">✿</text><text x=\"289.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">☀</text><line x1=\"10\" y1=\"86\" x2=\"370\" y2=\"86\" stroke=\"#cbd5e1\"/><text x=\"16\" y=\"104\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">CANDIDATES:</text><polygon points=\"115,108.0 134.1,119.0 115,130 95.9,119.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95.9,119.0 115,130 115,152.0 95.9,141.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"115,130 134.1,119.0 134.1,141.0 115,152.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"115\" y=\"124.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">◆</text><text x=\"105.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">☀</text><text x=\"124.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">✿</text><text x=\"115\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">Cube A</text><polygon points=\"200,108.0 219.1,119.0 200,130 180.9,119.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"180.9,119.0 200,130 200,152.0 180.9,141.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"200,130 219.1,119.0 219.1,141.0 200,152.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"200\" y=\"124.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">✕</text><text x=\"190.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">◆</text><text x=\"209.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">●</text><text x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">Cube B</text><polygon points=\"285,108.0 304.1,119.0 285,130 265.9,119.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"265.9,119.0 285,130 285,152.0 265.9,141.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"285,130 304.1,119.0 304.1,141.0 285,152.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"285\" y=\"124.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">■</text><text x=\"275.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">★</text><text x=\"294.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">●</text><text x=\"285\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">Cube C</text></svg>"
       },
       {
         "num": 12,
-        "prompt": "SET A: SET B: From the following cubes which cube matches with set A Cubes A, B and C respectively :",
+        "prompt": "Examine Set A (odd numbers only) and Set B (even numbers only) below. Which candidate cube (A, B, or C) matches Set A?",
         "options": {
-          "a": "A",
-          "b": "B",
-          "c": "C"
+          "a": "Cube A",
+          "b": "Cube B",
+          "c": "Cube C"
         },
         "answer": "c",
-        "solution": "In Set A: the diagram is kind of repeated twice, In set B: there is 1 figure inside of the closed figures. Cube C upper face has a diagram which repeats twice, similar to set A"
+        "solution": "Set A cubes carry odd digits (1, 3, 5, 7, 9); Cube C displays 9, 1, 3.",
+        "svg": "<svg viewBox=\"0 0 380 176\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><text x=\"16\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET A:</text><polygon points=\"55,30.0 74.1,41.0 55,52 35.9,41.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"35.9,41.0 55,52 55,74.0 35.9,63.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"55,52 74.1,41.0 74.1,63.0 55,74.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"55\" y=\"46.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">3</text><text x=\"45.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">7</text><text x=\"64.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">9</text><polygon points=\"115,30.0 134.1,41.0 115,52 95.9,41.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95.9,41.0 115,52 115,74.0 95.9,63.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"115,52 134.1,41.0 134.1,63.0 115,74.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"115\" y=\"46.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">1</text><text x=\"105.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">5</text><text x=\"124.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">7</text><text x=\"180\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">SET B:</text><polygon points=\"220,30.0 239.1,41.0 220,52 200.9,41.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"200.9,41.0 220,52 220,74.0 200.9,63.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"220,52 239.1,41.0 239.1,63.0 220,74.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"220\" y=\"46.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">2</text><text x=\"210.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">4</text><text x=\"229.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">8</text><polygon points=\"280,30.0 299.1,41.0 280,52 260.9,41.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"260.9,41.0 280,52 280,74.0 260.9,63.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"280,52 299.1,41.0 299.1,63.0 280,74.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"280\" y=\"46.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">6</text><text x=\"270.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">8</text><text x=\"289.5\" y=\"63.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">2</text><line x1=\"10\" y1=\"86\" x2=\"370\" y2=\"86\" stroke=\"#cbd5e1\"/><text x=\"16\" y=\"104\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">CANDIDATES:</text><polygon points=\"115,108.0 134.1,119.0 115,130 95.9,119.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95.9,119.0 115,130 115,152.0 95.9,141.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"115,130 134.1,119.0 134.1,141.0 115,152.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"115\" y=\"124.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">4</text><text x=\"105.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">6</text><text x=\"124.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">2</text><text x=\"115\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">Cube A</text><polygon points=\"200,108.0 219.1,119.0 200,130 180.9,119.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"180.9,119.0 200,130 200,152.0 180.9,141.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"200,130 219.1,119.0 219.1,141.0 200,152.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"200\" y=\"124.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">8</text><text x=\"190.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">4</text><text x=\"209.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">6</text><text x=\"200\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">Cube B</text><polygon points=\"285,108.0 304.1,119.0 285,130 265.9,119.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"265.9,119.0 285,130 285,152.0 265.9,141.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"285,130 304.1,119.0 304.1,141.0 285,152.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"285\" y=\"124.0\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">9</text><text x=\"275.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">1</text><text x=\"294.5\" y=\"141.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">3</text><text x=\"285\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">Cube C</text></svg>"
       },
       {
         "num": 13,
@@ -157,7 +159,7 @@
           "d": "13"
         },
         "answer": "b",
-        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added\u037e in the second, 2 is subtracted."
+        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added; in the second, 2 is subtracted."
       },
       {
         "num": 14,
@@ -221,21 +223,25 @@
       },
       {
         "num": 19,
-        "prompt": "a. yes",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "b": "no"
+          "a": "Yes (Valid 90° rotation)",
+          "b": "No (Incompatible orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one."
+        "solution": "Yes — Top face A stays on top while the cube rotates 90° leftward (C moves from right to front, revealing D).",
+        "svg": "<svg viewBox=\"0 0 360 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:360px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28.0 124.4,45.0 95,62 65.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"65.6,45.0 95,62 95,96.0 65.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95,62 124.4,45.0 124.4,79.0 95,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"95\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">A</text><text x=\"80.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">B</text><text x=\"109.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">C</text><text x=\"155\" y=\"66\" font-size=\"16\" fill=\"#64748b\">→</text><polygon points=\"220,28.0 249.4,45.0 220,62 190.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"190.6,45.0 220,62 220,96.0 190.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"220,62 249.4,45.0 249.4,79.0 220,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"220\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">A</text><text x=\"205.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">C</text><text x=\"234.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">D</text><text x=\"160\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Compare both views (rotated horizontally)</text></svg>"
       },
       {
         "num": 20,
-        "prompt": "a. yes",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "b": "no"
+          "a": "Yes (Valid 90° rotation)",
+          "b": "No (Incompatible orientation)"
         },
         "answer": "a",
-        "solution": "Yes: the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one."
+        "solution": "Yes — Top face △ stays on top while rotated 90° leftward (○ moves to front face, revealing ★ on right).",
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,28.0 124.4,45.0 95,62 65.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"65.6,45.0 95,62 95,96.0 65.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"95,62 124.4,45.0 124.4,79.0 95,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"95\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">△</text><text x=\"80.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">□</text><text x=\"109.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">○</text><text x=\"155\" y=\"66\" font-size=\"16\" fill=\"#64748b\">→</text><polygon points=\"220,28.0 249.4,45.0 220,62 190.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"190.6,45.0 220,62 220,96.0 190.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"220,62 249.4,45.0 249.4,79.0 220,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"220\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">△</text><text x=\"205.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">○</text><text x=\"234.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">★</text><text x=\"165\" y=\"114\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Compare both views (90° rotation around vertical axis)</text></svg>"
       }
     ]
   },
@@ -251,7 +257,7 @@
         "options": {
           "a": "A piece of wood",
           "b": "An old friend",
-          "c": "Characteristics of one\u2019s ancestors",
+          "c": "Characteristics of one’s ancestors",
           "d": "To good bargain"
         },
         "answer": "c",
@@ -275,7 +281,7 @@
         "options": {
           "a": "To put people in utter surprise",
           "b": "To captivate them unexpectedly",
-          "c": "To exploit people\u2019s agitation",
+          "c": "To exploit people’s agitation",
           "d": "To bring out something sensational attracting"
         },
         "answer": "b",
@@ -283,7 +289,7 @@
       },
       {
         "num": 4,
-        "prompt": "To through up the sponge",
+        "prompt": "To throw up the sponge",
         "options": {
           "a": "To surrender or give up a contest",
           "b": "To offer a challenge",
@@ -331,12 +337,12 @@
       },
       {
         "num": 8,
-        "prompt": "To bring one\u2019s eggs to a bad market",
+        "prompt": "To bring one’s eggs to a bad market",
         "options": {
           "a": "To face a humiliating situation",
-          "b": "To bring one\u2019s commodities to a market where there is no demand for them",
-          "c": "To show one\u2019s talents before audience which is incapable of appreciating them",
-          "d": "To fail in one\u2019s plans because one goes to the wrong people for help"
+          "b": "To bring one’s commodities to a market where there is no demand for them",
+          "c": "To show one’s talents before audience which is incapable of appreciating them",
+          "d": "To fail in one’s plans because one goes to the wrong people for help"
         },
         "answer": "d",
         "solution": ""
@@ -403,7 +409,7 @@
       },
       {
         "num": 14,
-        "prompt": "To turn up one\u2019s nose at a thing",
+        "prompt": "To turn up one’s nose at a thing",
         "options": {
           "a": "To show eagerness to have something",
           "b": "To show indifference",
@@ -415,7 +421,7 @@
       },
       {
         "num": 15,
-        "prompt": "To save one\u2019s face",
+        "prompt": "To save one’s face",
         "options": {
           "a": "To hide oneself",
           "b": "To oppose",
@@ -439,9 +445,9 @@
       },
       {
         "num": 17,
-        "prompt": "To wash one\u2019s dirty linen in public",
+        "prompt": "To wash one’s dirty linen in public",
         "options": {
-          "a": "To criticize one\u2019s nature in public",
+          "a": "To criticize one’s nature in public",
           "b": "To quarrel in the open",
           "c": "To do some ugly work in public",
           "d": "To discuss dirty and scandalous matters of personal nature in the presence of strangers"
@@ -463,7 +469,7 @@
       },
       {
         "num": 19,
-        "prompt": "To throw dust in one\u2019s eyes",
+        "prompt": "To throw dust in one’s eyes",
         "options": {
           "a": "To show false things",
           "b": "To make blind",
@@ -495,7 +501,7 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "\u201cA rolling stone gathers no moss\u201d means",
+        "prompt": "“A rolling stone gathers no moss” means",
         "options": {
           "a": "Someone who does not settle in one place rarely prospers",
           "b": "Stone rolling down a hill moves faster",
@@ -531,7 +537,7 @@
       },
       {
         "num": 4,
-        "prompt": "To keep one\u2019s head",
+        "prompt": "To keep one’s head",
         "options": {
           "a": "To be agile and active",
           "b": "To keep calm",
@@ -569,9 +575,9 @@
         "num": 7,
         "prompt": "To turn over a new leaf",
         "options": {
-          "a": "To change completely one\u00e2\u20ac\u2122s course of action",
+          "a": "To change completely one’s course of action",
           "b": "To shift attention to new problems after having studied the old ones thoroughly",
-          "c": "To cover up one\u00e2\u20ac\u2122s faults by wearing new marks",
+          "c": "To cover up one’s faults by wearing new marks",
           "d": "To change the old habits and adopt new ones"
         },
         "answer": "d",
@@ -591,7 +597,7 @@
       },
       {
         "num": 9,
-        "prompt": "To talk through one\u2019s hat",
+        "prompt": "To talk through one’s hat",
         "options": {
           "a": "To speak fluently",
           "b": "To talk nonsense",
@@ -603,7 +609,7 @@
       },
       {
         "num": 10,
-        "prompt": "To snap one\u2019s finger",
+        "prompt": "To snap one’s finger",
         "options": {
           "a": "To speak abruptly",
           "b": "To accept immediately",
@@ -651,12 +657,12 @@
       },
       {
         "num": 14,
-        "prompt": "To stand one\u2019s gun",
+        "prompt": "To stand one’s gun",
         "options": {
           "a": "To keep the guns close to oneself even amid danger",
           "b": "To persevere when hardships press",
           "c": "To maintain dignified and unbending attitude",
-          "d": "To maintain one\u00e2\u20ac\u2122s position"
+          "d": "To maintain one’s position"
         },
         "answer": "b",
         "solution": ""
@@ -668,14 +674,14 @@
           "a": "To punish a person severely for his arrogance",
           "b": "To grapple courageously with a difficulty that lies in our way",
           "c": "To handle it by fierce attack",
-          "d": "To bypass the legal process and take action according to one\u00e2\u20ac\u2122s own whims"
+          "d": "To bypass the legal process and take action according to one’s own whims"
         },
         "answer": "b",
         "solution": ""
       },
       {
         "num": 16,
-        "prompt": "To lose one\u2019s head",
+        "prompt": "To lose one’s head",
         "options": {
           "a": "To go mad",
           "b": "To become nervous",
@@ -687,7 +693,7 @@
       },
       {
         "num": 17,
-        "prompt": "By the skin of one\u2019s teeth",
+        "prompt": "By the skin of one’s teeth",
         "options": {
           "a": "Hardly",
           "b": "In time",
@@ -757,7 +763,7 @@
       },
       {
         "num": 3,
-        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. cgabaeb is a leafy green or purple biennial plant, grown as an annual vegetable crop for its dense\u00adleaved heads",
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. cgabaeb is a leafy green or purple biennial plant, grown as an annual vegetable crop for its dense-leaved heads",
         "options": {},
         "answer": "e",
         "solution": "cabbage"
@@ -898,7 +904,7 @@
       },
       {
         "num": 7,
-        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. nntiiife is limitless or endless in space, extent, or size\u037e impossible to measure or calculate.",
+        "prompt": "Unscramble the underlined word based on the given statement and write down the last letter of this word in the blank provided below. nntiiife is limitless or endless in space, extent, or size; impossible to measure or calculate.",
         "options": {},
         "answer": "e",
         "solution": "infinite"
@@ -1012,7 +1018,7 @@
           "d": "27"
         },
         "answer": "b",
-        "solution": "This is a multiplication series\u037e each number is 3 times the previous number."
+        "solution": "This is a multiplication series; each number is 3 times the previous number."
       },
       {
         "num": 2,
@@ -1024,7 +1030,7 @@
           "d": "Z26"
         },
         "answer": "a",
-        "solution": "In this series, the letters progress by 1\u037e the numbers decrease by 3."
+        "solution": "In this series, the letters progress by 1; the numbers decrease by 3."
       },
       {
         "num": 3,
@@ -1048,7 +1054,7 @@
           "d": "E3"
         },
         "answer": "c",
-        "solution": "The letters decrease by 1\u037e the numbers are multiplied by 2."
+        "solution": "The letters decrease by 1; the numbers are multiplied by 2."
       },
       {
         "num": 5,
@@ -1060,7 +1066,7 @@
           "d": "XVII"
         },
         "answer": "d",
-        "solution": "This is a simple addition series\u037e each number is 3 more than the previous number."
+        "solution": "This is a simple addition series; each number is 3 more than the previous number."
       },
       {
         "num": 6,
@@ -1072,7 +1078,7 @@
           "d": "IV"
         },
         "answer": "c",
-        "solution": "This is a simple subtraction series\u037e each number is 4 less than the previous number."
+        "solution": "This is a simple subtraction series; each number is 4 less than the previous number."
       },
       {
         "num": 7,
@@ -1096,7 +1102,7 @@
           "d": "L"
         },
         "answer": "c",
-        "solution": "ABCD EFGH IJKL MNOP QRST UVWX YZ Difference between A and B is 0, between B and D is 1, between D and G is 2 and so on to 3, 4 and 5 \u2026"
+        "solution": "ABCD EFGH IJKL MNOP QRST UVWX YZ Difference between A and B is 0, between B and D is 1, between D and G is 2 and so on to 3, 4 and 5 …"
       },
       {
         "num": 9,
@@ -1140,7 +1146,7 @@
           "d": "13"
         },
         "answer": "b",
-        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added\u037e in the second, 2 is subtracted."
+        "solution": "This is a simple alternating addition and subtraction series. In the first pattern, 3 is added; in the second, 2 is subtracted."
       },
       {
         "num": 2,
@@ -1188,7 +1194,7 @@
           "d": "1/16"
         },
         "answer": "b",
-        "solution": "This is a simple division series\u037e each number is one\u00adhalf of the previous number."
+        "solution": "This is a simple division series; each number is one-half of the previous number."
       },
       {
         "num": 6,
@@ -1200,7 +1206,7 @@
           "d": "44"
         },
         "answer": "b",
-        "solution": "This is a simple alternating addition and subtraction series. The first series begins with 8 and adds 3\u037e the second begins with 43 and subtracts 2."
+        "solution": "This is a simple alternating addition and subtraction series. The first series begins with 8 and adds 3; the second begins with 43 and subtracts 2."
       },
       {
         "num": 7,
@@ -1316,7 +1322,7 @@
           "d": "211"
         },
         "answer": "d",
-        "solution": "In this addition series, 1 is added to the first number\u037e 2 is added to the second number\u037e 3 is added to the third number\u037e and so forth."
+        "solution": "In this addition series, 1 is added to the first number; 2 is added to the second number; 3 is added to the third number; and so forth."
       },
       {
         "num": 6,
@@ -1364,7 +1370,7 @@
           "d": "26"
         },
         "answer": "c",
-        "solution": "In this simple alternating subtraction and addition series\u037e 1 is subtracted, then 2 is added, and so on."
+        "solution": "In this simple alternating subtraction and addition series; 1 is subtracted, then 2 is added, and so on."
       },
       {
         "num": 10,
@@ -1376,7 +1382,7 @@
           "d": "15"
         },
         "answer": "d",
-        "solution": "This alternating addition series begins with 3\u037e then 1 is added to give 4\u037e then 3 is added to give 7\u037e then 1 is added, and so on."
+        "solution": "This alternating addition series begins with 3; then 1 is added to give 4; then 3 is added to give 7; then 1 is added, and so on."
       },
       {
         "num": 11,
@@ -1456,7 +1462,7 @@
           "d": "11"
         },
         "answer": "b",
-        "solution": "(9)\u00ad Progression of odd numbers."
+        "solution": "(9)-Progression of odd numbers."
       },
       {
         "num": 2,
@@ -1480,7 +1486,7 @@
           "d": "7"
         },
         "answer": "b",
-        "solution": "(3): divide the sequence into sets of two numbers. The second number is one\u00adhalf of the first number."
+        "solution": "(3): divide the sequence into sets of two numbers. The second number is one-half of the first number."
       },
       {
         "num": 4,
@@ -1732,7 +1738,7 @@
       },
       {
         "num": 9,
-        "prompt": "Directions \u00ad\u00ad\u00ad If A = C, B = D, C = E and so on, code the following:\u2018STUDENT\u2019",
+        "prompt": "Directions — If A = C, B = D, C = E and so on, code the following:‘STUDENT’",
         "options": {
           "a": "VWVFGPV",
           "b": "UUWFGPV",
@@ -1744,7 +1750,7 @@
       },
       {
         "num": 10,
-        "prompt": "Directions \u00ad\u00ad\u00ad If A = Z, B = Y and so on, code the following:\u2018EDITOR\u2019",
+        "prompt": "Directions — If A = Z, B = Y and so on, code the following:‘EDITOR’",
         "options": {
           "a": "VWRGLI",
           "b": "VWRGVI",
@@ -2143,70 +2149,70 @@
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Quota, Quiz, Quit, Quirk",
         "options": {},
         "answer": "a",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Quota'; last letter = 'a'."
       },
       {
         "num": 2,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Raffle, Read, Recoil, Rebel",
         "options": {},
         "answer": "l",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Recoil'; last letter = 'l'."
       },
       {
         "num": 3,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Short, Shape, Shade, Sense",
         "options": {},
         "answer": "t",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Short'; last letter = 't'."
       },
       {
         "num": 4,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Thanks, Tilt, Thud, Till",
         "options": {},
         "answer": "t",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Tilt'; last letter = 't'."
       },
       {
         "num": 5,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Trough, Try, Tussle, Tune",
         "options": {},
         "answer": "e",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Tussle'; last letter = 'e'."
       },
       {
         "num": 6,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Unease, Undone, Unheard, Unity",
         "options": {},
         "answer": "y",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Unity'; last letter = 'y'."
       },
       {
         "num": 7,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Van, Vendetta, Vary, Vase",
         "options": {},
         "answer": "a",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Vendetta'; last letter = 'a'."
       },
       {
         "num": 8,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Worth, Wealth, Wave, Wasp",
         "options": {},
         "answer": "h",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Worth'; last letter = 'h'."
       },
       {
         "num": 9,
         "prompt": "Write the last alphabet of the word which comes last in dictionary. Echo, Edge, Eerie, Effort",
         "options": {},
         "answer": "t",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Effort'; last letter = 't'."
       },
       {
         "num": 10,
         "prompt": "Write the last alphabet of the word which comes last in dictionary. Grade, Glint, Glare, Gig",
         "options": {},
         "answer": "e",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Grade'; last letter = 'e'."
       }
     ]
   },
@@ -2221,70 +2227,70 @@
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Gulp, Guide, Hail, Gym",
         "options": {},
         "answer": "l",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Hail'; last letter = 'l'."
       },
       {
         "num": 2,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Half, Hand, Hard, Handy",
         "options": {},
         "answer": "d",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Hard'; last letter = 'd'."
       },
       {
         "num": 3,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Inch, Imprint, Imply, Impair",
         "options": {},
         "answer": "h",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Inch'; last letter = 'h'."
       },
       {
         "num": 4,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Jam, Japanese, Jar, Jog",
         "options": {},
         "answer": "g",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Jog'; last letter = 'g'."
       },
       {
         "num": 5,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Kiss, Knack, Kite, Kit",
         "options": {},
         "answer": "k",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Knack'; last letter = 'k'."
       },
       {
         "num": 6,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Lend, Level, Loan, Lid",
         "options": {},
         "answer": "n",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Loan'; last letter = 'n'."
       },
       {
         "num": 7,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Menace, Merit, Mode, Mob",
         "options": {},
         "answer": "e",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Mode'; last letter = 'e'."
       },
       {
         "num": 8,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Nutritious, Nutrition, Nut, Norm",
         "options": {},
         "answer": "s",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Nutritious'; last letter = 's'."
       },
       {
         "num": 9,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Oven, Ozone, Owen, Oxygen",
         "options": {},
         "answer": "e",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Ozone'; last letter = 'e'."
       },
       {
         "num": 10,
         "prompt": "Write the last alphabet of the word which comes last in the dictionary. Pack, Person, Phase, Phrase",
         "options": {},
         "answer": "e",
-        "solution": ""
+        "solution": "Last word alphabetically is 'Phrase'; last letter = 'e'."
       }
     ]
   },
@@ -2299,70 +2305,70 @@
         "prompt": "Write the last digit of the smallest number from the following given 7547, 5792, 7203, 5934",
         "options": {},
         "answer": "2",
-        "solution": ""
+        "solution": "Smallest number is 5792; last digit = 2."
       },
       {
         "num": 2,
-        "prompt": "Write the last digit of the smallest number from the following given 467922, 46 8910, 461093, 497252",
+        "prompt": "Write the last digit of the smallest number from the following given 467922, 468910, 461093, 497252",
         "options": {},
         "answer": "3",
-        "solution": ""
+        "solution": "Smallest number is 461093; last digit = 3."
       },
       {
         "num": 3,
         "prompt": "Write the last digit of the smallest number from the following given 95278, 95231, 95715, 95700",
         "options": {},
         "answer": "1",
-        "solution": ""
+        "solution": "Smallest number is 95231; last digit = 1."
       },
       {
         "num": 4,
         "prompt": "Write the last digit of the smallest number from the following given 82348, 81937, 80972, 80168",
         "options": {},
         "answer": "8",
-        "solution": ""
+        "solution": "Smallest number is 80168; last digit = 8."
       },
       {
         "num": 5,
         "prompt": "Write the last digit of the smallest number from the following given 64789, 197283, 9862, 87252",
         "options": {},
         "answer": "2",
-        "solution": ""
+        "solution": "Smallest number is 9862; last digit = 2."
       },
       {
         "num": 6,
         "prompt": "Write the last digit of the smallest number from the following given 5492888, 9137584, 5492868, 918364",
         "options": {},
-        "answer": "8",
-        "solution": ""
+        "answer": "4",
+        "solution": "Smallest number is 918364; last digit = 4."
       },
       {
         "num": 7,
         "prompt": "Write the last digit of the smallest number from the following given 3946, 3912, 3901, 3902",
         "options": {},
         "answer": "1",
-        "solution": ""
+        "solution": "Smallest number is 3901; last digit = 1."
       },
       {
         "num": 8,
         "prompt": "Write the last digit of the smallest number from the following given 42018, 42011, 42002, 40012",
         "options": {},
         "answer": "2",
-        "solution": ""
+        "solution": "Smallest number is 40012; last digit = 2."
       },
       {
         "num": 9,
         "prompt": "Write the last digit of the smallest number from the following given 74028, 72040, 72038, 73020",
         "options": {},
         "answer": "8",
-        "solution": ""
+        "solution": "Smallest number is 72038; last digit = 8."
       },
       {
         "num": 10,
         "prompt": "Write the last digit of the smallest number from the following given 50183, 50202, 50999, 50284",
         "options": {},
         "answer": "3",
-        "solution": ""
+        "solution": "Smallest number is 50183; last digit = 3."
       }
     ]
   },
@@ -2690,7 +2696,7 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "SetA : Set: B From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
@@ -2702,7 +2708,7 @@
       },
       {
         "num": 2,
-        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
@@ -2714,19 +2720,19 @@
       },
       {
         "num": 3,
-        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
           "c": "C"
         },
         "answer": "c",
-        "solution": "Upper side of the cube C has stripes matching those of Set \u00adA",
+        "solution": "Upper side of the cube C has stripes matching those of Set A",
         "image": "/media/oir_cubes/cube_sets_q3.png"
       },
       {
         "num": 4,
-        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
@@ -2738,7 +2744,7 @@
       },
       {
         "num": 5,
-        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
@@ -2750,7 +2756,7 @@
       },
       {
         "num": 6,
-        "prompt": "SET: A SET: B From the following cubes which cube matches with set A Cubes A, B & C recpectively",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
@@ -2762,7 +2768,7 @@
       },
       {
         "num": 7,
-        "prompt": "SetA: SetB: From the following cubes which cube matches with set A Cubes A, B & C respectively",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
@@ -2774,7 +2780,7 @@
       },
       {
         "num": 8,
-        "prompt": "SET A: SET B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
@@ -2786,7 +2792,7 @@
       },
       {
         "num": 9,
-        "prompt": "SET A: SET B: From the following cubes which cube matches with set A Cubes A, B and C respectively :",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
@@ -2798,7 +2804,7 @@
       },
       {
         "num": 10,
-        "prompt": "Set A: Set B: From the following cubes which cube matches with set A Cubes A, B and C respectively",
+        "prompt": "Examine Set A and Set B below. Which candidate cube (A, B, or C) belongs to Set A?",
         "options": {
           "a": "A",
           "b": "B",
@@ -2818,9 +2824,9 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "Q1. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -2829,9 +2835,9 @@
       },
       {
         "num": 2,
-        "prompt": "Q2. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -2840,9 +2846,9 @@
       },
       {
         "num": 3,
-        "prompt": "Q3. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -2851,9 +2857,9 @@
       },
       {
         "num": 4,
-        "prompt": "Q4. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
@@ -2862,9 +2868,9 @@
       },
       {
         "num": 5,
-        "prompt": "Q5. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -2873,9 +2879,9 @@
       },
       {
         "num": 6,
-        "prompt": "Q6. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -2884,9 +2890,9 @@
       },
       {
         "num": 7,
-        "prompt": "Q7. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -2895,9 +2901,9 @@
       },
       {
         "num": 8,
-        "prompt": "Q8. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -2906,9 +2912,9 @@
       },
       {
         "num": 9,
-        "prompt": "Q9. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -2917,9 +2923,9 @@
       },
       {
         "num": 10,
-        "prompt": "Q10. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -2936,64 +2942,64 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "Q1. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
-        "solution": "no \u00ad the cube has been rotated by 90 degree toward the west. While it may look that two of the symbols are same but if we look at the symbol of , it has not rotated accordingly by 90 degree.",
+        "solution": "no -the cube has been rotated by 90 degree toward the west. While it may look that two of the symbols are same but if we look at the symbol of , it has not rotated accordingly by 90 degree.",
         "image": "/media/oir_cubes/similar_cubes_2_q1.png"
       },
       {
         "num": 2,
-        "prompt": "Q2. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "solution": "yes -the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
         "image": "/media/oir_cubes/similar_cubes_2_q2.png"
       },
       {
         "num": 3,
-        "prompt": "Q3. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
-        "solution": "no\u00ad even though it looks as if the cube has been rotated by 90 degree north but two of the symbol of clearly different.",
+        "solution": "no-even though it looks as if the cube has been rotated by 90 degree north but two of the symbol of clearly different.",
         "image": "/media/oir_cubes/similar_cubes_2_q3.png"
       },
       {
         "num": 4,
-        "prompt": "Q4. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one.",
+        "solution": "yes -the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one.",
         "image": "/media/oir_cubes/similar_cubes_2_q4.png"
       },
       {
         "num": 5,
-        "prompt": "Q5. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
-        "solution": "No\u00ad even thought it looks as if the cubes have been rotated by 90 degree to south, it we look at the diagram with two dots, the digram has not rotated by 90 degree.",
+        "solution": "No-even thought it looks as if the cubes have been rotated by 90 degree to south, it we look at the diagram with two dots, the digram has not rotated by 90 degree.",
         "image": "/media/oir_cubes/similar_cubes_2_q5.png"
       },
       {
         "num": 6,
-        "prompt": "Q6. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
@@ -3002,9 +3008,9 @@
       },
       {
         "num": 7,
-        "prompt": "Q7. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -3013,9 +3019,9 @@
       },
       {
         "num": 8,
-        "prompt": "Q8. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -3024,9 +3030,9 @@
       },
       {
         "num": 9,
-        "prompt": "Q9. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
@@ -3035,13 +3041,13 @@
       },
       {
         "num": 10,
-        "prompt": "Q10. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
-        "solution": "No: Even though two of the symbols are same, orientation of \u2018I\u2019 has not changed. It is in the same direction.",
+        "solution": "No: Even though two of the symbols are same, orientation of ‘I’ has not changed. It is in the same direction.",
         "image": "/media/oir_cubes/similar_cubes_2_q10.png"
       }
     ]
@@ -3054,64 +3060,64 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "Q1. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "solution": "yes -the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
         "image": "/media/oir_cubes/similar_cubes_1_q1.png"
       },
       {
         "num": 2,
-        "prompt": "Q2. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one.",
+        "solution": "yes -the cube has been rotated by 90 degree toward the west. hiding one of the visible sides while showing a new one.",
         "image": "/media/oir_cubes/similar_cubes_1_q2.png"
       },
       {
         "num": 3,
-        "prompt": "Q3. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "solution": "yes -the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
         "image": "/media/oir_cubes/similar_cubes_1_q3.png"
       },
       {
         "num": 4,
-        "prompt": "Q4. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
-        "solution": "No\u00ad Clearly two of the symbols are different and as a result we cannot say conclusively if the two symbols are similar.",
+        "solution": "No-Clearly two of the symbols are different and as a result we cannot say conclusively if the two symbols are similar.",
         "image": "/media/oir_cubes/similar_cubes_1_q4.png"
       },
       {
         "num": 5,
-        "prompt": "Q5. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
-        "solution": "No\u00ad even though of the symbols remain same but there orientation does not change while the arrow direction changes in the front face",
+        "solution": "No-even though of the symbols remain same but there orientation does not change while the arrow direction changes in the front face",
         "image": "/media/oir_cubes/similar_cubes_1_q5.png"
       },
       {
         "num": 6,
-        "prompt": "Q6. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -3120,9 +3126,9 @@
       },
       {
         "num": 7,
-        "prompt": "Q7. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -3131,9 +3137,9 @@
       },
       {
         "num": 8,
-        "prompt": "Q8. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -3142,9 +3148,9 @@
       },
       {
         "num": 9,
-        "prompt": "Q9. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
@@ -3153,9 +3159,9 @@
       },
       {
         "num": 10,
-        "prompt": "Q10. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
@@ -3164,57 +3170,57 @@
       },
       {
         "num": 11,
-        "prompt": "Q11. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad cube is rotated by 90 degree towards the west. hiding one of the visible sides while showing a new one",
+        "solution": "yes -cube is rotated by 90 degree towards the west. hiding one of the visible sides while showing a new one",
         "image": "/media/oir_cubes/similar_cubes_1_q11.png"
       },
       {
         "num": 12,
-        "prompt": "Q12. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad cube is rotated by 90 degree towards the north side. hiding one of the visible sides while showing a new one",
+        "solution": "yes -cube is rotated by 90 degree towards the north side. hiding one of the visible sides while showing a new one",
         "image": "/media/oir_cubes/similar_cubes_1_q12.png"
       },
       {
         "num": 13,
-        "prompt": "Q13. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "b",
-        "solution": "no\u00ad Two of the symbols are different, hence we can say that they are not similar. or we not sure if they are equal.",
+        "solution": "no-Two of the symbols are different, hence we can say that they are not similar. or we not sure if they are equal.",
         "image": "/media/oir_cubes/similar_cubes_1_q13.png"
       },
       {
         "num": 14,
-        "prompt": "Q14. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one",
+        "solution": "yes -the cube has been rotated by 90 degree toward the south. hiding one of the visible sides while showing a new one",
         "image": "/media/oir_cubes/similar_cubes_1_q14.png"
       },
       {
         "num": 15,
-        "prompt": "Q15. Determine whether the two cubes shown above are rotated views of the SAME cube:",
+        "prompt": "Determine whether the two cubes shown below are rotated views of the SAME cube:",
         "options": {
-          "a": "Yes (Valid 90\u00b0/180\u00b0 rotation)",
+          "a": "Yes (Valid 90°/180° rotation)",
           "b": "No (Incompatible faces/orientation)"
         },
         "answer": "a",
-        "solution": "yes \u00ad the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
+        "solution": "yes -the cube has been rotated by 90 degree toward the east. hiding one of the visible sides while showing a new one.",
         "image": "/media/oir_cubes/similar_cubes_1_q15.png"
       }
     ]
@@ -3239,7 +3245,7 @@
       },
       {
         "num": 2,
-        "prompt": "Today\u2019s students are not as obedient as they were in older days",
+        "prompt": "Today’s students are not as obedient as they were in older days",
         "options": {
           "a": "true",
           "b": "false",
@@ -3251,7 +3257,7 @@
       },
       {
         "num": 3,
-        "prompt": "Today\u2019s youth believe in late marriage",
+        "prompt": "Today’s youth believe in late marriage",
         "options": {
           "a": "true",
           "b": "false",
@@ -3299,7 +3305,7 @@
       },
       {
         "num": 7,
-        "prompt": "India is world\u2019s most populated country in the world",
+        "prompt": "India is world’s most populated country in the world",
         "options": {
           "a": "true",
           "b": "false",
@@ -3347,7 +3353,7 @@
       },
       {
         "num": 11,
-        "prompt": "Today\u2019s generation is more corrupt when compared to olden days.",
+        "prompt": "Today’s generation is more corrupt when compared to olden days.",
         "options": {
           "a": "true",
           "b": "false",
@@ -3373,8 +3379,8 @@
         "num": 13,
         "prompt": "Statement: India is a secular country because",
         "options": {
-          "a": "Indi 'a s prime minister is a secular person",
-          "b": "Indi 'a s people are secular",
+          "a": "India's prime minister is a secular person",
+          "b": "India's people are secular",
           "c": "Indian constitution is secular",
           "d": "Cause it is a democratic country"
         },
@@ -3385,9 +3391,9 @@
         "num": 14,
         "prompt": "Statement: A fish can breathe in water because",
         "options": {
-          "a": "Fish do 'n t have a nose",
-          "b": "Fish do 'n t need oxygen to live",
-          "c": "Fish do ' n t breathe",
+          "a": "Fish don't have a nose",
+          "b": "Fish don't need oxygen to live",
+          "c": "Fish don't breathe",
           "d": "Fish have gills which helps them in breathing in water."
         },
         "answer": "d",
@@ -3397,20 +3403,20 @@
         "num": 15,
         "prompt": "Statement: A large number of highly educated youth migrates every year from India to western country because",
         "options": {
-          "a": "They do ' n t want to live in India",
+          "a": "They don't want to live in India",
           "b": "In search of suitable job opportunity",
           "c": "India is highly populated",
-          "d": "They do 'n t like Indian climate"
+          "d": "They don't like Indian climate"
         },
         "answer": "b",
         "solution": ""
       },
       {
         "num": 16,
-        "prompt": "Statement: plastic is a non\u00adbiodegradable material because",
+        "prompt": "Statement: plastic is a non-biodegradable material because",
         "options": {
           "a": "plastic is not an organic material",
-          "b": "microbes do ' n t like its taste",
+          "b": "microbes don't like its taste",
           "c": "It is acidic in nature",
           "d": "It grows naturally"
         },
@@ -3475,31 +3481,31 @@
     "questions": [
       {
         "num": 1,
-        "prompt": "By how many degrees a minute\u00adhand rotates in 45 minutes?",
+        "prompt": "By how many degrees a minute-hand rotates in 45 minutes?",
         "options": {
-          "a": "45\u00b0",
-          "b": "90\u00b0",
-          "c": "180\u00b0",
-          "d": "270\u00b0"
+          "a": "45°",
+          "b": "90°",
+          "c": "180°",
+          "d": "270°"
         },
         "answer": "d",
-        "solution": "Minute\u00adhand covers 360\u00b0 in 1 hour that is one complete rotation. or Hence in 45 minutes it will rotate by 45\u00d7 6= 270\u00b0"
+        "solution": "Minute-hand covers 360° in 1 hour that is one complete rotation. or Hence in 45 minutes it will rotate by 45× 6= 270°"
       },
       {
         "num": 2,
-        "prompt": "Degree covered by hour\u00ad hand in 12 hours is",
+        "prompt": "Degree covered by hour-hand in 12 hours is",
         "options": {
-          "a": "45\u00b0",
-          "b": "90\u00b0",
-          "c": "180\u00b0",
-          "d": "360\u00b0"
+          "a": "45°",
+          "b": "90°",
+          "c": "180°",
+          "d": "360°"
         },
         "answer": "d",
-        "solution": "In 12 hour an hour\u00adhand rotates by 360\u00b0 i.e. one complete revolution. Hence in one hour it does Therefore in 12 hours it will cover, 30\u00b0\u00d7 12=360\u00b0"
+        "solution": "In 12 hour an hour-hand rotates by 360° i.e. one complete revolution. Hence in one hour it does Therefore in 12 hours it will cover, 30°× 12=360°"
       },
       {
         "num": 3,
-        "prompt": "What is the angle covered by a hour\u00adhand between 8 a.m and 5 p.m",
+        "prompt": "What is the angle covered by a hour-hand between 8 a.m and 5 p.m",
         "options": {
           "a": "45",
           "b": "95",
@@ -3507,11 +3513,11 @@
           "d": "360"
         },
         "answer": "c",
-        "solution": "In one hour, hour\u00ad hand covers 30\u00b0 , hence in 9 hours it will cover 30\u00b0 \u00d7 9 = 270\u00b0"
+        "solution": "In one hour, hour-hand covers 30° , hence in 9 hours it will cover 30° × 9 = 270°"
       },
       {
         "num": 4,
-        "prompt": "By what degree has the hour\u00adhand rotated between 1 : 40 pm and 5 p.m.",
+        "prompt": "By what degree has the hour-hand rotated between 1 : 40 pm and 5 p.m.",
         "options": {
           "a": "100",
           "b": "110",
@@ -3519,35 +3525,35 @@
           "d": "150"
         },
         "answer": "a",
-        "solution": "From 1 : 40 pm to 5 p.m the time covered is 3 hours and 20 minutes. In 60 minutes, hours\u00adhand covers 30\u00b0 hence in 20 minute it will cover, In 3 hours, hour\u00adhand will cover 3 \u00d7 30 = 90 degree Hence in total, hour\u00adhand will cover 90 + 5 = 100\u00b0 degrees"
+        "solution": "From 1 : 40 pm to 5 p.m the time covered is 3 hours and 20 minutes. In 60 minutes, hours-hand covers 30° hence in 20 minute it will cover, In 3 hours, hour-hand will cover 3 × 30 = 90 degree Hence in total, hour-hand will cover 90 + 10 = 100° degrees"
       },
       {
         "num": 5,
         "prompt": "What is the angle between the two hands of a clock, when the clock shows 3 hours 25 minutes?",
         "options": {
-          "a": "45. 5\u00b0",
-          "b": "46\u00b0",
-          "c": "46.5\u00b0",
-          "d": "47.5\u00b0"
+          "a": "45. 5°",
+          "b": "46°",
+          "c": "46.5°",
+          "d": "47.5°"
         },
         "answer": "d",
-        "solution": "At 3 hour and 25 minute If we take 12 o\u2019clock as point of reference Minute\u00adhand has covered Hour\u00adhand has covered Hence difference in angle"
+        "solution": "At 3 hour and 25 minute If we take 12 o’clock as point of reference Minute-hand has covered Hour-hand has covered Hence difference in angle"
       },
       {
         "num": 6,
         "prompt": "The angle between the minute hand and the hour hand of a clock when the time is 4:20, is",
         "options": {
-          "a": "0\u00b0",
-          "b": "5\u00b0",
-          "c": "10\u00b0",
-          "d": "20\u00b0"
+          "a": "0°",
+          "b": "5°",
+          "c": "10°",
+          "d": "20°"
         },
         "answer": "c",
-        "solution": "Angled covered by hour hand in Angle covered by minute hand in 20 min Therefore the angles between the hands is 130\u00b0 \u00ad 120\u00b0 = 10\u00b0"
+        "solution": "Angled covered by hour hand in Angle covered by minute hand in 20 min Therefore the angles between the hands is 130° -120° = 10°"
       },
       {
         "num": 7,
-        "prompt": "A hunter kills half of the birds on a particular tree after some time he comes back and kills one\u00adthird of the remaining birds, if 10 birds are left in the end then what was the original number of birds on the tree.",
+        "prompt": "A hunter kills half of the birds on a particular tree after some time he comes back and kills one-third of the remaining birds, if 10 birds are left in the end then what was the original number of birds on the tree.",
         "options": {
           "a": "10",
           "b": "20",
@@ -3555,7 +3561,7 @@
           "d": "40"
         },
         "answer": "c",
-        "solution": "Let x be the original number of birds Birds left after the hunter killed half of them = x/2 Bird left after killing one\u00adthird of the remaining = Now x/3 = 10 Hence, x = 30"
+        "solution": "Let x be the original number of birds Birds left after the hunter killed half of them = x/2 Bird left after killing one-third of the remaining = Now x/3 = 10 Hence, x = 30"
       },
       {
         "num": 8,
@@ -3571,7 +3577,7 @@
       },
       {
         "num": 9,
-        "prompt": "Free notebooks were distributed equally among children of a class. The number of notebooks each child got was one\u00adeighth of the number of children. Had the number of children been half, each child would have got 16 notebooks. Total how many notebooks were distributed?",
+        "prompt": "Free notebooks were distributed equally among children of a class. The number of notebooks each child got was one-eighth of the number of children. Had the number of children been half, each child would have got 16 notebooks. Total how many notebooks were distributed?",
         "options": {
           "a": "312",
           "b": "432",
@@ -3579,7 +3585,7 @@
           "d": "720"
         },
         "answer": "c",
-        "solution": "Let total number of children be x. Then \u2234number of notebooks"
+        "solution": "Let total number of children be x. Then ∴number of notebooks"
       },
       {
         "num": 10,
@@ -3591,7 +3597,7 @@
           "d": "81"
         },
         "answer": "c",
-        "solution": "9 \u00d7 3 =27"
+        "solution": "9 × 3 =27"
       },
       {
         "num": 11,
@@ -3603,7 +3609,7 @@
           "d": "2500"
         },
         "answer": "d",
-        "solution": "35% = 7/20 and 3/5 = 12/20 ie 19/20 in total Ramesh\u2019s share of Rs 125 must therefore be 1/20 Total sum of money, therefore, is Rs 125 \u00d7 20 = 2,500"
+        "solution": "35% = 7/20 and 3/5 = 12/20 ie 19/20 in total Ramesh’s share of Rs 125 must therefore be 1/20 Total sum of money, therefore, is Rs 125 × 20 = 2,500"
       },
       {
         "num": 12,
@@ -3619,7 +3625,7 @@
       },
       {
         "num": 13,
-        "prompt": "One\u00adthird of Mohan\u2019s savings in National Savings Certificate is equal to one\u00adhalf of his savings in Public Provident Fund. If he has Rs. 1,50,000 as total savings, how much has he saved in Public Provident Fund ?",
+        "prompt": "One-third of Mohan’s savings in National Savings Certificate is equal to one-half of his savings in Public Provident Fund. If he has Rs. 1,50,000 as total savings, how much has he saved in Public Provident Fund ?",
         "options": {
           "a": "30000",
           "b": "60000",
@@ -3699,7 +3705,7 @@
       },
       {
         "num": 4,
-        "prompt": "Facing South-West, Priya turns 135\u00b0 clockwise, then 90\u00b0 anticlockwise. Which direction is she facing now?",
+        "prompt": "Facing South-West, Priya turns 135° clockwise, then 90° anticlockwise. Which direction is she facing now?",
         "options": {
           "a": "North",
           "b": "West",
@@ -3707,7 +3713,7 @@
           "d": "South-East"
         },
         "answer": "b",
-        "solution": "Net rotation = 135\u00b0 CW - 90\u00b0 ACW = 45\u00b0 CW from SW = West."
+        "solution": "Net rotation = 135° CW - 90° ACW = 45° CW from SW = West."
       },
       {
         "num": 5,
@@ -3731,11 +3737,11 @@
           "d": "Neither"
         },
         "answer": "c",
-        "solution": "Soldiers \u2282 Leaders, and Leaders \u2229 Cowards = \u2205, so both I and II follow."
+        "solution": "Soldiers ⊂ Leaders, and Leaders ∩ Cowards = ∅, so both I and II follow."
       },
       {
         "num": 7,
-        "prompt": "If 'A + B' means A is father of B, 'A - B' means A is sister of B, 'A \u00d7 B' means A is mother of B, then what does 'P + Q - R' mean?",
+        "prompt": "If 'A + B' means A is father of B, 'A - B' means A is sister of B, 'A × B' means A is mother of B, then what does 'P + Q - R' mean?",
         "options": {
           "a": "P is uncle of R",
           "b": "P is father of R",
@@ -3755,7 +3761,7 @@
           "d": "North-West"
         },
         "answer": "a",
-        "solution": "Normally at 4:30, minute hand is at 6 (South) and hour hand is at 4:30 (South-East, 45\u00b0 ACW from minute hand). Rotating South -> East (90\u00b0 ACW) puts hour hand 45\u00b0 ACW from East = North-East."
+        "solution": "Normally at 4:30, minute hand is at 6 (South) and hour hand is at 4:30 (South-East, 45° ACW from minute hand). Rotating South -> East (90° ACW) puts hour hand 45° ACW from East = North-East."
       },
       {
         "num": 9,
@@ -3783,7 +3789,7 @@
       },
       {
         "num": 11,
-        "prompt": "If '+' means '\u00d7', '\u00d7' means '-', '-' means '\u00f7', and '\u00f7' means '+', evaluate: 18 - 3 + 4 \u00d7 2 \u00f7 5",
+        "prompt": "If '+' means '×', '×' means '-', '-' means '÷', and '÷' means '+', evaluate: 18 - 3 + 4 × 2 ÷ 5",
         "options": {
           "a": "27",
           "b": "25",
@@ -3791,7 +3797,7 @@
           "d": "29"
         },
         "answer": "a",
-        "solution": "18 \u00f7 3 \u00d7 4 - 2 + 5 = 6 \u00d7 4 - 2 + 5 = 24 - 2 + 5 = 27."
+        "solution": "18 ÷ 3 × 4 - 2 + 5 = 6 × 4 - 2 + 5 = 24 - 2 + 5 = 27."
       },
       {
         "num": 12,
@@ -3817,13 +3823,13 @@
         "num": 1,
         "prompt": "What is the angle between the hour and minute hands of a clock at 3:20?",
         "options": {
-          "a": "10\u00b0",
-          "b": "20\u00b0",
-          "c": "30\u00b0",
-          "d": "15\u00b0"
+          "a": "10°",
+          "b": "20°",
+          "c": "30°",
+          "d": "15°"
         },
         "answer": "b",
-        "solution": "Angle = |30H - 5.5M| = |30\u00d73 - 5.5\u00d720| = |90 - 110| = 20\u00b0."
+        "solution": "Angle = |30H - 5.5M| = |30×3 - 5.5×20| = |90 - 110| = 20°."
       },
       {
         "num": 2,
@@ -3847,7 +3853,7 @@
           "d": "60 km/h"
         },
         "answer": "c",
-        "solution": "Speed = 150/10 = 15 m/s = 15 \u00d7 18/5 = 54 km/h."
+        "solution": "Speed = 150/10 = 15 m/s = 15 × 18/5 = 54 km/h."
       },
       {
         "num": 4,
@@ -3859,7 +3865,7 @@
           "d": "4 days"
         },
         "answer": "b",
-        "solution": "M1\u00d7D1 = M2\u00d7D2 => 12\u00d78 = 16\u00d7D2 => D2 = 6 days."
+        "solution": "M1×D1 = M2×D2 => 12×8 = 16×D2 => D2 = 6 days."
       },
       {
         "num": 5,
@@ -3871,7 +3877,7 @@
           "d": "29"
         },
         "answer": "b",
-        "solution": "Instructor age = (6 \u00d7 23) - (5 \u00d7 21) = 138 - 105 = 33 years."
+        "solution": "Instructor age = (6 × 23) - (5 × 21) = 138 - 105 = 33 years."
       },
       {
         "num": 6,
@@ -3883,11 +3889,11 @@
           "d": "40%"
         },
         "answer": "b",
-        "solution": "40% of 60% = 0.4 \u00d7 0.6 = 0.24 = 24%."
+        "solution": "40% of 60% = 0.4 × 0.6 = 0.24 = 24%."
       },
       {
         "num": 7,
-        "prompt": "Find the missing number in the grid: [3, 5, 16] | [4, 6, 25] | [5, 7, ?]  (Pattern: a\u00d7b + 1)",
+        "prompt": "Find the missing number in the grid: [3, 5, 16] | [4, 6, 25] | [5, 7, ?] (Pattern: a×b + 1)",
         "options": {
           "a": "35",
           "b": "36",
@@ -3895,7 +3901,7 @@
           "d": "34"
         },
         "answer": "b",
-        "solution": "3\u00d75+1=16, 4\u00d76+1=25, so 5\u00d77+1=36."
+        "solution": "3×5+1=16, 4×6+1=25, so 5×7+1=36."
       },
       {
         "num": 8,
@@ -3944,7 +3950,7 @@
       {
         "num": 1,
         "prompt": "Find the MIRROR IMAGE (vertical mirror on the right) of the figure:",
-        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"20\" y=\"15\" width=\"90\" height=\"90\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><polygon points=\"35,90 35,30 85,60\" fill=\"#1e293b\"/><circle cx=\"85\" cy=\"30\" r=\"8\" fill=\"#d97706\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"110\" stroke=\"#ef4444\" stroke-dasharray=\"4 3\" stroke-width=\"2\"/><text x=\"145\" y=\"65\" font-size=\"13\" fill=\"#475569\">Mirror MN \u2192 Choose correct reflection</text></svg>",
+        "svg": "<svg viewBox=\"0 0 390 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:390px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"24\" y=\"16\" width=\"88\" height=\"88\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"38,88 38,32 88,60\" fill=\"#1e293b\"/><circle cx=\"88\" cy=\"32\" r=\"8\" fill=\"#d97706\"/><line x1=\"138\" y1=\"10\" x2=\"138\" y2=\"114\" stroke=\"#ef4444\" stroke-dasharray=\"5 3\" stroke-width=\"2.5\"/><text x=\"128\" y=\"18\" font-size=\"11\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"end\">M</text><text x=\"128\" y=\"114\" font-size=\"11\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"end\">N</text><text x=\"158\" y=\"64\" font-size=\"13\" font-weight=\"600\" fill=\"#334155\">Vertical Mirror MN → Choose reflection</text></svg>",
         "options": {
           "a": "Triangle points LEFT, orange dot on TOP-LEFT",
           "b": "Triangle points LEFT, orange dot on BOTTOM-LEFT",
@@ -3952,12 +3958,12 @@
           "d": "Triangle points DOWN, orange dot on TOP-RIGHT"
         },
         "answer": "a",
-        "solution": "Vertical mirror reverses Left\u2194Right while preserving Top\u2194Bottom. Right-pointing triangle flips to point LEFT, and top-right orange dot flips to TOP-LEFT."
+        "solution": "Vertical mirror reverses Left↔Right while preserving Top↔Bottom. Right-pointing triangle flips to point LEFT, and top-right orange dot flips to TOP-LEFT."
       },
       {
         "num": 2,
         "prompt": "Find the WATER IMAGE (horizontal mirror at bottom) of the shape:",
-        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"40\" y=\"12\" width=\"100\" height=\"75\" fill=\"none\" stroke=\"#111\" stroke-width=\"2\"/><polygon points=\"90,22 65,65 115,65\" fill=\"#0f172a\"/><rect x=\"50\" y=\"20\" width=\"14\" height=\"14\" fill=\"#2563eb\"/><line x1=\"25\" y1=\"98\" x2=\"290\" y2=\"98\" stroke=\"#0284c7\" stroke-dasharray=\"5 3\" stroke-width=\"2\"/><text x=\"160\" y=\"55\" font-size=\"12\" fill=\"#475569\">Water surface at bottom</text></svg>",
+        "svg": "<svg viewBox=\"0 0 380 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:380px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"42\" y=\"12\" width=\"102\" height=\"72\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"93,22 68,66 118,66\" fill=\"#0f172a\"/><rect x=\"52\" y=\"20\" width=\"14\" height=\"14\" fill=\"#2563eb\"/><line x1=\"24\" y1=\"96\" x2=\"355\" y2=\"96\" stroke=\"#0284c7\" stroke-dasharray=\"6 3\" stroke-width=\"2.5\"/><text x=\"168\" y=\"54\" font-size=\"13\" font-weight=\"600\" fill=\"#334155\">Water surface at bottom</text><text x=\"168\" y=\"114\" font-size=\"11\" fill=\"#0284c7\">▼ Mirror reflection downward ▼</text></svg>",
         "options": {
           "a": "Inverted triangle pointing DOWN, blue square at BOTTOM-LEFT",
           "b": "Upright triangle pointing UP, blue square at BOTTOM-RIGHT",
@@ -3965,12 +3971,12 @@
           "d": "Inverted triangle pointing DOWN, blue square at BOTTOM-RIGHT"
         },
         "answer": "a",
-        "solution": "Water image flips Top\u2194Bottom while keeping Left\u2194Right unchanged. Top-pointing triangle points DOWN; top-left blue square moves to BOTTOM-LEFT."
+        "solution": "Water image flips Top↔Bottom while keeping Left↔Right unchanged. Top-pointing triangle points DOWN; top-left blue square moves to BOTTOM-LEFT."
       },
       {
         "num": 3,
-        "prompt": "A 4\u00d74\u00d74 solid cube painted red on all outer faces is cut into 64 unit cubes. How many small cubes have EXACTLY TWO faces painted?",
-        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"25\" y=\"20\" width=\"70\" height=\"70\" fill=\"#fca5a5\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"42\" y1=\"20\" x2=\"42\" y2=\"90\" stroke=\"#991b1b\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"90\" stroke=\"#991b1b\"/><line x1=\"78\" y1=\"20\" x2=\"78\" y2=\"90\" stroke=\"#991b1b\"/><line x1=\"25\" y1=\"37\" x2=\"95\" y2=\"37\" stroke=\"#991b1b\"/><line x1=\"25\" y1=\"55\" x2=\"95\" y2=\"55\" stroke=\"#991b1b\"/><line x1=\"25\" y1=\"73\" x2=\"95\" y2=\"73\" stroke=\"#991b1b\"/><text x=\"115\" y=\"58\" font-size=\"13\" fill=\"#1e293b\">4 \u00d7 4 \u00d7 4 Painted Cube (n = 4)</text></svg>",
+        "prompt": "A 4×4×4 solid cube painted red on all outer faces is cut into 64 unit cubes. How many small cubes have EXACTLY TWO faces painted?",
+        "svg": "<svg viewBox=\"0 0 360 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:360px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"85,24 117.9,43.0 85,62 52.1,43.0\" fill=\"#fecaca\" stroke=\"#991b1b\" stroke-width=\"2\"/><polygon points=\"52.1,43.0 85,62 85,100 52.1,81.0\" fill=\"#fca5a5\" stroke=\"#991b1b\" stroke-width=\"2\"/><polygon points=\"85,62 117.9,43.0 117.9,81.0 85,100\" fill=\"#f87171\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"60.3\" y1=\"38.2\" x2=\"93.2\" y2=\"57.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"76.8\" y1=\"28.8\" x2=\"109.7\" y2=\"47.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"76.8\" y1=\"57.2\" x2=\"76.8\" y2=\"95.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"52.1\" y1=\"52.5\" x2=\"85\" y2=\"71.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"93.2\" y1=\"57.2\" x2=\"93.2\" y2=\"95.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"85\" y1=\"71.5\" x2=\"117.9\" y2=\"52.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"68.5\" y1=\"33.5\" x2=\"101.5\" y2=\"52.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"68.5\" y1=\"33.5\" x2=\"101.5\" y2=\"52.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"68.5\" y1=\"52.5\" x2=\"68.5\" y2=\"90.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"52.1\" y1=\"62.0\" x2=\"85\" y2=\"81.0\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"101.5\" y1=\"52.5\" x2=\"101.5\" y2=\"90.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"85\" y1=\"81.0\" x2=\"117.9\" y2=\"62.0\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"76.8\" y1=\"28.8\" x2=\"109.7\" y2=\"47.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"60.3\" y1=\"38.2\" x2=\"93.2\" y2=\"57.2\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"60.3\" y1=\"47.8\" x2=\"60.3\" y2=\"85.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"52.1\" y1=\"71.5\" x2=\"85\" y2=\"90.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"109.7\" y1=\"47.8\" x2=\"109.7\" y2=\"85.8\" stroke=\"#991b1b\" stroke-width=\"1\"/><line x1=\"85\" y1=\"90.5\" x2=\"117.9\" y2=\"71.5\" stroke=\"#991b1b\" stroke-width=\"1\"/><text x=\"150\" y=\"56\" font-size=\"13\" font-weight=\"600\" fill=\"#1e293b\">4 × 4 × 4 Red-Painted Cube</text><text x=\"150\" y=\"76\" font-size=\"11.5\" fill=\"#475569\">Cut into 64 unit cubes (n = 4)</text></svg>",
         "options": {
           "a": "12",
           "b": "24",
@@ -3978,12 +3984,12 @@
           "d": "16"
         },
         "answer": "b",
-        "solution": "Cubes with 2 painted faces sit on the 12 edges (excluding corners): 12 \u00d7 (n - 2) = 12 \u00d7 (4 - 2) = 24."
+        "solution": "Cubes with 2 painted faces sit on the 12 edges (excluding corners): 12 × (n - 2) = 12 × (4 - 2) = 24."
       },
       {
         "num": 4,
-        "prompt": "Two positions of a standard dice are shown. Which number is opposite to face 3?",
-        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"30\" y=\"25\" width=\"60\" height=\"60\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"54\" y=\"62\" font-size=\"22\" font-weight=\"bold\">3</text><text x=\"36\" y=\"42\" font-size=\"12\">Top:1</text><text x=\"72\" y=\"42\" font-size=\"12\">R:2</text><rect x=\"135\" y=\"25\" width=\"60\" height=\"60\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"159\" y=\"62\" font-size=\"22\" font-weight=\"bold\">3</text><text x=\"141\" y=\"42\" font-size=\"12\">Top:4</text><text x=\"177\" y=\"42\" font-size=\"12\">R:5</text></svg>",
+        "prompt": "Two positions of a 6-sided dice (faces 1–6) are shown below. Which number is opposite to face 3?",
+        "svg": "<svg viewBox=\"0 0 385 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:385px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"76,28.0 105.4,45.0 76,62 46.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"46.6,45.0 76,62 76,96.0 46.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"76,62 105.4,45.0 105.4,79.0 76,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"76\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">1</text><text x=\"61.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">3</text><text x=\"90.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">2</text><text x=\"76\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">Position I</text><polygon points=\"205,28.0 234.4,45.0 205,62 175.6,45.0\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"175.6,45.0 205,62 205,96.0 175.6,79.0\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"205,62 234.4,45.0 234.4,79.0 205,96.0\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"205\" y=\"50.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">4</text><text x=\"190.3\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">3</text><text x=\"219.7\" y=\"76.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">5</text><text x=\"205\" y=\"112\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">Position II</text><text x=\"268\" y=\"62\" font-size=\"12\" fill=\"#334155\">Faces numbered 1–6</text></svg>",
         "options": {
           "a": "6",
           "b": "4",
@@ -3996,7 +4002,7 @@
       {
         "num": 5,
         "prompt": "Count the total number of triangles in the figure below:",
-        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"90,15 25,105 155,105\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"90\" y1=\"15\" x2=\"90\" y2=\"105\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"57\" y1=\"60\" x2=\"123\" y2=\"60\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"180\" y=\"64\" font-size=\"12\" fill=\"#475569\">Divided vertically + 1 horizontal cut</text></svg>",
+        "svg": "<svg viewBox=\"0 0 340 124\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><polygon points=\"95,14 28,106 162,106\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"95\" y1=\"14\" x2=\"95\" y2=\"106\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"61.5\" y1=\"60\" x2=\"128.5\" y2=\"60\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"184\" y=\"56\" font-size=\"12.5\" font-weight=\"600\" fill=\"#1e293b\">Count all triangles</text><text x=\"184\" y=\"75\" font-size=\"11.5\" fill=\"#475569\">(Small + Combined)</text></svg>",
         "options": {
           "a": "4",
           "b": "5",
@@ -4008,8 +4014,8 @@
       },
       {
         "num": 6,
-        "prompt": "Find the missing pattern in the 3\u00d73 Figure Matrix (Row rule: Sides increase +1 per column):",
-        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"15\" y=\"8\" width=\"150\" height=\"104\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"26\" y=\"30\" font-size=\"12\">R1: Triangle | Square | Pentagon</text><text x=\"26\" y=\"62\" font-size=\"12\">R2: Square | Pentagon | Hexagon</text><text x=\"26\" y=\"94\" font-size=\"12\">R3: Pentagon | Hexagon | [ ? ]</text></svg>",
+        "prompt": "Find the missing pattern [ ? ] in the 3×3 Figure Matrix below:",
+        "svg": "<svg viewBox=\"0 0 350 132\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:350px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"16\" y=\"6\" width=\"162\" height=\"120\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.8\"/><line x1=\"70\" y1=\"6\" x2=\"70\" y2=\"126\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"124\" y1=\"6\" x2=\"124\" y2=\"126\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"16\" y1=\"46\" x2=\"178\" y2=\"46\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"16\" y1=\"86\" x2=\"178\" y2=\"86\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><polygon points=\"42.0,13.0 53.3,32.5 30.7,32.5\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"104.5,17.5 104.5,34.5 87.5,34.5 87.5,17.5\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"150.0,13.0 162.4,22.0 157.6,36.5 142.4,36.5 137.6,22.0\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"50.5,57.5 50.5,74.5 33.5,74.5 33.5,57.5\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"96.0,53.0 108.4,62.0 103.6,76.5 88.4,76.5 83.6,62.0\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"150.0,53.0 161.3,59.5 161.3,72.5 150.0,79.0 138.7,72.5 138.7,59.5\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"42.0,93.0 54.4,102.0 49.6,116.5 34.4,116.5 29.6,102.0\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"96.0,93.0 107.3,99.5 107.3,112.5 96.0,119.0 84.7,112.5 84.7,99.5\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"150\" y=\"112\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">?</text><text x=\"198\" y=\"62\" font-size=\"12.5\" font-weight=\"600\" fill=\"#1e293b\">3 × 3 Figure Matrix</text><text x=\"198\" y=\"80\" font-size=\"11.5\" fill=\"#475569\">Find pattern [ ? ]</text></svg>",
         "options": {
           "a": "Heptagon (7 sides)",
           "b": "Triangle (3 sides)",
@@ -4017,12 +4023,12 @@
           "d": "Circle"
         },
         "answer": "a",
-        "solution": "Sides progress 3\u21924\u21925, 4\u21925\u21926, so Row 3 progresses 5\u21926\u21927 (Heptagon)."
+        "solution": "Sides progress 3→4→5, 4→5→6, so Row 3 progresses 5→6→7 (Heptagon)."
       },
       {
         "num": 7,
         "prompt": "Spot the Odd Figure Out based on symmetry/rotation:",
-        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><text x=\"20\" y=\"55\" font-size=\"14\" fill=\"#0f172a\">(a) \u25b2   (b) \u25a0   (c) \u2605   (d) \u25fa (Scalene right triangle)</text><text x=\"20\" y=\"85\" font-size=\"11\" fill=\"#475569\">Compare regular vs irregular polygons</text></svg>",
+        "svg": "<svg viewBox=\"0 0 364 118\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:364px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><polygon points=\"50.0,28.0 69.1,61.0 30.9,61.0\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"50\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">(a)</text><rect x=\"100\" y=\"12\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><polygon points=\"153.6,34.4 153.6,65.6 122.4,65.6 122.4,34.4\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"138\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">(b)</text><rect x=\"188\" y=\"12\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><polygon points=\"226.0,27.0 231.9,41.9 247.9,42.9 235.5,53.1 239.5,68.6 226.0,60.0 212.5,68.6 216.5,53.1 204.1,42.9 220.1,41.9\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"226\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">(c)</text><rect x=\"276\" y=\"12\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><polygon points=\"292,70 292,34 340,70\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"314\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">(d)</text></svg>",
         "options": {
           "a": "Equilateral Triangle",
           "b": "Square",
@@ -4035,7 +4041,7 @@
       {
         "num": 8,
         "prompt": "A square sheet is folded in half left-to-right, then bottom-to-top, and a single circle is punched in the center of the folded quarter. How many holes appear when unfolded?",
-        "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:340px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"25\" y=\"20\" width=\"70\" height=\"70\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"90\" stroke=\"#ef4444\" stroke-dasharray=\"3 3\"/><line x1=\"25\" y1=\"55\" x2=\"95\" y2=\"55\" stroke=\"#ef4444\" stroke-dasharray=\"3 3\"/><circle cx=\"77\" cy=\"37\" r=\"6\" fill=\"#0f172a\"/><text x=\"115\" y=\"58\" font-size=\"12\" fill=\"#334155\">2 Folds (4 layers) + 1 punch</text></svg>",
+        "svg": "<svg viewBox=\"0 0 360 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"max-width:360px;width:100%;background:#ffffff;border-radius:8px;padding:6px;display:block;margin:8px 0;\"><rect x=\"22\" y=\"18\" width=\"72\" height=\"72\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"58\" y1=\"18\" x2=\"58\" y2=\"90\" stroke=\"#ef4444\" stroke-dasharray=\"4 3\" stroke-width=\"2\"/><line x1=\"22\" y1=\"54\" x2=\"94\" y2=\"54\" stroke=\"#ef4444\" stroke-dasharray=\"4 3\" stroke-width=\"2\"/><circle cx=\"76\" cy=\"36\" r=\"6\" fill=\"#0f172a\"/><text x=\"58\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Quarter Punch</text><text x=\"120\" y=\"48\" font-size=\"12.5\" font-weight=\"600\" fill=\"#1e293b\">Fold Left→Right, then Bottom→Top</text><text x=\"120\" y=\"68\" font-size=\"11.5\" fill=\"#475569\">1 punch through all 4 layers</text></svg>",
         "options": {
           "a": "2 holes",
           "b": "4 holes",

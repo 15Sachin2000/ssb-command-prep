@@ -98,8 +98,11 @@ function mediaUrl(p) {
   return `/materials/${p.replace(/^\/+/, "")}`;
 }
 
+const APP_ASSET_VERSION = "15";
+
 async function fetchJSON(url) {
-  const r = await fetch(url);
+  const sep = url.includes("?") ? "&" : "?";
+  const r = await fetch(`${url}${sep}v=${APP_ASSET_VERSION}`);
   if (!r.ok) throw new Error(`Failed loading ${url} (${r.status})`);
   return r.json();
 }
@@ -478,11 +481,29 @@ function getAllUniqueOIRQuestions(sets) {
   for (const s of (sets || [])) {
     const topic = getOIRTopicLabel(s);
     for (const q of (s.questions || [])) {
-      const k = SSBStorage.normTextKey(q.prompt);
+      const k = SSBStorage.oirQuestionKey(q);
       if (k && !uniq.has(k)) uniq.set(k, { ...q, _topic: topic });
     }
   }
   return [...uniq.values()];
+}
+
+function formatOIRPromptHTML(q) {
+  const raw = String(q?.prompt || "");
+  if (!/unscramble/i.test(raw) || !q?.solution) return esc(raw);
+  const targetSorted = String(q.solution).trim().toLowerCase().split("").sort().join("");
+  const sepIdx = raw.toLowerCase().indexOf("below.");
+  const prefix = sepIdx >= 0 ? raw.slice(0, sepIdx + 6) : "";
+  const tail = sepIdx >= 0 ? raw.slice(sepIdx + 6) : raw;
+  let underlined = false;
+  const formattedTail = tail.split(/([A-Za-z]+)/).map((part) => {
+    if (!underlined && /^[A-Za-z]+$/.test(part) && part.toLowerCase().split("").sort().join("") === targetSorted) {
+      underlined = true;
+      return `<u class="oir-underline">${esc(part)}</u>`;
+    }
+    return esc(part);
+  }).join("");
+  return esc(prefix) + formattedTail;
 }
 
 function renderOIR(el) {
@@ -490,11 +511,11 @@ function renderOIR(el) {
   const seen = getSeen();
   if (!state.oirSession) {
     const allUniqueQs = getAllUniqueOIRQuestions(sets);
-    const unseenUniqueQs = allUniqueQs.filter((q) => !seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt)));
+    const unseenUniqueQs = allUniqueQs.filter((q) => !seen.oirQuestions.has(SSBStorage.oirQuestionKey(q)));
     const topicCount = new Set(allUniqueQs.map((q) => q._topic)).size;
     const enriched = sets.map((s) => {
       const qs = s.questions || [];
-      const unseenInSet = qs.filter((q) => !seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt))).length;
+      const unseenInSet = qs.filter((q) => !seen.oirQuestions.has(SSBStorage.oirQuestionKey(q))).length;
       const best = seen.oirDeckBest.get(s.id);
       const isDone = best !== undefined || unseenInSet === 0;
       return { s, unseenInSet, best, isDone };
@@ -569,16 +590,30 @@ function renderOIR(el) {
         <div class="flex-row"><div class="timer-box" id="oirTimer">${fmtTime(sess.remaining)}</div><button class="btn btn-primary" id="btnSubmitOIR" onclick="submitOIR()">Submit &amp; Grade OIR</button><button class="btn btn-ghost btn-sm" id="btnCancelOIR" onclick="cancelOIR()">Exit</button></div>
       </div>
       <div>
-        ${sess.set.questions.map((q) => `
+        ${sess.set.questions.map((q) => {
+          const optsEntries = Object.entries(q.options || {});
+          const isNumeric = /digit/i.test(q.prompt || "");
+          return `
           <div class="oir-q-card">
             <div class="flex-row" style="justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
-              <div style="font-weight:600;flex:1;">Q${q.num}. ${esc(q.prompt)}</div>
+              <div style="font-weight:600;flex:1;">Q${q.num}. ${formatOIRPromptHTML(q)}</div>
               ${q._topic ? `<span class="badge" style="flex-shrink:0;font-size:10.5px;">${esc(q._topic)}</span>` : ""}
             </div>
             ${q.image ? `<img src="${esc(mediaUrl(q.image))}" style="max-width:100%;max-height:240px;border-radius:8px;background:#fff;margin:8px 0;display:block;" />` : ""}
             ${q.svg ? `<div>${q.svg}</div>` : ""}
-            <div class="oir-opts">${Object.entries(q.options || {}).map(([k, v]) => `<button class="oir-opt ${sess.answers[q.num] === k ? "selected" : ""}" onclick="pickOIROption(${q.num}, '${k}', this)"><strong>${k.toUpperCase()}.</strong> ${esc(v)}</button>`).join("")}</div>
-          </div>`).join("")}
+            ${optsEntries.length ? `
+              <div class="oir-opts">${optsEntries.map(([k, v]) => `<button class="oir-opt ${sess.answers[q.num] === k ? "selected" : ""}" onclick="pickOIROption(${q.num}, '${k}', this)"><strong>${k.toUpperCase()}.</strong> ${esc(v)}</button>`).join("")}</div>
+            ` : `
+              <div class="oir-blank-wrap">
+                <label class="muted small" for="oirBlank_${q.num}">${isNumeric ? "Write digit:" : "Write single letter:"}</label>
+                <input type="text" id="oirBlank_${q.num}" class="input oir-blank-input" maxlength="8" autocomplete="off"
+                  placeholder="${isNumeric ? "e.g. 4" : "e.g. a"}"
+                  value="${esc(sess.answers[q.num] || "")}"
+                  oninput="pickOIRBlank(${q.num}, this.value)" />
+              </div>
+            `}
+          </div>`;
+        }).join("")}
       </div>
     </div>`;
 }
@@ -589,7 +624,7 @@ function startOIR(setId, unseenOnly = false) {
   let setToRun = s;
   if (unseenOnly) {
     const seen = getSeen();
-    const filtered = (s.questions || []).filter((q) => !seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt)));
+    const filtered = (s.questions || []).filter((q) => !seen.oirQuestions.has(SSBStorage.oirQuestionKey(q)));
     if (filtered.length) {
       const renumbered = filtered.map((q, idx) => ({ ...q, num: idx + 1 }));
       setToRun = { ...s, id: `${s.id}_unseen`, name: `${s.name} (Unseen ${renumbered.length})`, questions: renumbered, count: renumbered.length, recommended_minutes: Math.max(3, Math.ceil(renumbered.length * 0.5)) };
@@ -611,7 +646,7 @@ function startRandomUnseenOIRMix(count = 15) {
   const allUnique = getAllUniqueOIRQuestions(sets);
   if (!allUnique.length) return;
   const seen = getSeen();
-  const { selected } = pickUnseenPool(allUnique, (q) => seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt)), count);
+  const { selected } = pickUnseenPool(allUnique, (q) => seen.oirQuestions.has(SSBStorage.oirQuestionKey(q)), count);
   const renumbered = selected.map((q, idx) => ({ ...q, num: idx + 1 }));
   launchOIRSession({
     id: `oir_unseen_mix_${renumbered.length}`,
@@ -637,8 +672,8 @@ function startFullMockOIR(targetCount = 40, exactMinutes = 17) {
 
   // Order each topic bucket with shuffled unseen questions first, followed by shuffled seen questions
   const topicQueues = shuffleItems([...bucketsMap.values()]).map((items) => {
-    const unseen = shuffleItems(items.filter((q) => !seenSet.has(SSBStorage.normTextKey(q.prompt))));
-    const seen = shuffleItems(items.filter((q) => seenSet.has(SSBStorage.normTextKey(q.prompt))));
+    const unseen = shuffleItems(items.filter((q) => !seenSet.has(SSBStorage.oirQuestionKey(q))));
+    const seen = shuffleItems(items.filter((q) => seenSet.has(SSBStorage.oirQuestionKey(q))));
     return [...unseen, ...seen];
   });
 
@@ -652,13 +687,13 @@ function startFullMockOIR(targetCount = 40, exactMinutes = 17) {
       for (const queue of topicQueues) {
         if (picked.length >= targetCount) break;
         const idx = queue.findIndex((q) => {
-          const k = SSBStorage.normTextKey(q.prompt);
+          const k = SSBStorage.oirQuestionKey(q);
           if (pickedKeys.has(k)) return false;
           return onlyUnseen ? !seenSet.has(k) : true;
         });
         if (idx !== -1) {
           const [q] = queue.splice(idx, 1);
-          pickedKeys.add(SSBStorage.normTextKey(q.prompt));
+          pickedKeys.add(SSBStorage.oirQuestionKey(q));
           picked.push(q);
           added = true;
         }
@@ -699,6 +734,14 @@ function pickOIROption(qNum, optKey, btn) {
   state.oirSession.answers[qNum] = optKey;
   btn.parentElement.querySelectorAll(".oir-opt").forEach((b) => b.classList.remove("selected"));
   btn.classList.add("selected");
+  const cEl = document.getElementById("oirAttemptCount");
+  if (cEl) cEl.textContent = Object.keys(state.oirSession.answers).length;
+}
+function pickOIRBlank(qNum, val) {
+  if (!state.oirSession) return;
+  const clean = String(val || "").trim();
+  if (clean) state.oirSession.answers[qNum] = clean;
+  else delete state.oirSession.answers[qNum];
   const cEl = document.getElementById("oirAttemptCount");
   if (cEl) cEl.textContent = Object.keys(state.oirSession.answers).length;
 }

@@ -450,10 +450,14 @@ Return ONLY valid JSON matching this schema:
         topicStats[q._topic].total += 1;
         if (isOk) topicStats[q._topic].correct += 1;
       }
+      const hasOpts = Object.keys(q.options || {}).length > 0;
+      const expectedStr = hasOpts
+        ? `${gold}${q.options?.[gold] ? " — " + q.options[gold] : ""}`
+        : `${gold}${q.solution ? ` (${q.solution})` : ""}`;
       item_feedback.push({
         item: `Q${q.num}${q._topic ? ` [${q._topic}]` : ""}: ${String(q.prompt || "").slice(0, 90)}`,
         user_response: userAns || "(Skipped)",
-        expected: `${gold}${q.options?.[gold] ? " — " + q.options[gold] : ""}`,
+        expected: expectedStr,
         status: isOk ? "correct" : userAns ? "wrong" : "skipped",
         note: q.solution || "",
       });

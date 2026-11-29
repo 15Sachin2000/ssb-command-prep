@@ -427,6 +427,18 @@ table.tbl tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .filter-pill.active {
   border-color: var(--accent); background: var(--accent-soft); color: #f6d58e;
 }
+.oir-underline {
+  text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px; text-underline-offset: 3px;
+  color: #f6d58e; font-weight: 700;
+}
+.oir-blank-wrap {
+  display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap;
+}
+.oir-blank-input {
+  max-width: 170px; font-family: var(--mono); font-weight: 700;
+  letter-spacing: 0.05em; padding: 7px 11px;
+}
 
 @media (max-width: 960px) {
   .app-shell { grid-template-columns: 1fr; }

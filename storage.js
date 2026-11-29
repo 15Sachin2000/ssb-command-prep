@@ -457,6 +457,14 @@ const SSBStorage = (() => {
     return String(t || "").trim().replace(/^\d+[.)\-\s]+/, "").replace(/\s+/g, " ").toLowerCase();
   }
 
+  function oirQuestionKey(q) {
+    const base = normTextKey(q?.prompt || "");
+    if (!base) return "";
+    if (q?.image) return `${base}::img::${String(q.image).trim().toLowerCase()}`;
+    if (q?.svg) return `${base}::svg::${normTextKey(q.svg).slice(0, 120)}`;
+    return base;
+  }
+
   function setUnseenReset(testType) {
     const cfg = loadConfig();
     const cutoffs = { ...(cfg.unseen_cutoffs || {}), [testType]: new Date().toISOString() };
@@ -599,7 +607,7 @@ const SSBStorage = (() => {
           const fb = feedback[idx];
           const answeredInFb = fb ? String(fb.status || "").toLowerCase() !== "skipped" : false;
           if (answeredInMap || answeredInFb || Number(a.attempted_items || 0) >= qs.length) {
-            const k = normTextKey(q.prompt);
+            const k = oirQuestionKey(q);
             if (k) out.oirQuestions.add(k);
           }
         });
@@ -641,6 +649,7 @@ const SSBStorage = (() => {
     clearDraft,
     normWordKey,
     normTextKey,
+    oirQuestionKey,
     setUnseenReset,
     clearUnseenReset,
     extractSeenHistory,
