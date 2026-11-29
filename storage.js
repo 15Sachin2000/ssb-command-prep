@@ -586,7 +586,7 @@ const SSBStorage = (() => {
         }
       } else if (tt === "OIR") {
         const dId = String(a.deck_id || "");
-        if (dId && !dId.startsWith("oir_unseen_mix")) {
+        if (dId && !dId.startsWith("oir_unseen_mix") && !dId.startsWith("oir_full_mock")) {
           const prev = out.oirDeckBest.get(dId);
           const sc = Number(a.overall_score || 0);
           if (prev === undefined || sc > prev) out.oirDeckBest.set(dId, sc);

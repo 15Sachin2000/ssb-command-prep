@@ -437,6 +437,7 @@ Return ONLY valid JSON matching this schema:
     let correct = 0;
     let attempted = 0;
     const item_feedback = [];
+    const topicStats = {};
 
     for (const q of questions) {
       const userAns = String(answersMap[q.num] || answersMap[String(q.num)] || "").trim().toLowerCase();
@@ -444,8 +445,13 @@ Return ONLY valid JSON matching this schema:
       if (userAns) attempted += 1;
       const isOk = Boolean(userAns) && userAns === gold;
       if (isOk) correct += 1;
+      if (q._topic) {
+        if (!topicStats[q._topic]) topicStats[q._topic] = { total: 0, correct: 0 };
+        topicStats[q._topic].total += 1;
+        if (isOk) topicStats[q._topic].correct += 1;
+      }
       item_feedback.push({
-        item: `Q${q.num}: ${String(q.prompt || "").slice(0, 90)}`,
+        item: `Q${q.num}${q._topic ? ` [${q._topic}]` : ""}: ${String(q.prompt || "").slice(0, 90)}`,
         user_response: userAns || "(Skipped)",
         expected: `${gold}${q.options?.[gold] ? " — " + q.options[gold] : ""}`,
         status: isOk ? "correct" : userAns ? "wrong" : "skipped",
@@ -459,6 +465,17 @@ Return ONLY valid JSON matching this schema:
     else if (pct >= 78) grade = "OIR 2 (Safe Screening)";
     else if (pct >= 65) grade = "OIR 3 (Borderline — Depends on PPDT)";
     else if (pct >= 50) grade = "OIR 4 (Risk Zone)";
+
+    const topicEntries = Object.entries(topicStats);
+    const weakTopics = topicEntries
+      .filter(([, st]) => (st.correct / st.total) < 0.7)
+      .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))
+      .slice(0, 4)
+      .map(([t, st]) => `${t} (${st.correct}/${st.total})`);
+    const strongTopics = topicEntries
+      .filter(([, st]) => (st.correct / st.total) >= 0.85)
+      .slice(0, 4)
+      .map(([t, st]) => `${t} (${st.correct}/${st.total})`);
 
     const score10 = clamp(pct / 10);
     const secPerQ = Number((actual_sec / total).toFixed(1));
@@ -479,16 +496,19 @@ Return ONLY valid JSON matching this schema:
         attempted,
         sec_per_question: secPerQ,
         oir_grade: grade,
+        ...(topicEntries.length ? { topics_covered: topicEntries.length } : {}),
       },
       strengths: [
         `Achieved ${correct}/${total} (${pct.toFixed(1)}%) accuracy at ${secPerQ}s/question.`,
         attempted === total ? "Zero negative marking exploited well (100% attempted)." : `Attempted ${attempted}/${total} questions.`,
+        ...(strongTopics.length ? [`Strongest topics: ${strongTopics.join(", ")}.`] : []),
       ],
       areas_to_improve: [
         attempted < total ? "Attempt 100% of questions (no negative marking in OIR — use the 3-Look strategy)." : "Maintain full attempt rate.",
         secPerQ > 32 ? "Target <25–30s per question to lock in OIR 1/2." : "Speed is within OIR 1/2 target window.",
+        ...(weakTopics.length ? [`Drill weak topics: ${weakTopics.join(", ")}.`] : []),
       ],
-      item_feedback: item_feedback.slice(0, 50),
+      item_feedback: item_feedback.slice(0, 60),
       next_drill: pct < 85
         ? "Practice another OIR set using the 3-Look strategy (Easy -> Moderate -> Guess remaining)."
         : "Strong OIR score! Move to PPDT 30s perception + 4-min story drill.",

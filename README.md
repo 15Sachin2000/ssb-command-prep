@@ -41,7 +41,7 @@ Saved to Browser IndexedDB ──► 15-OLQ Radar, Unseen Bank Progress & Copy B
 
 | SSB Stage | Module | What's Included |
 |---|---|---|
-| **Day 1 — Screening** | **OIR Intelligence Test** | **26 sets / 282 unique questions** (Verbal, Quant, Clocks, Blood Relations, Directions, Syllogisms, Visual Mirror/Water/Matrix SVGs, and cropped Cube diagrams) + **Quick 15 Unseen Sprint** & exact OIR 1–5 grading |
+| **Day 1 — Screening** | **OIR Intelligence Test** | **26 topic sets across 13 topics (282 unique questions)** + **All-Topics SSB Mock Tests (`40 Qs / 17m`, `50 Qs / 22m`, `20 Qs / 8.5m`)**, **Quick 15 Unseen Sprint**, cropped Cube diagrams & exact OIR 1–5 + per-topic grading |
 | **Day 1 — Screening** | **PPDT** | **6 sealed PPDT cards** (with optional projector haze simulation), `30s` view → `4m` Box & Story writing → narration cue + unseen card tracking |
 | **Day 2 — Psychology** | **TAT** | **96 sealed pictures** + 12th Blank Slide (`30s` view + `4m` write per slide) with **Full 12 Unseen**, **Half Battery (6 Unseen)** & **Single Unseen Sprint** |
 | **Day 2 — Psychology** | **WAT** | **17 decks / 567 unique words**; `15s` auto-advancing projector with **Quick 15 / 30 / Full 60 Unanswered** and per-deck unseen tracking |

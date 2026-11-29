@@ -456,12 +456,30 @@ function renderDashboard(el) {
 }
 
 // ---------- 2. OIR ----------
+function getOIRTopicLabel(setObj) {
+  const id = String(setObj?.id || "").toLowerCase();
+  if (id.includes("cube")) return "Visual Cubes (3D)";
+  if (id.includes("nonverbal_visual")) return "Non-Verbal Mirror, Dice & Matrix";
+  if (id.includes("verbal_logic")) return "Blood Relations, Directions & Syllogisms";
+  if (id.includes("quant_clock")) return "Clocks, Calendars & Ratios";
+  if (id.includes("numerical_ability")) return "Numerical Ability";
+  if (id.includes("coding")) return "Coding & Decoding";
+  if (id.includes("series_completion")) return "Series Completion";
+  if (id.includes("rearrange_words")) return "Jumbled Words & Sentences";
+  if (id.includes("proverb")) return "Proverbs & Idioms";
+  if (id.includes("last_alphabet") || id.includes("last_digit")) return "Last Alphabet & Digit";
+  if (id.includes("word_order")) return "Word Order";
+  if (id.includes("absurd_statements")) return "Absurd Statements & Logic";
+  return "Mixed OIR Aptitude";
+}
+
 function getAllUniqueOIRQuestions(sets) {
   const uniq = new Map();
   for (const s of (sets || [])) {
+    const topic = getOIRTopicLabel(s);
     for (const q of (s.questions || [])) {
       const k = SSBStorage.normTextKey(q.prompt);
-      if (k && !uniq.has(k)) uniq.set(k, q);
+      if (k && !uniq.has(k)) uniq.set(k, { ...q, _topic: topic });
     }
   }
   return [...uniq.values()];
@@ -473,6 +491,7 @@ function renderOIR(el) {
   if (!state.oirSession) {
     const allUniqueQs = getAllUniqueOIRQuestions(sets);
     const unseenUniqueQs = allUniqueQs.filter((q) => !seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt)));
+    const topicCount = new Set(allUniqueQs.map((q) => q._topic)).size;
     const enriched = sets.map((s) => {
       const qs = s.questions || [];
       const unseenInSet = qs.filter((q) => !seen.oirQuestions.has(SSBStorage.normTextKey(q.prompt))).length;
@@ -487,7 +506,7 @@ function renderOIR(el) {
     el.innerHTML = `
       <div class="card">
         <div class="card-header">
-          <div><h3 class="card-title">Select OIR Reasoning Booklet</h3><p class="muted small" style="margin:2px 0 0;">${sets.length} sets • Includes Visual Cubes, Mirror/Water, Blood Relations, Directions, Syllogisms &amp; Clocks.</p></div>
+          <div><h3 class="card-title">Officer Intelligence Rating (OIR) — Mock &amp; Topic Bank</h3><p class="muted small" style="margin:2px 0 0;">${sets.length} topic sets across ${topicCount} OIR topics (${allUniqueQs.length} unique questions) — run full timed all-topic SSB mocks or drill individual topics.</p></div>
         </div>
         ${renderCoverageBanner({
           title: "OIR Question Bank Coverage",
@@ -500,9 +519,28 @@ function renderOIR(el) {
           resetTypes: "OIR",
           actionsHtml: `
             <button class="btn btn-primary btn-sm" onclick="startRandomUnseenOIRMix(15)">⚡ Quick ${Math.min(15, unseenUniqueQs.length || 15)} Unseen Qs</button>
-            <button class="btn btn-ghost btn-sm" onclick="startRandomUnseenOIRBooklet()">🎲 Random Unseen Booklet</button>
+            <button class="btn btn-ghost btn-sm" onclick="startRandomUnseenOIRBooklet()">🎲 Random Unseen Topic</button>
           `,
         })}
+        <div class="field-label">Authentic All-Topics SSB Mock Tests (Covers Every Topic + Real Countdown):</div>
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card" style="background:linear-gradient(180deg, rgba(30,43,58,0.85), rgba(16,23,32,0.95));border-color:rgba(212,166,74,0.4);">
+            <div class="flex-row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;"><div style="font-weight:700;">Real SSB OIR Mock (40 Qs)</div><span class="badge warn" style="flex-shrink:0;">17:00</span></div>
+            <p class="muted small">Authentic Stage-I pace (~25.5s/Q). Balanced across all ${topicCount} OIR topics (unseen first).</p>
+            <button class="btn btn-primary btn-sm" onclick="startFullMockOIR(40, 17)">▶ Start 40 Qs • 17 Min Mock</button>
+          </div>
+          <div class="card" style="background:var(--bg-elev);">
+            <div class="flex-row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;"><div style="font-weight:700;">Full 50-Question OIR Mock</div><span class="badge info" style="flex-shrink:0;">22:00</span></div>
+            <p class="muted small">Extended 50 Q booklet covering all ${topicCount} topics (~26s/Q, unseen prioritized).</p>
+            <button class="btn btn-ghost btn-sm" onclick="startFullMockOIR(50, 22)">▶ Start 50 Qs • 22 Min Mock</button>
+          </div>
+          <div class="card" style="background:var(--bg-elev);">
+            <div class="flex-row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;"><div style="font-weight:700;">All-Topics Express (20 Qs)</div><span class="badge info" style="flex-shrink:0;">08:30</span></div>
+            <p class="muted small">Fast warm-up drawing 1–2 questions from every single OIR topic (~25.5s/Q).</p>
+            <button class="btn btn-ghost btn-sm" onclick="startFullMockOIR(20, 8.5)">⚡ Start 20 Qs • 8.5 Min</button>
+          </div>
+        </div>
+        <div class="field-label">Or Drill by Topic Booklet (${visibleSets.length} shown):</div>
         <div class="grid-3">
           ${visibleSets.length ? visibleSets.map(({ s, unseenInSet, best, isDone }) => {
             const pctDone = s.count ? Math.round(((s.count - unseenInSet) / s.count) * 100) : 0;
@@ -533,7 +571,10 @@ function renderOIR(el) {
       <div>
         ${sess.set.questions.map((q) => `
           <div class="oir-q-card">
-            <div style="font-weight:600;margin-bottom:6px;">Q${q.num}. ${esc(q.prompt)}</div>
+            <div class="flex-row" style="justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+              <div style="font-weight:600;flex:1;">Q${q.num}. ${esc(q.prompt)}</div>
+              ${q._topic ? `<span class="badge" style="flex-shrink:0;font-size:10.5px;">${esc(q._topic)}</span>` : ""}
+            </div>
             ${q.image ? `<img src="${esc(mediaUrl(q.image))}" style="max-width:100%;max-height:240px;border-radius:8px;background:#fff;margin:8px 0;display:block;" />` : ""}
             ${q.svg ? `<div>${q.svg}</div>` : ""}
             <div class="oir-opts">${Object.entries(q.options || {}).map(([k, v]) => `<button class="oir-opt ${sess.answers[q.num] === k ? "selected" : ""}" onclick="pickOIROption(${q.num}, '${k}', this)"><strong>${k.toUpperCase()}.</strong> ${esc(v)}</button>`).join("")}</div>
@@ -576,14 +617,72 @@ function startRandomUnseenOIRMix(count = 15) {
     id: `oir_unseen_mix_${renumbered.length}`,
     name: `Quick ${renumbered.length} Unseen OIR Sprint`,
     count: renumbered.length,
-    recommended_minutes: Math.max(4, Math.ceil(renumbered.length * 0.55)),
+    plannedSeconds: Math.round(renumbered.length * 30),
     questions: renumbered,
+  });
+}
+
+/** Builds a balanced, all-topics SSB OIR mock test prioritizing unseen questions in each topic bucket. */
+function startFullMockOIR(targetCount = 40, exactMinutes = 17) {
+  const sets = state.materials?.oir || [];
+  const allUnique = getAllUniqueOIRQuestions(sets);
+  if (!allUnique.length) return;
+
+  const seenSet = getSeen().oirQuestions;
+  const bucketsMap = new Map();
+  for (const q of allUnique) {
+    if (!bucketsMap.has(q._topic)) bucketsMap.set(q._topic, []);
+    bucketsMap.get(q._topic).push(q);
+  }
+
+  // Order each topic bucket with shuffled unseen questions first, followed by shuffled seen questions
+  const topicQueues = shuffleItems([...bucketsMap.values()]).map((items) => {
+    const unseen = shuffleItems(items.filter((q) => !seenSet.has(SSBStorage.normTextKey(q.prompt))));
+    const seen = shuffleItems(items.filter((q) => seenSet.has(SSBStorage.normTextKey(q.prompt))));
+    return [...unseen, ...seen];
+  });
+
+  // Round-robin pass 1: draw unseen questions evenly across every topic
+  const picked = [];
+  const pickedKeys = new Set();
+  const tryTakeUnseenFirst = (onlyUnseen) => {
+    let added = true;
+    while (picked.length < targetCount && added) {
+      added = false;
+      for (const queue of topicQueues) {
+        if (picked.length >= targetCount) break;
+        const idx = queue.findIndex((q) => {
+          const k = SSBStorage.normTextKey(q.prompt);
+          if (pickedKeys.has(k)) return false;
+          return onlyUnseen ? !seenSet.has(k) : true;
+        });
+        if (idx !== -1) {
+          const [q] = queue.splice(idx, 1);
+          pickedKeys.add(SSBStorage.normTextKey(q.prompt));
+          picked.push(q);
+          added = true;
+        }
+      }
+    }
+  };
+
+  tryTakeUnseenFirst(true);
+  if (picked.length < targetCount) tryTakeUnseenFirst(false);
+
+  const mixed = shuffleItems(picked).map((q, idx) => ({ ...q, num: idx + 1 }));
+  const topicTotal = new Set(mixed.map((q) => q._topic)).size;
+  launchOIRSession({
+    id: `oir_full_mock_${mixed.length}`,
+    name: `SSB All-Topics OIR Mock (${mixed.length} Qs • ${topicTotal} Topics)`,
+    count: mixed.length,
+    plannedSeconds: Math.round(exactMinutes * 60),
+    questions: mixed,
   });
 }
 
 function launchOIRSession(s) {
   clearRunningTimer();
-  const planned = (s.recommended_minutes || 10) * 60;
+  const planned = s.plannedSeconds || (s.recommended_minutes || 10) * 60;
   state.oirSession = { set: s, answers: {}, planned, remaining: planned, startedAt: Date.now() };
   playCue(880, 180);
   renderCurrentView();
