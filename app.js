@@ -98,7 +98,7 @@ function mediaUrl(p) {
   return `/materials/${p.replace(/^\/+/, "")}`;
 }
 
-const APP_ASSET_VERSION = "18";
+const APP_ASSET_VERSION = "19";
 
 async function fetchJSON(url) {
   const sep = url.includes("?") ? "&" : "?";
@@ -2201,6 +2201,10 @@ function openEvalModal(att) {
   document.getElementById("evalModalMeta").textContent =
     `Attempt #${att.id} • Score: ${att.overall_score}/10 • ${att.attempted_items}/${att.total_items} items • Time: ${fmtTime(att.duration_actual_sec)} • Engine: ${att.evaluator_engine}`;
 
+  const promptLines = SSBStorage.extractPromptLines(att);
+  const photoThumbs = (att.uploaded_images || []).map((im) =>
+    `<img src="${esc(im.dataUrl)}" alt="Submitted sheet" style="max-height:110px;border-radius:6px;border:1px solid #2b3847;" />`
+  ).join("");
   const metricsRows = Object.entries(ev.metrics || {}).map(([k, v]) => `<div class="badge">${esc(k)}: <strong>${esc(v)}</strong></div>`).join(" ");
   const itemRows = (ev.item_feedback || []).slice(0, 60).map((it) => `
     <tr><td style="width:24%;"><strong>${esc(it.item)}</strong></td><td style="width:28%;">${esc(it.user_response)}</td><td style="width:28%;color:#a9d9a4;">${esc(it.expected)}</td><td style="width:20%;"><span class="badge ${it.status === "strong" || it.status === "correct" ? "good" : it.status === "skipped" ? "warn" : "bad"}">${esc(it.status)}</span><div class="muted small" style="margin-top:4px;">${esc(it.note)}</div></td></tr>
@@ -2237,6 +2241,12 @@ function openEvalModal(att) {
         </div>
         <div class="card"><div class="card-header"><h4 class="card-title">15-OLQ Breakdown</h4></div>${renderOLQRadarSVG(att.olq_scores)}</div>
       </div>
+      ${(promptLines.length || photoThumbs) ? `
+        <details class="card" style="background:var(--bg-elev);" open>
+          <summary style="cursor:pointer;font-weight:700;font-size:13.5px;">Questions / Prompts Asked (${promptLines.length})${photoThumbs ? " &amp; Submitted Sheet Photo(s)" : ""}</summary>
+          ${photoThumbs ? `<div class="flex-row" style="margin-top:10px;">${photoThumbs}</div>` : ""}
+          ${promptLines.length ? `<div style="max-height:220px;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:4px;">${promptLines.map((ln) => `<div class="small" style="padding:4px 8px;border-radius:6px;background:#0c1117;border:1px solid #1e2835;">${esc(ln)}</div>`).join("")}</div>` : ""}
+        </details>` : ""}
       ${itemRows ? `<div class="card"><div class="card-header"><h4 class="card-title">Item-by-Item Feedback &amp; Officer Model Corrections</h4></div><div class="table-wrap" style="max-height:360px;overflow-y:auto;"><table class="tbl"><thead><tr><th>Prompt</th><th>Your Response</th><th>Officer Model</th><th>Judgment</th></tr></thead><tbody>${itemRows}</tbody></table></div></div>` : ""}
     </div>`;
   setModalBusy("evalModal", false);

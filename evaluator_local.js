@@ -346,7 +346,7 @@ const SSBEvaluator = (() => {
 Test Type: ${test_type}
 Planned Time: ${planned_sec}s | Actual Time Used: ${actual_sec}s
 Candidate PIQ Context (check Manasa-Vacha-Karmana consistency against this): ${JSON.stringify(piq).slice(0, 1500)}
-Test Prompt Payload: ${JSON.stringify(prompt_payload).slice(0, 7000)}
+Test Prompt Payload: ${JSON.stringify(prompt_payload).slice(0, 12000)}
 Candidate Typed / OCR-Extracted Answer Text:
 """
 ${(submitted_text || "").slice(0, 15000)}
@@ -360,7 +360,7 @@ Factor IV: DE, CU, ST
 
 Verify:
 - For TAT/PPDT: Does the story genuinely fit the attached stimulus picture(s)? Is there a realistic Hero, Past-Present-Future structure, and non-cliché action?
-- For WAT/SRT: Check every item for blanks, negative/preachy tone, unrealistic reactions, and provide crisp officer-like rewrites.
+- For WAT/SRT: Evaluate EVERY single numbered item from Test Prompt Payload in order (return one entry in item_feedback for each prompt using its full prompt text, marking unanswered/blank items as status "skipped" rather than omitting them), check for blanks, negative/preachy tone, unrealistic reactions, and provide crisp officer-like rewrites.
 - For PI/SDT/GD/GPE: Check honesty, PIQ consistency, structured reasoning, and practical prioritization.
 
 Return ONLY valid JSON matching this schema:

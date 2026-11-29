@@ -307,6 +307,30 @@ const SSBStorage = (() => {
     };
   }
 
+  const PROMPT_EXTRACTORS = {
+    SRT: (pp) => (pp.situations || []).map((s, i) => `${i + 1}. ${typeof s === "string" ? s : (s?.text || s?.situation || "")}`),
+    WAT: (pp) => (pp.words || []).map((w, i) => `${i + 1}. ${typeof w === "string" ? w : (w?.word || "")}`),
+    TAT: (pp) => (pp.slides || []).map((sl, i) => `${i + 1}. ${sl}`),
+    PPDT: (pp, att) => [
+      `Picture: ${pp.title || att.deck_name || ""}`,
+      pp.ppdt_box?.characters ? `Box Characters: ${pp.ppdt_box.characters}` : "",
+      pp.ppdt_box?.action ? `Box Action: ${pp.ppdt_box.action}` : "",
+    ].filter(Boolean),
+    GPE: (pp) => [pp.title ? `Scenario: ${pp.title}` : "", pp.brief || ""].filter(Boolean),
+    GD: (pp) => [pp.category ? `Category: ${pp.category}` : "", pp.topic ? `Topic: ${pp.topic}` : ""].filter(Boolean),
+    LECTURETTE: (pp) => [pp.topic ? `Topic: ${pp.topic}` : ""].filter(Boolean),
+    PI: (pp) => [pp.question ? `Interview Question: ${pp.question}` : ""].filter(Boolean),
+    SDT: (pp) => ((pp.perspectives || []).length ? [`Perspectives: ${pp.perspectives.join(", ")}`] : []),
+    OIR: (pp) => (pp.questions || []).map((q) => `Q${q.num}. ${q.prompt || ""}`),
+  };
+
+  /** Extracts numbered prompt/question lines stored on a saved attempt's prompt_payload. */
+  function extractPromptLines(att) {
+    const pp = att?.prompt_payload || {};
+    const fn = PROMPT_EXTRACTORS[String(att?.test_type || "").toUpperCase()];
+    return fn ? fn(pp, att) : [];
+  }
+
   async function exportProgressMarkdown(attemptId = null) {
     const cfg = loadConfig();
     const piq = getPIQ();
@@ -314,6 +338,11 @@ const SSBStorage = (() => {
       const att = await getAttempt(attemptId);
       if (!att) return "Attempt not found.";
       const ev = att.evaluation || {};
+      const promptLines = extractPromptLines(att);
+      const submittedBody = String(att.submitted_text || "").trim()
+        || ((att.uploaded_images || []).length
+          ? `(${att.uploaded_images.length} handwritten sheet photo(s) evaluated directly via multimodal vision; no OCR text typed)`
+          : "(No typed text recorded)");
       const lines = [
         `# SSB ${att.test_type} Attempt #${att.id} — ${att.deck_name || att.deck_id}`,
         `- **Candidate:** ${cfg.candidate_name} | **Entry:** ${cfg.entry} | **Board:** ${cfg.board}`,
@@ -329,16 +358,21 @@ const SSBStorage = (() => {
         "",
         "## Areas to Improve / Red Flags",
         ...(ev.areas_to_improve || []).map((s) => `- ${s}`),
+      ];
+      if (promptLines.length) {
+        lines.push("", `## Questions / Test Prompts Asked (${promptLines.length})`, ...promptLines);
+      }
+      lines.push(
         "",
         "## Candidate Response (Submitted / OCR Text)",
         "```text",
-        (att.submitted_text || "").slice(0, 4000),
-        "```",
-      ];
+        submittedBody.slice(0, 4000),
+        "```"
+      );
       const fb = ev.item_feedback || [];
       if (fb.length) {
         lines.push("", "## Item-by-Item Feedback");
-        for (const it of fb.slice(0, 25)) {
+        for (const it of fb.slice(0, 60)) {
           lines.push(`- **${it.item}** [${it.status}]: Wrote: _${it.user_response}_ | Model: _${it.expected}_ (${it.note})`);
         }
       }
@@ -666,6 +700,7 @@ const SSBStorage = (() => {
     clearUnseenReset,
     extractSeenHistory,
     getProgressSummary,
+    extractPromptLines,
     exportProgressMarkdown,
     exportAllBackup,
     importAllBackup,
